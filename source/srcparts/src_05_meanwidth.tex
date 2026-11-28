@@ -1,0 +1,80 @@
+\section{Mean Width in John's Position}
+\seclab{john-mean-width}
+
+We now normalize the centrally symmetric halved difference body $S = \frac{1}{2}(K - K)$ via its maximum-volume inscribed ellipsoid and establish the sharp mean-width inequality and its cube rigidity case.
+
+\begin{lemma}[Parallelepipeds and the halved difference body]
+    \lemlab{diff-parallelepiped}
+    Let $K \subset \R^3$ be a convex body and let $S = \frac{1}{2}(K - K)$. Then $S$ is a parallelepiped if and only if $K$ is a parallelepiped.
+\end{lemma}
+
+\begin{proof}
+If $K = A([-1, 1]^3) + b$ ($A \in \GL_3(\R)$), then $S = \frac{1}{2}A([-1, 1]^3 - [-1, 1]^3) = A([-1, 1]^3)$ is a parallelepiped. Conversely, suppose $S = A([-1, 1]^3) + c_0$ ($A \in \GL_3(\R)$). Since $S = -S$, the unique center of symmetry of $S$ is $c_0 = 0$, so $S = A([-1, 1]^3)$. Set $\widehat{K} := A^{-1}(K)$, so $\widehat{K} - \widehat{K} = 2 A^{-1}(S) = [-2, 2]^3$. For each $j \in \set{1, 2, 3}$, let $a_j := \min_{x \in \widehat{K}} x_j$ and $b_j := \max_{x \in \widehat{K}} x_j$. Then $b_j - a_j = \max_{z \in \widehat{K} - \widehat{K}} z_j = 2$. Setting $t_0 := (\frac{a_1 + b_1}{2}, \frac{a_2 + b_2}{2}, \frac{a_3 + b_3}{2})$ and $K_0 := \widehat{K} - t_0$, we have $K_0 \subseteq [-1, 1]^3$ and $K_0 - K_0 = [-2, 2]^3$. For every sign vector $\sigma \in \set{-1, +1}^3$, since $2\sigma \in K_0 - K_0$, there exist $x, y \in K_0 \subseteq [-1, 1]^3$ with $x - y = 2\sigma$, which forces $x_j = \sigma_j$ and $y_j = -\sigma_j$ for each $j \in \set{1, 2, 3}$. Thus $\sigma \in K_0$ for all $\sigma \in \set{-1, +1}^3$, so $[-1, 1]^3 = \conv(\set{-1, +1}^3) \subseteq K_0 \subseteq [-1, 1]^3$, and $K = A([-1, 1]^3 + t_0)$ is a parallelepiped.
+\end{proof}
+
+\begin{theorem}[John's decomposition for centrally symmetric bodies]
+    \thmlab{john}
+    Let $S \subset \R^3$ be a centrally symmetric convex body ($S = -S$, $0 \in \interior(S)$). There exists a matrix $M_* \in \GL_3(\R)$ maximizing $\abs{\det M}$ over $\mathcal{M} := \set{M \in \R^{3 \times 3} : M(B^3) \subseteq S}$. Setting $\widetilde{S} := M_*^{-1}(S)$, we have $B^3 \subseteq \widetilde{S}$, and there exist an integer $r \ge 3$, pairwise noncollinear contact vectors $\tilde{v}_1, \dots, \tilde{v}_r \in S^2 \cap \partial \widetilde{S}$ ($\tilde{v}_s \neq \pm \tilde{v}_t$ for $s \neq t$), and weights $\tilde{c}_1, \dots, \tilde{c}_r > 0$ such that:
+    \begin{compactenumi}
+        \item $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$ and $\sum_{s=1}^r \tilde{c}_s = 3$, and
+        \item $\abs{\iprod{\tilde{v}_s}{x}} \le 1$ for all $x \in \widetilde{S}$ and all $s \in [r]$.
+    \end{compactenumi}
+\end{theorem}
+
+\begin{proof}
+Choose $0 < r_0 \le R_0$ with $\Bclosed(0, r_0) \subseteq S \subseteq \Bclosed(0, R_0)$. Every $M \in \mathcal{M}$ satisfies $M e_j \in S \subseteq \Bclosed(0, R_0)$ for $j \in \set{1, 2, 3}$, so $\sum_{j=1}^3 \norm{M e_j}_2^2 \le 3 R_0^2$, and closedness of $S$ makes $\mathcal{M}$ closed and hence compact in $\R^{3 \times 3}$. Since $r_0 I_3 \in \mathcal{M}$, $\abs{\det M}$ attains its maximum on $\mathcal{M}$ at some $M_* \in \mathcal{M}$ with $\abs{\det M_*} \ge r_0^3 > 0$, so $M_* \in \GL_3(\R)$.
+
+Set $\widetilde{S} := M_*^{-1}(S) = -\widetilde{S}$. Clearly $B^3 \subseteq \widetilde{S}$, and any $T \in \R^{3 \times 3}$ with $T(B^3) \subseteq \widetilde{S}$ has $M_* T \in \mathcal{M}$ and therefore $\abs{\det T} \le 1$. Let $C := S^2 \cap \partial \widetilde{S}$. If $C = \emptyset$, then $S^2 \subseteq \interior(\widetilde{S})$, so $\alpha := \max_{u \in S^2} \norm{u}_{\widetilde{S}} < 1$ by \lemref{gauge-props}(i)--(ii), giving $\alpha^{-1}I_3(B^3) \subseteq \widetilde{S}$ with $\det(\alpha^{-1}I_3) = \alpha^{-3} > 1$, a contradiction. Thus $C$ is compact and nonempty.
+
+Equip the $6$-dimensional space $\Sym_3(\R)$ of symmetric $3 \times 3$ matrices with the Frobenius inner product $\iprod{X}{Y}_F := \tr(X Y)$. Since $v \mapsto v v^\top$ is continuous on $C$, \lemref{caratheodory} implies that $\mathcal{Q} := \conv\set{v v^\top : v \in C} \subset \Sym_3(\R)$ is compact and convex. Suppose for contradiction that $\frac{1}{3}I_3 \notin \mathcal{Q}$. By \lemref{separation}(i) in $\Sym_3(\R)$, there exist $W \in \Sym_3(\R)$ and $\delta > 0$ such that $\iprod{W}{Q}_F \le \iprod{W}{\frac{1}{3}I_3}_F - \delta$ for all $Q \in \mathcal{Q}$. Set $W_0 := W - (\frac{1}{3}\tr(W) - \frac{\delta}{2})I_3 \in \Sym_3(\R)$. Then $\tr(W_0) = \frac{3\delta}{2} > 0$, and for every $v \in C$ (using $\tr(v v^\top) = \norm{v}_2^2 = 1$),
+\[
+   \iprod{v}{W_0 v} = \iprod{W_0}{v v^\top}_F = \iprod{W}{v v^\top}_F - \frac{1}{3}\tr(W) + \frac{\delta}{2} \le -\frac{\delta}{2} < 0.
+\]
+If $(I_3 + \varepsilon W_0)(B^3) \subseteq \widetilde{S}$ failed along a sequence $\varepsilon_k \downarrow 0^+$, convexity of $\widetilde{S}$ would yield $u_k \in S^2$ with $(I_3 + \varepsilon_k W_0)u_k \notin \widetilde{S}$. Passing to a convergent subsequence $u_{k_j} \to u_* \in S^2$, we must have $u_* \in C$ (otherwise $u_* \in \interior(\widetilde{S})$, putting $(I_3 + \varepsilon_{k_j} W_0)u_{k_j} \in \interior(\widetilde{S})$ for large $j$), so $\iprod{u_*}{W_0 u_*} \le -\frac{\delta}{2}$. For large $j$, this gives $\norm{(I_3 + \varepsilon_{k_j} W_0)u_{k_j}}_2^2 = 1 + 2\varepsilon_{k_j}\iprod{u_{k_j}}{W_0 u_{k_j}} + \varepsilon_{k_j}^2\norm{W_0 u_{k_j}}_2^2 < 1$, placing $(I_3 + \varepsilon_{k_j} W_0)u_{k_j} \in B^3 \subseteq \widetilde{S}$, a contradiction. Thus $(I_3 + \varepsilon W_0)(B^3) \subseteq \widetilde{S}$ for small $\varepsilon > 0$, while $\det(I_3 + \varepsilon W_0) = 1 + \varepsilon\tr(W_0) + O(\varepsilon^2) > 1$, contradicting $\abs{\det T} \le 1$.
+
+Hence $\frac{1}{3}I_3 \in \mathcal{Q}$. Multiplying by $3$, dropping zero weights, and merging antipodal pairs $v = \pm v'$ (since $(-v)(-v)^\top = v v^\top$) yields pairwise noncollinear $\tilde{v}_1, \dots, \tilde{v}_r \in C$ and $\tilde{c}_s > 0$ with $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$. Taking traces gives $\sum_{s=1}^r \tilde{c}_s = 3$, and $r \ge \operatorname{rank}(I_3) = 3$. Finally, for each $\tilde{v}_s \in \partial \widetilde{S}$, \lemref{separation}(ii) gives $n \in S^2$ with $\iprod{n}{x} \le \iprod{n}{\tilde{v}_s}$ for all $x \in \widetilde{S}$. Testing $x = n \in B^3 \subseteq \widetilde{S}$ gives $1 \le \iprod{n}{\tilde{v}_s} \le 1$, forcing $n = \tilde{v}_s$, and $\widetilde{S} = -\widetilde{S}$ gives $\abs{\iprod{\tilde{v}_s}{x}} \le 1$ on $\widetilde{S}$.
+\end{proof}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/john_cube_rigidity}
+    \caption{Mean width in John's position (\thmref{mean-width-rigidity}): (a) for $[-1, 1]^3$, generic shadow boundaries $\Shad{S}{w}$ consist of six edges of $S$-length $2$, whereas (b) nonorthogonal contacts $\tilde{v}_s$ leave a strict gap between $\widetilde{S}$ and the bounding zonotope $Z = \sum_{s=1}^r [-\tilde{c}_s, \tilde{c}_s]\tilde{v}_s$.}
+    \figlab{john-cube}
+\end{figure}
+
+\begin{theorem}[Mean width in John's position]
+    \thmlab{mean-width-rigidity}
+    Let $K \subset \R^3$ be a convex body, let $S = \frac{1}{2}(K - K)$, and let $\widetilde{S} = M_*^{-1}(S)$ be normalized as in \thmref{john}. Then
+    \[
+       \int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u) \le \frac{3}{2},
+    \]
+    with equality if and only if $\widetilde{S} = Q^\top([-1, 1]^3)$ for some $Q \in \Orth(3)$, which holds if and only if $K$ is a parallelepiped.
+\end{theorem}
+
+\begin{proof}
+For every $x \in \widetilde{S}$ and $u \in \R^3$, \thmref{john}(i)--(ii) give
+\[
+   \iprod{x}{u} = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{x}\iprod{\tilde{v}_s}{u}
+   \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{x}}\abs{\iprod{\tilde{v}_s}{u}}
+   \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}.
+\]
+Taking the maximum over $x \in \widetilde{S}$ yields $h_{\widetilde{S}}(u) \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$ for all $u \in \R^3$ (\figref{john-cube}). By $\Orth(3)$-invariance of $\sigmatilde$ and \Eqref{spherical-integral}, every unit vector $v \in S^2$ satisfies $\int_{S^2} \abs{\iprod{v}{u}} \, d\sigmatilde(u) = \int_{S^2} \abs{u_3} \, d\sigmatilde(u) = \frac{1}{2}\int_0^\pi \abs{\cos\psi}\sin\psi \, d\psi = \frac{1}{2}$. Integrating $h_{\widetilde{S}}$ over $S^2$ therefore yields
+\[
+   \int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u)
+   \le \sum_{s=1}^r \tilde{c}_s \int_{S^2} \abs{\iprod{\tilde{v}_s}{u}} \, d\sigmatilde(u)
+   = \frac{1}{2}\sum_{s=1}^r \tilde{c}_s = \frac{3}{2}.
+\]
+
+Suppose equality holds. Then $g(u) := \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}} - h_{\widetilde{S}}(u)$ is continuous and nonnegative on $S^2$ with $\int_{S^2} g \, d\sigmatilde = 0$. If $g(u_0) > 0$ at some $u_0 \in S^2$, continuity gives $\delta \in (0, 2)$ and $\eta_0 > 0$ with $g \ge \eta_0$ on $S^2 \cap \Bclosed(u_0, \delta)$, forcing $\int_{S^2} g \, d\sigmatilde \ge \eta_0 \frac{\delta^2}{4} > 0$ by \Eqref{cap-measure}. Thus $h_{\widetilde{S}}(u) = \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$ for all $u \in S^2$. Evaluating at $u = \tilde{v}_t$ ($t \in [r]$) and using $h_{\widetilde{S}}(\tilde{v}_t) = 1 = \norm{\tilde{v}_t}_2^2 = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{\tilde{v}_t}^2$ gives
+\[
+   \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{\tilde{v}_t}}\pth{1 - \abs{\iprod{\tilde{v}_s}{\tilde{v}_t}}} = 0.
+\]
+Since $\tilde{c}_s > 0$ and $\abs{\iprod{\tilde{v}_s}{\tilde{v}_t}} \in [0, 1]$, we have $\abs{\iprod{\tilde{v}_s}{\tilde{v}_t}} \in \set{0, 1}$, and because $\tilde{v}_s \neq \pm \tilde{v}_t$ for $s \neq t$, we get $\iprod{\tilde{v}_s}{\tilde{v}_t} = 0$ for all $s \neq t$. Thus $\tilde{v}_1, \dots, \tilde{v}_r$ are orthonormal in $\R^3$, forcing $r = 3$ and $\tilde{c}_t = \iprod{\tilde{v}_t}{I_3 \tilde{v}_t} = 1$. Defining $Q \in \Orth(3)$ with rows $\tilde{v}_1^\top, \tilde{v}_2^\top, \tilde{v}_3^\top$, the cube $Z := Q^\top([-1, 1]^3) = \sum_{s=1}^3 [-1, 1]\tilde{v}_s$ satisfies $h_Z(u) = \sum_{s=1}^3 \abs{\iprod{\tilde{v}_s}{u}} = h_{\widetilde{S}}(u)$ for all $u \in \R^3$. By \lemref{separation}(i), two compact convex sets with identical support functions coincide, so $\widetilde{S} = Q^\top([-1, 1]^3)$, $S = M_* Q^\top([-1, 1]^3)$ is a parallelepiped, and \lemref{diff-parallelepiped} shows $K$ is a parallelepiped.
+
+Conversely, suppose $K$ is a parallelepiped, so $S = A([-1, 1]^3)$ for some $A \in \GL_3(\R)$ by \lemref{diff-parallelepiped}. Since $B^3 \subseteq [-1, 1]^3$, we have $A \in \mathcal{M}$ and hence $\abs{\det M_*} \ge \abs{\det A}$. Set $T := A^{-1}M_*$, with rows $r_1^\top, r_2^\top, r_3^\top$. Because $T(B^3) \subseteq [-1, 1]^3$, testing $u = r_i / \norm{r_i}_2 \in B^3$ (if $r_i \neq 0$) gives $\norm{r_i}_2 \le 1$ for $i \in \set{1, 2, 3}$. By Lagrange's cross-product identity $\norm{r_2 \times r_3}_2^2 = \norm{r_2}_2^2 \norm{r_3}_2^2 - \iprod{r_2}{r_3}^2$, we have
+\[
+   1 \le \abs{\det T}^2 = \iprod{r_1}{r_2 \times r_3}^2 \le \norm{r_1}_2^2 \pth{\norm{r_2}_2^2 \norm{r_3}_2^2 - \iprod{r_2}{r_3}^2} \le \norm{r_1}_2^2 \norm{r_2}_2^2 \norm{r_3}_2^2 \le 1,
+\]
+forcing $\norm{r_i}_2 = 1$ and (applying the same equality to every row ordering) $\iprod{r_i}{r_j} = 0$ for $i \neq j$. Thus $T \in \Orth(3)$, $\widetilde{S} = T^{-1}([-1, 1]^3) = T^\top([-1, 1]^3)$, and $\Orth(3)$-invariance of $\sigmatilde$ gives $\int_{S^2} h_{\widetilde{S}} \, d\sigmatilde = \int_{S^2} (\abs{u_1} + \abs{u_2} + \abs{u_3}) \, d\sigmatilde(u) = \frac{3}{2}$.
+\end{proof}
+

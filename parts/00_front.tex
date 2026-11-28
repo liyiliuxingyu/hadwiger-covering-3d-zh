@@ -1,0 +1,27 @@
+\title{三维中的 Hadwiger 覆盖猜想}
+
+\author{%
+   Dror Aiger\DrorThanks{}%
+   \and%
+   Sariel Har-Peled\SarielThanks{}%
+   \and%
+   Goran \v{Z}u\v{z}i\'c\GoranThanks{}%
+}
+
+\date{\today}
+
+\maketitle
+
+\begin{center}
+\small 中文译文，译自 arXiv:2611.32334v2（原文日期：2026 年 11 月 26 日）
+\end{center}
+
+\begin{abstract}
+设 $K \subset \R^3$ 为任意凸体（convex body），即 $\R^3$ 中包含非空内部的紧凸子集。我们无条件证明：$K$ 可被其自身 8 个较小的正位似副本覆盖，即存在标量 $\lambda \in (0, 1)$ 与平移向量 $v_1, \dots, v_8 \in \R^3$，使得
+\[
+   K \subseteq \bigcup_{i=1}^{8} (\lambda K + v_i).
+\]
+这解决了三维情形下的 Hadwiger 覆盖猜想。
+
+证明在 Boltyanski 等价形式的边界照明框架下展开，且完全自足。平行六面体可被 $\frac{2}{3} K$ 的八个平移直接覆盖。对于任意非平行六面体的凸体 $K$，我们将其中心对称的半差分体 $S = \frac{1}{2}(K - K)$ 置于 John 位置（$B^3 \subseteq S$），并证明其支撑函数的球面平均满足 $8 \int_{S^2} h_S \, d\sigmatilde < 12$，且等号仅在正交立方体时成立。借助外多面体逼近、Cauchy 平面周长公式、$K$ 的与任何边界线段都不平行的方向在球面上的全测度，以及曲线变差的下半连续性，我们找到单位向量 $w_* \in S^2$，使 $K$ 上相应的影子边界 $\Shad{K}{w_*}$ 是一条 $S$-长度严格小于 $12$ 的连续闭曲线。把 $\Shad{K}{w_*}$ 分成六段连续弧，使每段的 $S$-长度严格小于 $2$，并在 $\R^3$ 中应用 Helly 定理，即可用一个方向照亮每一段弧，而 $\pm w_*$ 照亮 $\partial K$ 的剩余部分。该证明是在 Gemini~4 Carbon 之上的实验性框架中发现的，并已在 Lean~4 中形式化验证。
+\end{abstract}

@@ -1,0 +1,317 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Standard Mathematical / TCS Paper Prefix (Sariel Har-Peled style,
+% configured for standard BibTeX / arXiv builds)
+% Style reference: https://github.com/sarielhp/latex/tree/main/styles
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Standard BibTeX bibliography mode for arXiv.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Core packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (fontenc/inputenc/lmodern removed: XeLaTeX + ctex)
+% (fontenc/inputenc/lmodern removed: XeLaTeX + ctex)
+% (fontenc/inputenc/lmodern removed: XeLaTeX + ctex)
+\usepackage[margin=1in]{geometry}%
+\usepackage{amsmath}%
+\usepackage{amssymb}%
+\usepackage{mathtools}%
+\usepackage[table]{xcolor}%
+\usepackage{microtype}%
+\usepackage{mleftright}% For \pth
+\usepackage{xspace}%
+\usepackage{graphicx}%
+\usepackage{booktabs}%
+\usepackage[inline]{enumitem}%
+\usepackage{titlesec}%
+\titlelabel{\thetitle. }%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Theorem-like environments using ntheorem (3-tier hierarchy)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[amsmath,thmmarks,hyperref]{ntheorem}%
+\usepackage{pgffor}%
+
+\usepackage{hyperref}%
+\usepackage[ocgcolorlinks]{ocgx2}%
+
+\hypersetup{%
+      unicode,
+      breaklinks,%
+      colorlinks=true,%
+      urlcolor=[rgb]{0.25,0.0,0.0},%
+      linkcolor=[rgb]{0.5,0.0,0.0},%
+      citecolor=[rgb]{0,0.2,0.445},%
+      filecolor=[rgb]{0,0,0.4},%
+      anchorcolor=[rgb]{0.0,0.1,0.2}%
+}
+
+\theoremseparator{.}%
+
+% Tier 1: Statements (bold header, italic body)
+\theoremstyle{plain}%
+\theoremheaderfont{\normalfont\bfseries}%
+\theorembodyfont{\itshape}%
+\newtheorem{theorem}{定理}[section]
+
+\foreach \env/\display in {
+   lemma/引理, conjecture/猜想, corollary/推论, claim/断言, invariant/不变量,
+   proposition/命题, prop/命题, openproblem/开放问题%
+}{ \edef\temp{{\noexpand\newtheorem{\env}[theorem]{\display}}} \temp }
+
+\theoremseparator{}%
+\newtheorem{theoremcite}[theorem]{定理}
+\newtheorem{lemmacite}[theorem]{引理}
+\theoremseparator{.}%
+
+\definecolor{darkslate}{rgb}{0.2, 0.2, 0.2}
+
+% Tier 2: Definitions & Problems (sans-serif bold darkslate header, upright body)
+\theoremseparator{.}%
+\theoremheaderfont{\sffamily\bfseries\color{darkslate}}%
+\theorembodyfont{\upshape}%
+\foreach \env/\display in {%
+   defn/定义, definition/定义, example/例, exercise/练习, xca/练习, problem/问题,
+   question/问题, assumption/假设%
+}{\edef\temp{{\noexpand\newtheorem{\env}[theorem]{\display}}} \temp}
+
+% Tier 3: Remarks & Observations (sans-serif header, upright body)
+\theoremstyle{plain}%
+\theoremseparator{.}%
+\theoremheaderfont{\sffamily}%
+\theorembodyfont{\upshape}%
+\newtheorem*{remark:unnumbered}{注}%
+\newtheorem*{remarks}{注}%
+
+\foreach \env/\display in {
+   remark/注, note/注记, fact/事实, observation/观察%
+}{ \edef\temp{{\noexpand\newtheorem{\env}[theorem]{\display}}} \temp }
+
+\newcommand{\myqedsymbol}{\ensuremath{\blacksquare}}
+
+% Proof environments
+\theoremheaderfont{\itshape}%
+\theorembodyfont{\upshape}%
+\theoremstyle{nonumberplain}%
+\theoremseparator{}%
+\theoremsymbol{\myqedsymbol}%
+\newtheorem{proof}{证明：}%
+\newtheorem{proofof}{证明}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Defined-term emphasis (\emphi)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\definecolor{blue25emph}{rgb}{0, 0, 0.85}
+\definecolor{almostblack}{rgb}{0, 0, 0.3}
+
+\providecommand{\emphi}[1]{}
+\renewcommand{\emphi}[1]{\textcolor{blue25emph}{\textbf{#1}}}
+
+\providecommand{\emphw}[1]{}%
+\renewcommand{\emphw}[1]{{\textcolor{almostblack}{#1}}}%
+
+\providecommand{\emphOnly}[1]{}%
+\renewcommand{\emphOnly}[1]{\textcolor{blue25emph}{\textbf{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Author thanks helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\DrorThanks}[1]{%
+   \thanks{%
+      Google; %
+      \href{mailto:aigerd@google.com}{aigerd@google.com}. %
+      #1%
+   }%
+}
+\newcommand{\SarielThanks}[1]{%
+   \thanks{%
+      School of Computing and Data Science; %
+      University of Illinois; %
+      201 N. Goodwin Avenue; %
+      Urbana, IL, 61801, USA; %
+      \href{mailto:sariel@illinois.edu}{sariel@illinois.edu}; %
+      \url{http://sarielhp.org/}. %
+      #1%
+   }%
+}
+\newcommand{\GoranThanks}[1]{%
+   \thanks{%
+      Google Research; %
+      \href{mailto:goranzuzic@google.com}{goranzuzic@google.com}. %
+      #1%
+   }%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Semantic Cross-Reference Macros (zero raw \label or \ref in body)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand{\HLinkY}[2]{\hyperref[#2]{#1}}
+\newcommand{\HLink}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\newcommand{\HLinkSuffix}[3]{\hyperref[#2]{#1\ref*{#2}{#3}}}
+
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\figref}[1]{\HLink{图}{fig:#1}}
+
+\newcommand{\tablab}[1]{\label{tab:#1}}
+\newcommand{\tabref}[1]{\HLink{表}{tab:#1}}
+
+\newcommand{\thmlab}[1]{{\label{theo:#1}}}
+\newcommand{\thmref}[1]{\HLink{定理}{theo:#1}}
+\newcommand{\thmrefY}[2]{\HLinkY{#2}{theo:#1}}
+
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{\HLink{推论}{cor:#1}}%
+
+\newcommand{\lemlab}[1]{\label{lemma:#1}}
+\newcommand{\lemref}[1]{\HLink{引理}{lemma:#1}}%
+
+\newcommand{\proplab}[1]{\label{prop:#1}}
+\newcommand{\propref}[1]{\HLink{命题}{prop:#1}}%
+
+\newcommand{\clmlab}[1]{\label{claim:#1}}
+\newcommand{\clmref}[1]{\HLink{断言}{claim:#1}}%
+
+\newcommand{\obslab}[1]{\label{obs:#1}}
+\newcommand{\obsref}[1]{\HLink{观察}{obs:#1}}%
+
+\newcommand{\remlab}[1]{\label{rem:#1}}
+\newcommand{\remref}[1]{\HLink{注}{rem:#1}}%
+
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\secref}[1]{\hyperref[sec:#1]{第~\ref*{sec:#1}~节}}
+
+\providecommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{\HLink{定义}{def:#1}}
+\newcommand{\defrefY}[2]{\hyperref[def:#1]{#2}}
+
+\providecommand{\eqlab}[1]{}%
+\renewcommand{\eqlab}[1]{\label{equation:#1}}
+\newcommand{\Eqref}[1]{\HLinkSuffix{式~(}{equation:#1}{)}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Standard mathematical delimiter & operator macros
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\pth}[1]{\mleft(#1\mright)}%
+\newcommand{\brc}[1]{\left\{ {#1} \right\}}
+\newcommand{\set}[1]{\brc{#1}}%
+\newcommand{\cardin}[1]{\left\lvert {#1} \right\rvert}%
+
+\newcommand{\R}{\mathbb{R}}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Compact list environments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newlist{compactenumA}{enumerate}{5}%
+\setlist[compactenumA]{itemsep=-0.5ex,topsep=0.5ex,partopsep=1ex,parsep=1ex,label=(\Alph*)}%
+
+\newlist{compactenuma}{enumerate}{5}%
+\setlist[compactenuma]{itemsep=-0.5ex,topsep=0.5ex,partopsep=1ex,parsep=1ex,label=(\alph*)}%
+
+\newlist{compactenumI}{enumerate}{5}%
+\setlist[compactenumI]{itemsep=-0.5ex,topsep=0.5ex,partopsep=1ex,parsep=1ex,label=(\Roman*)}%
+
+\newlist{compactenumi}{enumerate}{5}%
+\setlist[compactenumi]{itemsep=-0.5ex,topsep=0.5ex,partopsep=1ex,parsep=1ex,label=(\roman*)}%
+
+\newlist{compactitem}{itemize}{5}%
+\setlist[compactitem]{itemsep=-0.5ex,topsep=0.5ex,partopsep=1ex,parsep=1ex,label=\ensuremath{\bullet}}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\etal}{\textit{等}\xspace}
+
+\numberwithin{figure}{section}%
+\numberwithin{table}{section}%
+\numberwithin{equation}{section}%
+
+% Allow definition headings and emphasized terms to wrap cleanly without Overfull \hbox.
+\setlength{\emergencystretch}{3.5em}
+
+% 中文排版：不要将目录/页眉中的英文标题强制大写（保留 John、Lean 等原写法）
+\renewcommand{\MakeUppercase}[1]{#1}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Lean 4 code listing style
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{listings}%
+\usepackage{upquote}%
+\ifdefined\Umathchar
+   \IfFileExists{lean_listing_unicode.tex}{\input{lean_listing_unicode.tex}}{}%
+\fi
+\definecolor{leanblue}{rgb}{0, 0.2, 0.55}%
+\definecolor{leanred}{rgb}{0.65, 0.1, 0.1}%
+\lstdefinelanguage{Lean4}{
+   morekeywords=[1]{import,open,scoped,noncomputable,def,structure,where,theorem,lemma,by,let,if,then,else,fun},
+   morekeywords=[2]{Prop,Type},
+   morekeywords=[3]{sorry},
+   sensitive=true,
+   morecomment=[l]{--},
+   morecomment=[s]{/-}{-/},
+   morestring=[b]",
+}%
+\lstdefinestyle{leanstyle}{
+   language=Lean4,
+   basicstyle=\footnotesize\ttfamily,
+   keywordstyle=[1]\color{leanblue}\bfseries,
+   keywordstyle=[2]\color{leanblue},
+   keywordstyle=[3]\color{leanred}\bfseries,
+   commentstyle=\color{gray!80!black}\slshape,
+   numbers=left,
+   numberstyle=\tiny\color{gray!85!black},
+   numbersep=8pt,
+   frame=single,
+   framesep=4pt,
+   xleftmargin=18pt,
+   xrightmargin=4pt,
+   rulecolor=\color{gray!40},
+   backgroundcolor=\color{gray!4},
+   columns=fullflexible,
+   keepspaces=true,
+   upquote=true,
+   showstringspaces=false,
+   literate=
+      {³}{{$^3$}}1
+      {•}{{$\bullet$}}1
+      {ℝ}{{$\mathbb{R}$}}1
+      {→}{{$\;\to\;$}}1
+      {∃}{{$\exists\,$}}1
+      {∈}{{$\in$}}1
+      {∧}{{$\land$}}1
+      {⊂}{{$\subset$}}1
+      {⊆}{{$\subseteq$}}1
+      {⋃}{{\scalebox{0.72}{$\textstyle\bigcup$}}}1,
+}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Paper-specific commands (shared figure macros inside Ipe block)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%BeginIpePreamble
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\pth}[1]{\left(#1\right)}
+\providecommand{\set}[1]{\left\{#1\right\}}
+\providecommand{\cardin}[1]{\left\lvert#1\right\rvert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\linspan}{\operatorname{span}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Orth}{\operatorname{O}}
+\newcommand{\Bclosed}{\overline{B}}
+\newcommand{\Shad}[2]{\Sigma(#1, #2)}
+\newcommand{\SegFree}[1]{\mathcal{S}(#1)}
+\newcommand{\GenDir}[1]{\mathcal{G}(#1)}
+\newcommand{\sigmatilde}{\tilde{\sigma}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\iprod}[2]{\langle #1, #2 \rangle}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%EndIpePreamble
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

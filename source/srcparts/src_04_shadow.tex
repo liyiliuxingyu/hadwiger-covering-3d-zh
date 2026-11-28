@@ -1,0 +1,106 @@
+\section{Shadow Boundaries and Directions Parallel to Boundary Segments}
+\seclab{shadow-segments}
+
+We now show that $\set{+w, -w}$ illuminates $\partial K \setminus \Shad{K}{w}$ for every unit direction $w \in S^2$, and prove that almost every direction $w \in S^2$ belongs to $\SegFree{K}$, making $\Shad{K}{w}$ a continuous closed curve.
+
+\begin{lemma}[Illuminating outside the shadow boundary]
+    \lemlab{outside-shadow}
+    Let $K \subset \R^3$ be a convex body and let $w \in S^2$.
+    \begin{compactenumi}
+        \item The planar projection $D := \pi_w(K) \subset w^\perp$ is a $2$-dimensional convex body satisfying $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$, and every boundary point $x \in \partial K \setminus \Shad{K}{w}$ is illuminated by $+w$ or $-w$.
+        \item If $w \in \SegFree{K}$, then for every $z \in \partial_{w^\perp}(D)$ the fiber $K \cap \pi_w^{-1}(z)$ consists of a single point lying in $\Shad{K}{w}$.
+        \item Suppose $0 \in \interior(K)$ and $w \in \SegFree{K}$, and fix an orthonormal basis $(e_1(w), e_2(w))$ of $w^\perp$. Setting $u_w(\theta) := \cos\theta \, e_1(w) + \sin\theta \, e_2(w)$ and $z_w(\theta) := \mu_D(u_w(\theta))^{-1} u_w(\theta) \in \partial_{w^\perp}(D)$ for $\theta \in [0, 2\pi]$, the restriction $\pi_w|_{\Shad{K}{w}} : \Shad{K}{w} \to \partial_{w^\perp}(D)$ is a homeomorphism, and $\gamma_w(\theta) := (\pi_w|_{\Shad{K}{w}})^{-1}(z_w(\theta))$ is a continuous surjection from $[0, 2\pi]$ onto $\Shad{K}{w}$ (bijective on $[0, 2\pi)$) with $\gamma_w(0) = \gamma_w(2\pi)$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), $D = \pi_w(K)$ is compact and convex. Every open ball $B(p, r) \subseteq \interior(K)$ projects onto $B_{w^\perp}(\pi_w(p), r) \subseteq D$, so $\pi_w(\interior(K))$ is a nonempty open subset of $w^\perp$ contained in $\interior_{w^\perp}(D)$. Conversely, fix $p_0 \in \interior(K)$ and take any $z \in \interior_{w^\perp}(D)$. If $z = \pi_w(p_0)$, then $q := p_0 \in \interior(K)$ satisfies $\pi_w(q) = z$. If $z \neq \pi_w(p_0)$, choose $\delta > 0$ with $B_{w^\perp}(z, \delta) \subseteq D$ and choose $\varepsilon \in (0, 1)$ small enough that $\frac{\varepsilon}{1 - \varepsilon}\norm{z - \pi_w(p_0)}_2 < \delta$. Then $z' := z + \frac{\varepsilon}{1 - \varepsilon}(z - \pi_w(p_0)) \in B_{w^\perp}(z, \delta) \subseteq D$, so $z' = \pi_w(y')$ for some $y' \in K$. By \lemref{interior-closure}(i), $q := (1 - \varepsilon)y' + \varepsilon p_0 \in \interior(K)$, and $\pi_w(q) = (1 - \varepsilon)z' + \varepsilon \pi_w(p_0) = z$. Thus $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$.
+
+Now let $x \in \partial K \setminus \Shad{K}{w}$. Since $x \in K$ and $\pi_w(x) \notin \partial_{w^\perp}(D)$, \lemref{interior-closure}(ii) gives $z := \pi_w(x) \in \interior_{w^\perp}(D)$. Pick $q \in \interior(K)$ with $\pi_w(q) = z$. Then $q - x \in \ker(\pi_w) = \R w$, so $q - x = s w$ for some $s \in \R$. Because $q \in \interior(K)$ and $x \in \partial K = K \setminus \interior(K)$, we have $s \neq 0$. If $s > 0$, then $x + s(+w) = q \in \interior(K)$, and if $s < 0$, then $x + (-s)(-w) = q \in \interior(K)$ with $-s > 0$.
+
+For (ii), if $z \in \partial_{w^\perp}(D)$, then $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$ implies that the nonempty compact convex fiber $K \cap \pi_w^{-1}(z)$ is disjoint from $\interior(K)$ and hence contained in $\Shad{K}{w} \subseteq \partial K$. Because $w \in \SegFree{K}$, this subset of the line $z + \R w$ cannot contain two distinct points, so it is a singleton.
+
+For (iii), $\Shad{K}{w}$ is a closed subset of $\partial K$ and therefore compact. By (ii), $\pi_w|_{\Shad{K}{w}} : \Shad{K}{w} \to \partial_{w^\perp}(D)$ is a continuous bijection from a compact space onto a Hausdorff space, hence a homeomorphism. Since $0 \in \interior_{w^\perp}(D)$, \lemref{gauge-props}(i)--(ii) shows that $u \mapsto \mu_D(u)^{-1} u$ is a homeomorphism from $w^\perp \cap S^2$ onto $\partial_{w^\perp}(D)$ with inverse $z \mapsto z / \norm{z}_2$, yielding the stated properties of $\gamma_w$.
+\end{proof}
+
+\begin{lemma}[Lipschitz images on the sphere have measure zero]
+    \lemlab{lipschitz-null}
+    Let $[a, b] \subset \R$ ($a < b$) be an interval, let $T \subseteq [a, b]$ be an arbitrary subset, and let $F : T \to S^2$ satisfy $\norm{F(t_1) - F(t_2)}_2 \le L \abs{t_1 - t_2}$ for all $t_1, t_2 \in T$ and some constant $L \ge 0$. Then $\set{\pm F(t) : t \in T}$ is contained in a Borel subset of $S^2$ of $\sigmatilde$-measure $0$.
+\end{lemma}
+
+\begin{proof}
+For each integer $N \ge 1$, partition $[a, b]$ into $N$ subintervals $J_{N, 1}, \dots, J_{N, N}$ of length $\frac{b - a}{N}$. Whenever $T \cap J_{N, \nu} \neq \emptyset$, pick a representative $t_{N, \nu} \in T \cap J_{N, \nu}$ and set $u_{N, \nu} := F(t_{N, \nu}) \in S^2$. Setting $\delta_N := \frac{L(b - a)}{N}$, the Lipschitz bound places $\set{\pm F(t) : t \in T}$ inside the closed set
+\[
+   E_N := \bigcup_{\nu : T \cap J_{N, \nu} \neq \emptyset} \pth{\pth{S^2 \cap \Bclosed(u_{N, \nu}, \delta_N)} \cup \pth{S^2 \cap \Bclosed(-u_{N, \nu}, \delta_N)}}.
+\]
+For all $N > L(b - a)/2$, we have $\delta_N \in [0, 2]$, so \Eqref{cap-measure} gives $\sigmatilde(E_N) \le 2 N \cdot \frac{\delta_N^2}{4} = \frac{L^2(b - a)^2}{2 N}$. Hence $\bigcap_{N=1}^\infty E_N$ is a Borel subset of $S^2$ containing $\set{\pm F(t) : t \in T}$ with $\sigmatilde$-measure $0$.
+\end{proof}
+
+\begin{lemma}[Countability of flat boundary faces]
+    \lemlab{countable-faces}
+    Let $K \subset \R^3$ be a convex body with $0 \in \interior(K)$, and let $\mathcal{F}_2(K)$ denote the collection of all $2$-dimensional exposed faces of $K$, namely sets $F = K \cap H$ with $\dim(\aff(F)) = 2$ where $H = \set{x \in \R^3 : \iprod{n_F}{x} = h_K(n_F)}$ ($n_F \in S^2$). Then $\mathcal{F}_2(K)$ is at most countable, and $E_{\mathrm{flat}} := \bigcup_{F \in \mathcal{F}_2(K)} (n_F^\perp \cap S^2)$ is a Borel set with $\sigmatilde(E_{\mathrm{flat}}) = 0$.
+\end{lemma}
+
+\begin{proof}
+For each $F = K \cap H \in \mathcal{F}_2(K)$, we have $\aff(F) = H$ and $\beta_F := h_K(n_F) > 0$ since $0 \in \interior(K)$. Because $\dim(\aff(F)) = 2$, $F$ contains three affinely independent points whose $2$-simplex has nonempty interior in $H$, so $U_F := \interior_H(F) \neq \emptyset$. The open radial cone
+\[
+   C_F := \set{\tau x : \tau > 0,\, x \in U_F} = \set{z \in \R^3 : \iprod{n_F}{z} > 0 \text{ and } \frac{\beta_F}{\iprod{n_F}{z}}z \in U_F}
+\]
+is a nonempty open subset of $\R^3$. Suppose $z \in C_{F_1} \cap C_{F_2}$ for $F_1, F_2 \in \mathcal{F}_2(K)$, so $z = \tau_1 x_1 = \tau_2 x_2$ with $\tau_i > 0$ and $x_i \in U_{F_i} \subseteq \partial K$. By \lemref{gauge-props}(ii), $\tau_1 = \mu_K(z) = \tau_2$, whence $x_1 = x_2 =: x_* \in U_{F_1} \cap U_{F_2}$. Choose $\delta > 0$ so $B_{H_1}(x_*, \delta) \subseteq F_1 \subseteq K$. For every $v \in H_1 - H_1$ with $\norm{v}_2 < \delta$, we have $x_* \pm v \in K$, so $\iprod{n_{F_2}}{x_* \pm v} \le \beta_{F_2} = \iprod{n_{F_2}}{x_*}$, forcing $\iprod{n_{F_2}}{v} = 0$. Thus $H_1 - H_1 \subseteq n_{F_2}^\perp$, which with $x_* \in H_1 \cap H_2$ gives $H_1 = H_2$ and $F_1 = F_2$. Choosing a point of $\Q^3 \cap C_F$ in each cone shows $\mathcal{F}_2(K)$ is countable, and each great circle $n_F^\perp \cap S^2$ has $\sigmatilde$-measure $0$.
+\end{proof}
+
+\begin{theorem}[Directions parallel to boundary segments]
+    \thmlab{segment-free-measure}
+    For every convex body $K \subset \R^3$, the set $\SegFree{K}$ of segment-free directions is a Borel $G_\delta$ subset of $S^2$ with $\sigmatilde(\SegFree{K}) = 1$.
+\end{theorem}
+
+\begin{proof}
+Since $\SegFree{K + b} = \SegFree{K}$, translate $K$ so that $0 \in \interior(K)$.
+
+First, write $S^2 \setminus \SegFree{K} = \bigcup_{m=1}^\infty B_m$, where
+\[
+   B_m := \set{u \in S^2 : \exists a, b \in \partial K \text{ with } b - a = \ell u,\, \ell \ge \frac{1}{m},\text{ and } [a, b] \subseteq \partial K}.
+\]
+If $u_k \in B_m$ converges to $u \in S^2$ with witnesses $(a_k, b_k) \in \partial K \times \partial K$, compactness of $\partial K$ yields a convergent subsequence $(a_{k_r}, b_{k_r}) \to (a, b) \in \partial K \times \partial K$ satisfying $\ell := \norm{b - a}_2 \ge \frac{1}{m}$, $b - a = \ell u$, and $[a, b] \subseteq \partial K$. Hence each $B_m$ is closed in $S^2$, making $S^2 \setminus \SegFree{K}$ an $F_\sigma$ set and $\SegFree{K}$ a Borel $G_\delta$ set.
+
+Second, let $E_{\mathrm{flat}}$ be the measure-zero Borel set of \lemref{countable-faces}. Suppose $u \in (S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ is witnessed by a segment $[a, b] \subseteq \partial K$ ($a \neq b$, $b - a \in \R u$) and let $c \in (a, b)$ be an interior point of $[a, b]$. We claim there do not exist linearly independent vectors $w_1, w_2 \in \R^3$ with $c \pm w_1 \in K$ and $c \pm w_2 \in K$. Indeed, if such $w_1, w_2$ existed, \lemref{separation}(ii) would provide $n \in S^2$ with $\iprod{n}{x} \le \iprod{n}{c} = h_K(n)$ for all $x \in K$. The inequalities $\iprod{n}{c \pm w_i} \le \iprod{n}{c}$ force $\iprod{n}{w_i} = 0$ ($i = 1, 2$), so $c, c + w_1, c + w_2 \in K \cap H$ ($H := \set{\iprod{n}{x} = h_K(n)}$) are affinely independent and $F := K \cap H \in \mathcal{F}_2(K)$. Writing $c = (1 - \tau)a + \tau b$ ($\tau \in (0, 1)$) with $\iprod{n}{a}, \iprod{n}{b} \le h_K(n)$ forces $\iprod{n}{a} = \iprod{n}{b} = h_K(n)$, so $u \in n^\perp \cap S^2 \subseteq E_{\mathrm{flat}}$, a contradiction.
+
+Third, for any $u \in (S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ witnessed by $[a, b] \subseteq \partial K$, choose $j \in \set{1, 2, 3}$ maximizing $\abs{b_j - a_j} > 0$. Relabeling $a, b$ so $a_j < b_j$, choose an integer $m \ge 1$ with $b_j - a_j \ge \frac{3}{m}$ and pick a rational $q \in [a_j + \frac{1}{m}, b_j - \frac{1}{m}] \cap \Q$. Thus $(S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ is covered by the countably many sets $E_{j, m, q}$ ($j \in \set{1, 2, 3}$, integer $m \ge 1$, $q \in \Q \cap (\min_{x \in K} x_j, \max_{x \in K} x_j)$), where $E_{j, m, q}$ consists of all $u \in S^2 \setminus E_{\mathrm{flat}}$ witnessed by some $[a, b] \subseteq \partial K$ with $a_j + \frac{1}{m} \le q \le b_j - \frac{1}{m}$. By $\Orth(3)$-invariance of $\sigmatilde$, it suffices to show for $j = 3$ that each $E_{3, m, q}$ is contained in a Borel set of $\sigmatilde$-measure $0$.
+
+Fix an integer $m \ge 1$ and $q \in \Q \cap (\min_{x \in K} x_3, \max_{x \in K} x_3)$. The planar slice $Q := \set{x' \in \R^2 : (x', q) \in K}$ is compact and convex. Since $K = \overline{\interior(K)}$ (\lemref{interior-closure}(ii)), there exist $y_-, y_+ \in \interior(K)$ with $y_{-,3} < q < y_{+,3}$. The point $(o_q, q) \in [y_-, y_+]$ at height $q$ lies in $\interior(K)$, so $o_q \in \interior_{\R^2}(Q)$. Moreover, for any $x' \in \interior_{\R^2}(Q) \setminus \set{o_q}$, choosing $\eta > 0$ so $z' := x' + \eta(x' - o_q) \in Q$ gives $(x', q) = \frac{1}{1 + \eta}(z', q) + \frac{\eta}{1 + \eta}(o_q, q) \in \interior(K)$ by \lemref{interior-closure}(i), while $(x', q) \in \interior(K)$ implies $x' \in \interior_{\R^2}(Q)$. Thus $\partial_{\R^2}(Q)$ consists of all $x' \in \R^2$ with $(x', q) \in \partial K$.
+
+For each $u \in E_{3, m, q}$ witnessed by $[a, b] \subseteq \partial K$ ($a_3 + \frac{1}{m} \le q \le b_3 - \frac{1}{m}$), let $c = (c', q) \in (a, b)$ be the point of $[a, b]$ at height $q$, so $c' \in \partial_{\R^2}(Q)$, and set $v := \frac{b' - a'}{b_3 - a_3} \in \R^2$. Then $c \pm \frac{1}{m}(v, 1) \in [a, b] \subseteq K$, and $u = \pm \Phi(v)$ where $\Phi(v) := \frac{(v, 1)}{\sqrt{\norm{v}_2^2 + 1}} : \R^2 \to S^2$. Note that $\Phi$ is $1$-Lipschitz because for $z_i = (v_i, 1)$ ($\norm{z_i}_2 \ge 1$),
+\[
+   \norm{v_1 - v_2}_2^2 = \norm{z_1 - z_2}_2^2 = (\norm{z_1}_2 - \norm{z_2}_2)^2 + \norm{z_1}_2 \norm{z_2}_2 \norm{\Phi(v_1) - \Phi(v_2)}_2^2 \ge \norm{\Phi(v_1) - \Phi(v_2)}_2^2.
+\]
+Let $A_{m, q} \subseteq \partial_{\R^2}(Q)$ be the set of all such points $c'$. For each $c' \in A_{m, q}$, the slope $v = v(c') \in \R^2$ is uniquely determined by $c'$: if $v_1 \neq v_2$ both satisfied $(c' \pm \frac{1}{m}v_i, q \pm \frac{1}{m}) \in K$, then $\frac{1}{m}(v_1, 1)$ and $\frac{1}{m}(v_2, 1)$ would be linearly independent at $c = (c', q)$, contradicting the claim proved in the second step.
+
+Choose $0 < r_0 < R_0$ so $\Bclosed_{\R^2}(o_q, 2 r_0) \subseteq \interior_{\R^2}(Q)$ and $Q \subseteq \Bclosed_{\R^2}(o_q, R_0)$. For any unit vector $\xi \in S^1$ and orthogonal unit vector $\xi^\perp \in S^1$, every $t \in [-\frac{3}{2}r_0, \frac{3}{2}r_0]$ and $y \in [0, r_0]$ satisfy $\norm{t \xi^\perp + y \xi}_2 \le \frac{\sqrt{13}}{2}r_0 < 2 r_0$, placing $o_q + t \xi^\perp + y \xi \in \interior_{\R^2}(Q)$. Thus $\psi_\xi(t) := \sup\set{y \in \R : o_q + t \xi^\perp + y \xi \in Q}$ satisfies $r_0 < \psi_\xi(t) \le R_0$ and is concave on $[-\frac{3}{2}r_0, \frac{3}{2}r_0]$ by convexity of $Q$. On the open half-strip $W_\xi := \set{o_q + t \xi^\perp + y \xi : t \in (-\frac{r_0}{2}, \frac{r_0}{2}),\, y > 0}$, \lemref{interior-closure}(i) applied to $o_q + t \xi^\perp \in \interior_{\R^2}(Q)$ and $o_q + t \xi^\perp + \psi_\xi(t) \xi \in Q$ gives $\partial_{\R^2}(Q) \cap W_\xi = \set{o_q + t \xi^\perp + \psi_\xi(t) \xi : t \in (-\frac{r_0}{2}, \frac{r_0}{2})}$. Furthermore, $\psi_\xi$ is $M$-Lipschitz on $[-r_0, r_0]$ with $M := \frac{2 R_0}{r_0}$: given $t_1 \neq t_2$ in $[-r_0, r_0]$, relabel them so $\psi_\xi(t_2) \ge \psi_\xi(t_1)$, set $\delta := \abs{t_2 - t_1} > 0$, and define $t_0 := t_1 - \frac{r_0}{2}\sgn(t_2 - t_1) \in [-\frac{3}{2}r_0, \frac{3}{2}r_0]$. Concavity at $t_1 = \frac{\delta}{\delta + r_0/2} t_0 + \frac{r_0/2}{\delta + r_0/2} t_2$ gives
+\[
+   \frac{r_0}{2}\pth{\psi_\xi(t_2) - \psi_\xi(t_1)} \le \delta\pth{\psi_\xi(t_1) - \psi_\xi(t_0)} \le \delta R_0,
+\]
+whence $\abs{\psi_\xi(t_2) - \psi_\xi(t_1)} \le M \abs{t_2 - t_1}$.
+
+Every $p \in \partial_{\R^2}(Q)$ lies in $W_{\xi_p}$ for $\xi_p := \frac{p - o_q}{\norm{p - o_q}_2}$, so by compactness finitely many strips $W_{\xi_1}, \dots, W_{\xi_L}$ cover $\partial_{\R^2}(Q)$. Cover $\R^2$ by the countably many balls $B_{\R^2}(v_0, \frac{m r_0}{2})$ ($v_0 \in \Q^2$). Fix $\ell \in [L]$ and $v_0 \in \Q^2$, and let $T_{\ell, v_0}$ be the set of all $t \in (-\frac{r_0}{2}, \frac{r_0}{2})$ for which $c'(t) := o_q + t \xi_\ell^\perp + \psi_{\xi_\ell}(t) \xi_\ell \in A_{m, q}$ and $v(c'(t)) \in B_{\R^2}(v_0, \frac{m r_0}{2})$. Take any $t_1 < t_2$ in $T_{\ell, v_0}$, and set $c'_i := c'(t_i)$, $\bar{t} := \frac{t_1 + t_2}{2}$, and $\Delta v := v(c'_1) - v(c'_2)$. Taking midpoints of $(c'_1 + \frac{1}{m}v(c'_1), q + \frac{1}{m}) \in K$ with $(c'_2 - \frac{1}{m}v(c'_2), q - \frac{1}{m}) \in K$ and with signs reversed places both points
+\[
+   z_\pm := \frac{c'_1 + c'_2}{2} \pm \frac{\Delta v}{2m}
+   = o_q + (\bar{t} \pm s) \xi_\ell^\perp + \pth{\frac{\psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)}{2} \pm h} \xi_\ell
+\]
+inside $Q$, where $s := \frac{\iprod{\Delta v}{\xi_\ell^\perp}}{2m}$ and $h := \frac{\iprod{\Delta v}{\xi_\ell}}{2m}$. Since $\norm{\Delta v}_2 < m r_0$, we have $\abs{s} < \frac{r_0}{2}$ and $\bar{t} \pm \abs{s} \in (-r_0, r_0)$. If $\abs{s} > \frac{t_2 - t_1}{2}$, setting $a_\pm := \bar{t} \pm \abs{s} \in (-r_0, r_0)$ and $\lambda := \frac{1}{2} + \frac{t_2 - t_1}{4\abs{s}} \in (\frac{1}{2}, 1)$ gives $t_1 = \lambda a_- + (1 - \lambda)a_+$ and $t_2 = (1 - \lambda)a_- + \lambda a_+$. Concavity of $\psi_{\xi_\ell}$ and $z_\pm \in Q$ yield
+\[
+   \psi_{\xi_\ell}(a_-) + \psi_{\xi_\ell}(a_+)
+   \le \psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)
+   \le \psi_{\xi_\ell}(\bar{t} + s) + \psi_{\xi_\ell}(\bar{t} - s)
+   = \psi_{\xi_\ell}(a_-) + \psi_{\xi_\ell}(a_+),
+\]
+forcing $\psi_{\xi_\ell}(t_1) = \lambda \psi_{\xi_\ell}(a_-) + (1 - \lambda)\psi_{\xi_\ell}(a_+)$. For $p_\pm := o_q + a_\pm \xi_\ell^\perp + \psi_{\xi_\ell}(a_\pm) \xi_\ell \in Q$, we get $c'_1 = \lambda p_- + (1 - \lambda)p_+$ and $c'_1 \pm (1 - \lambda)(p_+ - p_-) \in [p_-, p_+] \subseteq Q$ with $p_+ \neq p_-$, so $(c'_1, q) \pm ((1 - \lambda)(p_+ - p_-), 0) \in K$ alongside $(c'_1, q) \pm \frac{1}{m}(v(c'_1), 1) \in K$, again contradicting the second step.
+
+Hence $\abs{s} \le \frac{t_2 - t_1}{2}$, so $\bar{t} \pm s \in [t_1, t_2] \subset (-r_0, r_0)$. By $M$-Lipschitzness of $\psi_{\xi_\ell}$ on $[-r_0, r_0]$,
+\[
+   \pm h \le \psi_{\xi_\ell}(\bar{t} \pm s) - \frac{\psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)}{2}
+   \le \frac{M}{2}\pth{\abs{\bar{t} \pm s - t_1} + \abs{\bar{t} \pm s - t_2}}
+   = \frac{M}{2}(t_2 - t_1),
+\]
+giving $\norm{\Phi(v(c'_1)) - \Phi(v(c'_2))}_2 \le \norm{\Delta v}_2 = 2m\sqrt{s^2 + h^2} \le m\sqrt{1 + M^2}\abs{t_2 - t_1}$. Applying \lemref{lipschitz-null} to $t \mapsto \Phi(v(c'(t)))$ on $T_{\ell, v_0} \subseteq [-\frac{r_0}{2}, \frac{r_0}{2}]$ and taking the countable union over $\ell \in [L]$, $v_0 \in \Q^2$, and $(j, m, q)$ together with $E_{\mathrm{flat}}$ shows $\sigmatilde(S^2 \setminus \SegFree{K}) = 0$.
+\end{proof}
+

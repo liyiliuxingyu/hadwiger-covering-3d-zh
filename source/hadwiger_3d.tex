@@ -1,0 +1,709 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\input{prefix}%
+
+
+\begin{document}
+
+\title{Hadwiger's Covering Conjecture in Three Dimensions}
+
+\author{%
+   Dror Aiger\DrorThanks{}%
+   \and%
+   Sariel Har-Peled\SarielThanks{}%
+   \and%
+   Goran \v{Z}u\v{z}i\'c\GoranThanks{}%
+}
+
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+Let $K \subset \R^3$ be an arbitrary convex body, that is, a compact convex subset of $\R^3$ with nonempty interior. We prove unconditionally that $K$ can be covered by eight smaller positive homothetic copies of itself: there exist a scalar $\lambda \in (0, 1)$ and translation vectors $v_1, \dots, v_8 \in \R^3$ such that
+\[
+   K \subseteq \bigcup_{i=1}^{8} (\lambda K + v_i).
+\]
+This resolves Hadwiger's covering conjecture in three dimensions.
+
+The proof works in Boltyanski's equivalent boundary illumination formulation and is completely self-contained. Parallelepipeds are covered directly by eight translates of $\frac{2}{3} K$. For any convex body $K$ that is not a parallelepiped, we place its centrally symmetric halved difference body $S = \frac{1}{2}(K - K)$ in John's position ($B^3 \subseteq S$) and show that the spherical average of its support function satisfies $8 \int_{S^2} h_S \, d\sigmatilde < 12$, with equality only for orthogonal cubes. Using outer polyhedral approximations together with Cauchy's planar perimeter formula, the full spherical measure of directions not parallel to any boundary segment of $K$, and lower semicontinuity of curve variation, we find a unit vector $w_* \in S^2$ whose shadow boundary $\Shad{K}{w_*}$ on $K$ itself is a continuous closed curve of $S$-length strictly less than $12$. Splitting $\Shad{K}{w_*}$ into six contiguous arcs of $S$-length strictly less than $2$ and applying Helly's theorem in $\R^3$ illuminates each arc with one direction, while $\pm w_*$ illuminate the remainder of $\partial K$. The proof was discovered using an experimental harness on top of Gemini~4 Carbon and formally verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+\seclab{intro}
+
+A subset $K \subset \R^d$ is a convex body if it is compact, convex, and has nonempty interior. Denote by $c(K)$ the smallest positive integer $m$ for which $K$ can be covered by $m$ smaller positive homothetic copies $\lambda_1 K + v_1, \dots, \lambda_m K + v_m$ with $\lambda_i \in (0, 1)$ and $v_i \in \R^d$. Every $d$-dimensional parallelepiped satisfies $c(K) = 2^d$, since a smaller positive homothet of the cube $[0, 1]^d$ can contain at most one of its $2^d$ vertices.
+
+In 1955, Levi~\cite{Levi55} proved that every planar convex body $K \subset \R^2$ satisfies $c(K) \le 4$, with equality if and only if $K$ is a parallelogram, and observed that every smooth convex body in $\R^d$ satisfies $c(K) \le d + 1$. Shortly thereafter, Hadwiger~\cite{Hadwiger57} and independently Gohberg and Markus~\cite{GM60} conjectured that $c(K) \le 2^d$ holds for every convex body $K \subset \R^d$. Boltyanski~\cite{Boltyanski60} reformulated the problem in terms of boundary illumination: $c(K)$ equals the smallest number of nonzero directions $u_1, \dots, u_m \in \R^d \setminus \set{0}$ such that for every boundary point $x \in \partial K$, the open ray $\set{x + t u_i : t > 0}$ meets $\interior(K)$ for at least one $i$.
+
+Despite extensive work over nearly seven decades, Hadwiger's conjecture has remained open in all dimensions $d \ge 3$. In three dimensions ($d = 3$), Lassak~\cite{Lassak84} proved $c(K) \le 8$ when $K \subset \R^3$ is centrally symmetric. For general three-dimensional convex bodies without symmetry assumptions, Papadoperakis~\cite{Papadoperakis99} established $c(K) \le 16$, and Prymak~\cite{Prymak23} improved the bound to $c(K) \le 14$.
+
+In this paper, we prove Hadwiger's covering conjecture unconditionally for all convex bodies in $\R^3$.
+
+\begin{theorem}[Hadwiger's covering conjecture in $\R^3$]
+    \thmlab{main}
+    Let $K \subset \R^3$ be a compact convex set with nonempty interior. There exist scalars $\lambda_1, \dots, \lambda_8 \in (0, 1)$ and translation vectors $v_1, \dots, v_8 \in \R^3$ such that
+    \[
+       K \subseteq \bigcup_{i=1}^{8} (\lambda_i K + v_i).
+    \]
+    Equivalently, there exist a single scalar $\lambda \in (0, 1)$ and translation vectors $v_1, \dots, v_8 \in \R^3$ such that $K \subseteq \bigcup_{i=1}^{8} (\lambda K + v_i)$, so $c(K) \le 8$.
+\end{theorem}
+
+Although we cite classical theorems of Helly~\cite{Helly23}, John~\cite{John48}, and Ewald \etal~\cite{ELR70} for historical context, we prove every geometric, combinatorial, and analytic statement used in the paper from scratch using only elementary linear algebra, multivariable calculus, and basic Lebesgue and Borel measure on $\R^3$.
+
+\subsection{Proof Overview}
+\seclab{overview}
+
+Before turning to formal definitions, we outline the four geometric ideas behind the proof of \thmref{main}.
+
+\paragraph{1. Illumination in $2 + 6 = 8$ directions.}
+Covering $K$ by eight smaller positive homothets is affine-invariant and equivalent to illuminating $\partial K$ by eight nonzero vectors (\propref{equiv-illumination} and \lemref{parallelepipeds}). If $K$ is a parallelepiped, eight translates of $\frac{2}{3} K$ cover $K$ directly, giving $c(K) = 8$. Assume henceforth that $K$ is not a parallelepiped and has been translated so that $0 \in \interior(K)$.
+
+Fix a unit vector $w \in S^2$ and let $\pi_w : \R^3 \to w^\perp$ be orthogonal projection onto the plane perpendicular to $w$. The shadow boundary $\Shad{K}{w}$ consists of all boundary points $x \in \partial K$ that project onto the boundary of the planar shadow $\pi_w(K)$. Every other boundary point $x \in \partial K \setminus \Shad{K}{w}$ projects into the relative interior of $\pi_w(K)$. Because $\pi_w(\interior(K)) = \interior_{w^\perp}(\pi_w(K))$, the vertical line through $x$ parallel to $w$ meets $\interior(K)$ at some point $q = x + s w$ with $s \neq 0$, so either $+w$ or $-w$ illuminates $x$ (\lemref{outside-shadow} and \figref{illumination-scheme}(a)). This holds without any smoothness assumption on $\partial K$, whether $x$ is a sharp conical vertex, an edge point, or an interior point of a flat face. Two directions $\{+w, -w\}$ therefore illuminate $\partial K \setminus \Shad{K}{w}$, leaving a budget of six directions to illuminate the shadow boundary $\Shad{K}{w}$ (\figref{illumination-scheme}(b)).
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/illumination_scheme}
+    \caption{The $2 + 6 = 8$ illumination scheme: (a) $-w_*$ and $+w_*$ illuminate $\partial K \setminus \Shad{K}{w_*}$, and (b) $\Shad{K}{w_*}$ splits into six contiguous arcs $\alpha_1, \dots, \alpha_6$ of $S$-length strictly less than $2$, each illuminated by one inward direction.}
+    \figlab{illumination-scheme}
+\end{figure}
+
+\paragraph{2. Covering short boundary arcs via Helly's theorem.}
+How long can a continuous curve $\gamma : [a, b] \to \partial K$ be if a single smaller homothet $\lambda_0 K + v$ ($\lambda_0 \in (0, 1)$) is guaranteed to cover it? Even when $K$ is not centrally symmetric, its halved difference body $S := \frac{1}{2}(K - K)$ is a centrally symmetric convex body containing $0$ in its interior, so its Minkowski gauge $\norm{\cdot}_S$ is a norm on $\R^3$. Suppose $\gamma$ has total $S$-variation $L_S(\gamma|_{[a, b]}) \le 2\lambda_0 < 2$. By Helly's theorem for compact convex sets in $\R^3$ (\lemref{helly}), the translates $\gamma(t) - \lambda_0 K$ ($t \in [a, b]$) share a common point $v$ as soon as any four of them intersect. Given any four ordered points $x_1, x_2, x_3, x_4$ along $\gamma$, their three consecutive chord differences satisfy $\frac{1}{2}\sum_{r=1}^3 \norm{x_{r+1} - x_r}_S \le \lambda_0$. Writing each chord as $x_{r+1} - x_r = a_r(w_r - u_r)$ with $u_r, w_r \in K$ and $a_r = \frac{1}{2}\norm{x_{r+1} - x_r}_S$, and setting $\tilde{v} := x_1 - (a_1 u_1 + a_2 u_2 + a_3 u_3)$, each $x_j - \tilde{v}$ ($j = 1, 2, 3, 4$) telescopes into a nonnegative combination $a_1 w_1 + \dots + a_{j-1} w_{j-1} + a_j u_j + \dots + a_3 u_3 + (\lambda_0 - a_1 - a_2 - a_3)\cdot 0 \in \lambda_0 K$ (\lemref{curve-covering} and \figref{curve-covering}). Because $0 \in \interior(K)$ and $\lambda_0 < 1$, the translate $\lambda_0 K + v$ lies inside $\interior(K) + v$, so $u = -v$ illuminates the entire arc. Consequently, whenever $\Shad{K}{w}$ is a closed curve of total $S$-variation strictly less than $6 \times 2 = 12$, dividing it into six arcs of equal $S$-variation illuminates $\Shad{K}{w}$ with six directions.
+
+\paragraph{3. Mean width in John's position and cube rigidity.}
+To compare $S$-variation with Euclidean geometry, we apply an invertible linear map placing $S = \frac{1}{2}(K - K)$ in John's position so that the unit ball $B^3$ is the maximum-volume origin-centered ellipsoid inside $S$ (\thmref{john}). Then $B^3 \subseteq S$ implies $\norm{v}_S \le \norm{v}_2$ for all $v \in \R^3$, while maximality of $\vol_3(B^3)$ yields contact vectors $\tilde{v}_1, \dots, \tilde{v}_r \in S^2 \cap \partial S$ and positive weights $\tilde{c}_1, \dots, \tilde{c}_r > 0$ satisfying $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$ and $\sum_{s=1}^r \tilde{c}_s = 3$. Since $\abs{\iprod{\tilde{v}_s}{x}} \le 1$ for every $x \in S$, expanding $\iprod{x}{u} = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{x}\iprod{\tilde{v}_s}{u}$ bounds $h_S(u) \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$. Averaging over $u \in S^2$ (where $\int_{S^2} \abs{\iprod{\tilde{v}_s}{u}} \, d\sigmatilde(u) = \frac{1}{2}$) gives $8 \int_{S^2} h_S \, d\sigmatilde \le 8 \cdot \frac{3}{2} = 12$, with equality if and only if the contact vectors form an orthonormal frame of $\R^3$ and $S$ is an orthogonal cube (\thmref{mean-width-rigidity}). Because $S = \frac{1}{2}(K - K)$ is a parallelepiped if and only if $K$ is a parallelepiped (\lemref{diff-parallelepiped}), every non-parallelepiped has a strict mean-width margin $8 \int_{S^2} h_S \, d\sigmatilde = 12 - \eta$ with $\eta > 0$. This explains why parallelepipeds must be treated first: on $[-1, 1]^3$, generic shadow boundaries have $S$-length identically $12$, leaving no room below the strict threshold $6 \times 2 = 12$.
+
+\paragraph{4. Avoiding the approximation trap via outer polytopes and Fatou's lemma.}
+A well-known pitfall in Hadwiger's problem is that $c(K)$ is upper semicontinuous, not lower semicontinuous, in the Hausdorff metric: smooth strictly convex bodies $K_k \subset \R^3$ satisfy $c(K_k) \le 4$ by Levi~\cite{Levi55}, yet can converge in Hausdorff distance to the cube $[0, 1]^3$ with $c([0, 1]^3) = 8$ because their homothety factors $\lambda_k$ approach $1$. One therefore cannot prove $c(K) \le 8$ merely by proving $c(P_k) \le 8$ on approximating polytopes $P_k \to K$.
+
+Instead, we never cover the approximating polytopes $P_k$. We sandwich $K \subseteq P_k \subseteq (1 + \frac{1}{k}) K$ by outer polytopes solely as a length-comparison tool. On each polytope $P_k$, Cauchy's 2D perimeter formula applied to planar projections $\pi_w(P_k)$ shows that the spherical average of the Euclidean length of $\Shad{P_k}{w}$ equals $\frac{1}{\pi}\sum_{e \in E(P_k)} \norm{q_e - p_e}_2 \theta(e) = 8 \int_{S^2} h_{S_{P_k}} \, d\sigmatilde \le (1 + \frac{1}{k})(12 - \eta)$ (\lemref{polyhedral-crofton}). Meanwhile, an elementary slice-concavity argument shows that the set $\SegFree{K} \subseteq S^2$ of directions parallel to no line segment on $\partial K$ has full spherical measure $\sigmatilde(\SegFree{K}) = 1$ (\thmref{segment-free-measure}). Applying Fatou's lemma on $\SegFree{K} \cap \bigcap_{k \ge 1} \GenDir{P_k}$ selects a single direction $w_* \in \SegFree{K}$ along which $\liminf_{k \to \infty} L_S(\gamma_k) \le 12 - \eta$. Because $w_* \in \SegFree{K}$, every boundary fiber of $K$ over $\partial_{w_*^\perp}(\pi_{w_*}(K))$ is a singleton, forcing the polyhedral shadow curves $\gamma_k(\theta)$ to converge pointwise to the radial parameterization $\gamma_{w_*}(\theta)$ of $\Shad{K}{w_*}$. Here lower semicontinuity works in our favor: pointwise convergence of curves can only decrease variation, yielding $L_S(\gamma_{w_*}) \le 12 - \eta < 12$ directly on the unapproximated body $K$ (\thmref{short-shadow}).
+
+\subsection{Formal Verification}
+\seclab{formal-verification}
+
+\thmref{main} and its complete proof have been formally verified in Lean~4 with Mathlib ($13{,}725$~lines across $34$~files, with no unproved steps and only Lean's standard axioms); \HLink{Appendix}{sec:lean-verification} prints the standalone $18$-line theorem statement verbatim, and the complete Lean~4 source is included in the arXiv ancillary files.
+
+\subsection{AI Disclosure}
+\seclab{ai-disclosure}
+
+An experimental harness at Google on top of Gemini~4 Carbon~\cite{Gemini4Carbon26} discovered the proof with minimal human steering from Dror Aiger and Goran \v{Z}u\v{z}i\'c, and an agentic harness on Gemini~4 Carbon produced the formal verification in Lean~4. Dror Aiger, Sariel Har-Peled, and Goran \v{Z}u\v{z}i\'c verified the mathematics and prepared the presentation of the paper.
+
+\section{Preliminaries and Illumination Equivalence}
+\seclab{preliminaries}
+
+For an integer $m \ge 1$, write $[m] := \set{1, \dots, m}$. Equip $\R^d$ ($d \ge 1$) with the standard Euclidean inner product $\iprod{x}{y} = \sum_{j=1}^d x_j y_j$ and norm $\norm{x}_2 = \sqrt{\iprod{x}{x}}$, and denote the standard basis of $\R^3$ by $e_1, e_2, e_3$. For $x \in \R^d$ and $r > 0$, write $B(x, r) := \set{y \in \R^d : \norm{y - x}_2 < r}$ for the open Euclidean ball and $\Bclosed(x, r) := \set{y \in \R^d : \norm{y - x}_2 \le r}$ for the closed ball. In $\R^3$, write $B^3 := \Bclosed(0, 1)$ for the closed unit ball and $S^2 := \set{u \in \R^3 : \norm{u}_2 = 1}$ for the unit sphere, and in $\R^2$ write $S^1 := \set{u \in \R^2 : \norm{u}_2 = 1}$. For any affine or linear subspace $W \subseteq \R^d$, write $B_W(z, r) := \set{y \in W : \norm{y - z}_2 < r}$, $\Bclosed_W(z, r) := \set{y \in W : \norm{y - z}_2 \le r}$, $\interior_W(E)$, and $\partial_W(E) := \overline{E} \setminus \interior_W(E)$ for the open ball, closed ball, interior, and boundary relative to $W$. Write $\GL_3(\R)$ for the group of invertible $3 \times 3$ real matrices and $\Orth(3) := \set{Q \in \R^{3 \times 3} : Q^\top Q = I_3}$ for the orthogonal group.
+
+Let $\vol_3$ denote $3$-dimensional Lebesgue measure on $\R^3$. Since $(0, 1] \times S^2 \to B^3 \setminus \set{0}$, $(r, u) \mapsto r u$, is a homeomorphism with inverse $x \mapsto (\norm{x}_2, x / \norm{x}_2)$, the radial sector $\set{r u : r \in (0, 1],\, u \in A}$ is a Borel subset of $\R^3$ for every Borel set $A \subseteq S^2$. We define the normalized spherical probability measure $\sigmatilde$ on $S^2$ by
+\[
+   \sigmatilde(A) := \frac{\vol_3\pth{\set{r u : r \in (0, 1],\, u \in A}}}{\vol_3(B^3)}.
+\]
+Because $\vol_3(Q E) = \abs{\det Q}\vol_3(E) = \vol_3(E)$ for every $Q \in \Orth(3)$, we have $\sigmatilde(Q A) = \sigmatilde(A)$ for all $Q \in \Orth(3)$ and all Borel sets $A \subseteq S^2$. Passing to spherical coordinates $x = (r\sin\psi\cos\phi,\, r\sin\psi\sin\phi,\, r\cos\psi)$ on $B^3$ ($r \in (0, 1]$, $\psi \in [0, \pi]$, $\phi \in [0, 2\pi)$, Jacobian $r^2\sin\psi$, $\vol_3(B^3) = \frac{4\pi}{3}$), every bounded or nonnegative Borel function $g : S^2 \to \R$ satisfies
+\begin{equation}
+   \int_{S^2} g(u) \, d\sigmatilde(u)
+   = \frac{1}{4\pi} \int_0^{2\pi} \int_0^\pi g(\sin\psi\cos\phi,\, \sin\psi\sin\phi,\, \cos\psi) \sin\psi \, d\psi \, d\phi.
+   \eqlab{spherical-integral}
+\end{equation}
+In particular, for any $u_0 \in S^2$ and $\delta \in [0, 2]$, choosing $Q \in \Orth(3)$ with $Q e_3 = u_0$ and noting that $\norm{u - u_0}_2 \le \delta$ on $S^2$ is equivalent to $\iprod{u}{u_0} \ge 1 - \frac{\delta^2}{2}$ yields the spherical cap identity
+\begin{equation}
+   \sigmatilde\pth{S^2 \cap \Bclosed(u_0, \delta)}
+   = \frac{1}{4\pi} \int_0^{2\pi} \int_0^{\arccos(1 - \delta^2/2)} \sin\psi \, d\psi \, d\phi
+   = \frac{\delta^2}{4},
+   \eqlab{cap-measure}
+\end{equation}
+and every great circle $n^\perp \cap S^2$ ($n \in S^2$) satisfies $\sigmatilde(n^\perp \cap S^2) = 0$.
+
+\begin{definition}[Convex body]
+    \deflab{convex-body}
+    A subset $K \subset \R^d$ is a \emphi{convex body} if $K$ is compact, convex, and has nonempty interior $\interior(K) \neq \emptyset$.
+\end{definition}
+
+\begin{definition}[Covering number]
+    \deflab{covering-number}
+    For a convex body $K \subset \R^3$, a \emphi{smaller positive homothet} of $K$ is a set of the form $\lambda K + v$ with $\lambda \in (0, 1)$ and $v \in \R^3$. The \emphi{covering number} $c(K)$ is the smallest integer $m \ge 1$ for which there exist $\lambda_1, \dots, \lambda_m \in (0, 1)$ and $v_1, \dots, v_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$.
+\end{definition}
+
+\begin{definition}[Parallelepiped]
+    \deflab{parallelepiped}
+    A subset $K \subset \R^3$ is a \emphi{parallelepiped} if $K = A([-1, 1]^3) + b$ for some invertible matrix $A \in \GL_3(\R)$ and vector $b \in \R^3$.
+\end{definition}
+
+\begin{definition}[Boundary illumination]
+    \deflab{illumination}
+    Let $K \subset \R^3$ be a convex body. A nonzero vector $u \in \R^3 \setminus \set{0}$ \emphi{illuminates} a boundary point $x \in \partial K$ if there exists $t > 0$ such that $x + t u \in \interior(K)$. A collection of nonzero vectors $u_1, \dots, u_m \in \R^3 \setminus \set{0}$ \emphi{illuminates $\partial K$} if every $x \in \partial K$ is illuminated by at least one $u_i$.
+\end{definition}
+
+\begin{definition}[Support function]
+    \deflab{support-function}
+    For a nonempty compact subset $C \subset \R^d$, its \emphi{support function} $h_C : \R^d \to \R$ is defined by $h_C(u) := \max_{x \in C} \iprod{x}{u}$.
+\end{definition}
+
+\begin{definition}[Minkowski gauge]
+    \deflab{minkowski-gauge}
+    For a convex body $C \subset \R^d$ satisfying $0 \in \interior(C)$, its \emphi{Minkowski gauge} $\mu_C : \R^d \to [0, \infty)$ is defined by $\mu_C(x) := \inf\set{t > 0 : x \in t C}$. When $C = -C$ is centrally symmetric, we also write $\norm{x}_C := \mu_C(x)$ and call $\norm{\cdot}_C$ the \emphi{Minkowski norm} of $C$.
+\end{definition}
+
+\begin{definition}[Halved difference body]
+    \deflab{difference-body}
+    For a convex body $K \subset \R^3$, its \emphi{halved difference body} is the set $S := \frac{1}{2}(K - K) = \set{\frac{1}{2}(x - y) : x, y \in K}$.
+\end{definition}
+
+\begin{definition}[Curve variation]
+    \deflab{curve-variation}
+    Let $C \subset \R^3$ be a centrally symmetric convex body with $0 \in \interior(C)$, and let $\gamma : [a, b] \to \R^3$ ($a < b$) be a continuous curve. The \emphi{$C$-variation} (or \emphi{$C$-length}) of $\gamma$ on $[a, b]$ is
+    \[
+       L_C(\gamma|_{[a, b]}) := \sup_{a = t_0 < t_1 < \dots < t_N = b} \sum_{r=1}^N \norm{\gamma(t_r) - \gamma(t_{r-1})}_C \in [0, \infty].
+    \]
+\end{definition}
+
+\begin{definition}[Shadow boundary]
+    \deflab{shadow-boundary}
+    For a convex body $K \subset \R^3$ and a unit vector $w \in S^2$, let $\pi_w(x) := x - \iprod{x}{w} w$ denote orthogonal projection onto the plane $w^\perp := \set{z \in \R^3 : \iprod{z}{w} = 0}$. The \emphi{shadow boundary} of $K$ in direction $w$ is the set
+    \[
+       \Shad{K}{w} := \partial K \cap \pi_w^{-1}\pth{\partial_{w^\perp}(\pi_w(K))}.
+    \]
+\end{definition}
+
+\begin{definition}[Segment-free directions]
+    \deflab{segment-free}
+    For a convex body $K \subset \R^3$, a unit vector $w \in S^2$ is a \emphi{segment-free direction} of $K$ if $\partial K$ contains no nondegenerate line segment parallel to $w$, meaning there do not exist distinct points $a, b \in \partial K$ with $[a, b] \subseteq \partial K$ and $b - a \in \R w$. Denote by $\SegFree{K} \subseteq S^2$ the set of all segment-free directions of $K$.
+\end{definition}
+
+We now record the basic topological and gauge properties of convex bodies.
+
+\begin{lemma}[Interior and closure of convex sets]
+    \lemlab{interior-closure}
+    Let $C \subseteq \R^d$ ($d \ge 1$) be convex with $p \in \interior(C)$.
+    \begin{compactenumi}
+        \item For every $x \in \overline{C}$ and every $t \in (0, 1]$, the point $(1 - t)x + t p$ belongs to $\interior(C)$.
+        \item If $C$ is closed, then $\interior(C)$ is convex, $C = \overline{\interior(C)}$, and $\partial C = C \setminus \interior(C)$. If $C$ is compact, then $\partial C$ is compact and nonempty.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), the case $t = 1$ gives $p \in \interior(C)$. Assume $t \in (0, 1)$ and choose $r > 0$ such that $B(p, r) \subseteq C$. Since $x \in \overline{C}$, there exists $y \in C$ with $\norm{y - x}_2 < \frac{t r}{2(1 - t)}$. Set $z_0 := (1 - t)x + t p$. For every $z \in B(z_0, \frac{t r}{2})$, the point $q := \frac{z - (1 - t)y}{t} = p + \frac{(z - z_0) + (1 - t)(x - y)}{t}$ satisfies
+\[
+   \norm{q - p}_2 \le \frac{\norm{z - z_0}_2}{t} + \frac{1 - t}{t}\norm{x - y}_2 < \frac{r}{2} + \frac{r}{2} = r,
+\]
+so $q \in B(p, r) \subseteq C$, and convexity of $C$ gives $z = (1 - t)y + t q \in C$. Thus $B(z_0, \frac{t r}{2}) \subseteq C$ and $z_0 \in \interior(C)$.
+
+For (ii), applying (i) to points of $\interior(C)$ shows $\interior(C)$ is convex. For every $x \in C$, $(1 - \frac{1}{k})x + \frac{1}{k}p \in \interior(C)$ converges to $x$ as $k \to \infty$, giving $C = \overline{\interior(C)}$ and $\partial C = C \setminus \interior(C)$. If $C$ is compact, $\partial C$ is closed in $C$ and hence compact, and for any unit vector $u \in \R^d$ the finite supremum $s_* := \sup\set{s \ge 0 : p + s u \in C} > 0$ satisfies $p + s_* u \in C \setminus \interior(C) = \partial C$.
+\end{proof}
+
+\begin{lemma}[Separation and supporting hyperplanes]
+    \lemlab{separation}
+    Let $V$ be a finite-dimensional real inner-product space equipped with $\norm{v} = \sqrt{\iprod{v}{v}}$.
+    \begin{compactenumi}
+        \item Let $Q \subseteq V$ be nonempty, closed, and convex, and let $y_0 \in V \setminus Q$. There exists a point $q_* \in Q$ minimizing $\norm{y_0 - q}$ over $q \in Q$, and the nonzero vector $w := y_0 - q_*$ satisfies $\iprod{w}{q} \le \iprod{w}{y_0} - \norm{w}^2$ for all $q \in Q$.
+        \item Let $C \subset \R^d$ be a convex body and let $x_0 \in \partial C$. There exists $n \in \R^d$ with $\norm{n}_2 = 1$ such that $\iprod{n}{x} \le \iprod{n}{x_0} = h_C(n)$ for all $x \in C$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), fix $q_1 \in Q$ and set $R := \norm{y_0 - q_1}$. The set $Q_0 := Q \cap \set{q \in V : \norm{y_0 - q} \le R}$ is nonempty and compact, so $q \mapsto \norm{y_0 - q}^2$ attains its minimum on $Q_0$ (and hence on all of $Q$) at some $q_* \in Q_0$. Since $y_0 \notin Q$, we have $w := y_0 - q_* \neq 0$. For any $q \in Q$ and $t \in (0, 1)$, convexity gives $(1 - t)q_* + t q \in Q$, so
+\[
+   \norm{w}^2 \le \norm{y_0 - q_* - t(q - q_*)}^2 = \norm{w}^2 - 2t\iprod{w}{q - q_*} + t^2\norm{q - q_*}^2.
+\]
+Dividing by $t > 0$ and letting $t \downarrow 0^+$ yields $\iprod{w}{q - q_*} \le 0$, so $\iprod{w}{q} \le \iprod{w}{q_*} = \iprod{w}{y_0} - \norm{w}^2$.
+
+For (ii), choose $y_k \in \R^d \setminus C$ with $y_k \to x_0$. By (i), for each $k \ge 1$ there exists a unit vector $n_k \in \R^d$ with $\iprod{n_k}{x} \le \iprod{n_k}{y_k}$ for all $x \in C$. Passing to a convergent subsequence $n_{k_j} \to n$ on the compact unit sphere and taking the limit gives $\iprod{n}{x} \le \iprod{n}{x_0}$ for all $x \in C$.
+\end{proof}
+
+\begin{lemma}[Properties of the Minkowski gauge]
+    \lemlab{gauge-props}
+    Let $C \subset \R^d$ be a convex body with $0 \in \interior(C)$, and choose $0 < r \le R$ such that $\Bclosed(0, r) \subseteq C \subseteq \Bclosed(0, R)$.
+    \begin{compactenumi}
+        \item For all $x, y \in \R^d$ and $\alpha \ge 0$, we have $\frac{1}{R}\norm{x}_2 \le \mu_C(x) \le \frac{1}{r}\norm{x}_2$, $\mu_C(\alpha x) = \alpha \mu_C(x)$, $\mu_C(x + y) \le \mu_C(x) + \mu_C(y)$, and $\abs{\mu_C(x) - \mu_C(y)} \le \frac{1}{r}\norm{x - y}_2$. If $C = -C$, then $\norm{\cdot}_C = \mu_C$ is a norm on $\R^d$.
+        \item The gauge characterizes $C$, its interior, and its boundary:
+        \[
+           C = \set{x \in \R^d : \mu_C(x) \le 1},
+           \;
+           \interior(C) = \set{x \in \R^d : \mu_C(x) < 1},
+           \;
+           \partial C = \set{x \in \R^d : \mu_C(x) = 1}.
+        \]
+        \item If $K \subset \R^3$ is a convex body, then $S = \frac{1}{2}(K - K)$ is a centrally symmetric convex body with $0 \in \interior(S)$, so $\norm{\cdot}_S$ is a norm on $\R^3$ with $S = \set{v \in \R^3 : \norm{v}_S \le 1}$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), $0 \in t C$ for all $t > 0$ gives $\mu_C(0) = 0$. For $x \neq 0$, $\frac{r}{\norm{x}_2}x \in \Bclosed(0, r) \subseteq C$ gives $\mu_C(x) \le \frac{1}{r}\norm{x}_2$, while $x \in t C \subseteq \Bclosed(0, t R)$ forces $t \ge \frac{1}{R}\norm{x}_2$, giving $\mu_C(x) \ge \frac{1}{R}\norm{x}_2$. Positive homogeneity is immediate, and $C = -C$ implies $\mu_C(-x) = \mu_C(x)$. For $x, y \in \R^d$ and $\varepsilon > 0$, choose $s \in (\mu_C(x), \mu_C(x) + \varepsilon)$ and $t \in (\mu_C(y), \mu_C(y) + \varepsilon)$ with $x \in s C$ and $y \in t C$. Convexity of $C$ puts $\frac{x + y}{s + t} = \frac{s}{s + t}\frac{x}{s} + \frac{t}{s + t}\frac{y}{t} \in C$, so $\mu_C(x + y) \le s + t < \mu_C(x) + \mu_C(y) + 2\varepsilon$. Letting $\varepsilon \downarrow 0^+$ proves subadditivity and $\abs{\mu_C(x) - \mu_C(y)} \le \frac{1}{r}\norm{x - y}_2$.
+
+For (ii), $x \in C$ implies $\mu_C(x) \le 1$. Conversely, if $\mu_C(x) \le 1$, either $x = 0 \in C$ or $0 < \mu_C(x) \le 1$, in which case taking $t_k \downarrow \mu_C(x)$ with $\frac{1}{t_k}x \in C$ and using closedness and convexity of $C$ with $0 \in C$ gives $\frac{1}{\mu_C(x)}x \in C$ and $x = \mu_C(x)(\frac{1}{\mu_C(x)}x) + (1 - \mu_C(x))0 \in C$. Continuity of $\mu_C$ makes $\set{\mu_C < 1}$ an open subset of $C$, while every $x \in \interior(C)$ satisfies $(1 + \delta)x \in C$ for small $\delta > 0$, giving $\mu_C(x) \le (1 + \delta)^{-1} < 1$. Thus $\interior(C) = \set{\mu_C < 1}$, and \lemref{interior-closure}(ii) gives $\partial C = \set{\mu_C = 1}$.
+
+For (iii), $S$ is the image of the compact convex set $K \times K$ under $(x, y) \mapsto \frac{1}{2}(x - y)$, hence compact and convex with $S = -S$. Picking $p_0 \in \interior(K)$ and $r > 0$ with $\Bclosed(p_0, r) \subseteq K$, every $z \in \Bclosed(0, r)$ satisfies $p_0 \pm z \in K$ and $z = \frac{1}{2}((p_0 + z) - (p_0 - z)) \in S$, so $0 \in \interior(S)$ and (i)--(ii) apply to $S$.
+\end{proof}
+
+\begin{proposition}[Equivalence of covering and illumination]
+    \proplab{equiv-illumination}
+    Let $K \subset \R^3$ be a convex body and let $m \ge 1$ be an integer. The following four statements are equivalent:
+    \begin{compactenumi}
+        \item There exist $\lambda_1, \dots, \lambda_m \in (0, 1)$ and $v_1, \dots, v_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$.
+        \item There exist $\lambda \in (0, 1)$ and $v_1, \dots, v_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\lambda K + v_i)$.
+        \item There exist $w_1, \dots, w_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$.
+        \item There exist nonzero vectors $u_1, \dots, u_m \in \R^3 \setminus \set{0}$ that illuminate $\partial K$.
+    \end{compactenumi}
+\end{proposition}
+
+\begin{proof}
+The implication (ii) $\implies$ (i) is immediate with $\lambda_i := \lambda$.
+
+For (i) $\implies$ (iii), fix $p_0 \in \interior(K)$. For each $i \in [m]$ and $z \in K$, \lemref{interior-closure}(i) gives $\lambda_i z + (1 - \lambda_i)p_0 \in \interior(K)$ because $\lambda_i \in (0, 1)$. Setting $w_i := v_i - (1 - \lambda_i)p_0$, we obtain $\lambda_i K + v_i \subseteq \interior(K) + w_i$, so $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$.
+
+For (iii) $\implies$ (ii), fix $p_0 \in \interior(K)$ and set $K_0 := K - p_0$, so $0 \in \interior(K_0)$ and $K_0 \subseteq \bigcup_{i=1}^m (\interior(K_0) + w_i)$. By \lemref{gauge-props}(i)--(ii), the function $f(y) := \min_{1 \le i \le m} \mu_{K_0}(y - w_i)$ is continuous on the compact set $K_0$ and satisfies $f(y) < 1$ for every $y \in K_0$. Hence $\lambda := \max\pth{\frac{1}{2}, \max_{y \in K_0} f(y)} \in (0, 1)$, and every $y \in K_0$ satisfies $\mu_{K_0}(y - w_i) \le \lambda$ for some $i \in [m]$, meaning $K_0 \subseteq \bigcup_{i=1}^m (\lambda K_0 + w_i)$. Adding $p_0$ gives $K \subseteq \bigcup_{i=1}^m (\lambda K + v_i)$ with $v_i := w_i + (1 - \lambda)p_0$.
+
+For (iii) $\implies$ (iv), set $u_i := -w_i$ if $w_i \neq 0$, and $u_i := e_1$ if $w_i = 0$. Given $x \in \partial K$, pick $i \in [m]$ with $x \in \interior(K) + w_i$. Because $x \in \partial K = K \setminus \interior(K)$, we must have $w_i \neq 0$, so $u_i = -w_i \neq 0$ and $x + 1 \cdot u_i = x - w_i \in \interior(K)$.
+
+For (iv) $\implies$ (iii), for each $i \in [m]$ and $s > 0$ let $U_i(s) := \interior(K) - s u_i$. If $0 < s_1 < s_2$ and $x \in K \cap U_i(s_2)$, then $x \in K$ and $x + s_2 u_i \in \interior(K)$, so \lemref{interior-closure}(i) gives $x + s_1 u_i = (1 - \frac{s_1}{s_2})x + \frac{s_1}{s_2}(x + s_2 u_i) \in \interior(K)$ and hence $x \in K \cap U_i(s_1)$. Thus the relatively open sets $W_n := \bigcup_{i=1}^m (K \cap U_i(1/n))$ ($n \ge 1$) satisfy $W_1 \subseteq W_2 \subseteq \cdots$. Every $x \in \partial K$ satisfies $x + t_x u_i \in \interior(K)$ for some $i \in [m]$ and $t_x > 0$, placing $x \in W_n$ for all $n \ge 1/t_x$, while every $x \in \interior(K)$ has $B(x, \rho) \subseteq \interior(K)$ for some $\rho > 0$ and lies in $W_n$ for all $n > \norm{u_1}_2 / \rho$. By compactness of $K$, $K = W_N$ for some $N \ge 1$, giving $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$ with $w_i := -\frac{1}{N}u_i$.
+\end{proof}
+
+\begin{lemma}[Affine invariance and parallelepipeds]
+    \lemlab{parallelepipeds}
+    \begin{compactenumi}
+        \item For every invertible affine map $\Phi(x) = A x + b$ ($A \in \GL_3(\R)$, $b \in \R^3$) and every convex body $K \subset \R^3$, we have $c(\Phi(K)) = c(K)$.
+        \item Every parallelepiped $K \subset \R^3$ satisfies $c(K) = 8$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), if $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$, then $\Phi(K) \subseteq \bigcup_{i=1}^m (\lambda_i \Phi(K) + A v_i + (1 - \lambda_i)b)$, so $c(\Phi(K)) \le c(K)$, and applying $\Phi^{-1}$ gives equality.
+
+For (ii), by (i) it suffices to show $c([0, 1]^3) = 8$. For every $x = (x_1, x_2, x_3) \in [0, 1]^3$, define $\sigma = (\sigma_1, \sigma_2, \sigma_3) \in \set{0, 1}^3$ by setting $\sigma_j := 0$ if $x_j \le \frac{1}{2}$ and $\sigma_j := 1$ if $x_j > \frac{1}{2}$. In both cases $x_j \in [\frac{1}{3}\sigma_j, \frac{2}{3} + \frac{1}{3}\sigma_j]$, so $[0, 1]^3 \subseteq \bigcup_{\sigma \in \set{0, 1}^3} (\frac{2}{3}[0, 1]^3 + \frac{1}{3}\sigma)$ and $c([0, 1]^3) \le 8$. Conversely, if $[0, 1]^3 \subseteq \bigcup_{i=1}^m (\lambda_i[0, 1]^3 + v_i)$ with $\lambda_i \in (0, 1)$, each box $\prod_{j=1}^3 [v_{i,j}, v_{i,j} + \lambda_i]$ has coordinate width $\lambda_i < 1$ and contains at most one vertex of $\set{0, 1}^3$, forcing $m \ge 8$.
+\end{proof}
+
+\section{Covering Short Curves by a Single Homothet}
+\seclab{short-curves}
+
+We next prove Carath\'eodory's theorem, Helly's theorem for compact convex sets, continuity of curve variation, and the curve-covering lemma for arcs of $S$-length strictly less than $2$.
+
+\begin{lemma}[Carath\'eodory's theorem]
+    \lemlab{caratheodory}
+    Let $X \subseteq \R^d$ ($d \ge 1$) be nonempty. Every $z \in \conv(X)$ can be written as $z = \sum_{j=0}^d \lambda_j x_j$ with $x_0, \dots, x_d \in X$, $\lambda_j \ge 0$, and $\sum_{j=0}^d \lambda_j = 1$. In particular, if $X$ is compact, then $\conv(X)$ is compact.
+\end{lemma}
+
+\begin{proof}
+Write $z = \sum_{j=1}^k \mu_j x_j$ with $x_j \in X$, $\mu_j > 0$, $\sum_{j=1}^k \mu_j = 1$, and $k \ge 1$ minimal. If $k \ge d + 2$, the $k - 1 \ge d + 1$ vectors $x_2 - x_1, \dots, x_k - x_1 \in \R^d$ are linearly dependent, so there exist scalars $\alpha_2, \dots, \alpha_k \in \R$, not all zero, with $\sum_{j=2}^k \alpha_j(x_j - x_1) = 0$. Setting $\alpha_1 := -\sum_{j=2}^k \alpha_j$ gives $\sum_{j=1}^k \alpha_j = 0$ and $\sum_{j=1}^k \alpha_j x_j = 0$, with $\alpha_j > 0$ for at least one $j$. Let $\tau := \min\set{\mu_j / \alpha_j : \alpha_j > 0} > 0$, and set $\tilde{\mu}_j := \mu_j - \tau \alpha_j \ge 0$. Then $\sum_{j=1}^k \tilde{\mu}_j = 1$, $\sum_{j=1}^k \tilde{\mu}_j x_j = z$, and at least one $\tilde{\mu}_{j_0}$ vanishes, contradicting minimality of $k$. Thus $k \le d + 1$, and repeating $x_1$ with weight $0$ if needed gives $d + 1$ terms. When $X$ is compact, $\conv(X)$ is the continuous image of $\set{(\lambda_0, \dots, \lambda_d) \in [0, 1]^{d+1} : \sum_{j=0}^d \lambda_j = 1} \times X^{d+1}$ and is therefore compact.
+\end{proof}
+
+\begin{lemma}[Radon's lemma and Helly's theorem]
+    \lemlab{helly}
+    \begin{compactenumi}
+        \item Any $d + 2$ points $p_1, \dots, p_{d+2} \in \R^d$ admit a partition $[d + 2] = I_+ \sqcup I_-$ into two nonempty subsets such that $\conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-} \neq \emptyset$.
+        \item Let $\set{C_\beta}_{\beta \in \mathcal{I}}$ ($\mathcal{I} \neq \emptyset$) be a family of compact convex subsets of $\R^d$. If every subfamily of at most $d + 1$ sets has nonempty intersection, then $\bigcap_{\beta \in \mathcal{I}} C_\beta \neq \emptyset$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), since $p_2 - p_1, \dots, p_{d+2} - p_1 \in \R^d$ are linearly dependent, there exists $\alpha \in \R^{d+2} \setminus \set{0}$ with $\sum_{r=1}^{d+2} \alpha_r = 0$ and $\sum_{r=1}^{d+2} \alpha_r p_r = 0$. Set $I_+ := \set{i : \alpha_i > 0}$ and $I_- := \set{j : \alpha_j \le 0}$. Both sets are nonempty, $M := \sum_{i \in I_+} \alpha_i = \sum_{j \in I_-} (-\alpha_j) > 0$, and $\sum_{i \in I_+} \frac{\alpha_i}{M}p_i = \sum_{j \in I_-} \frac{-\alpha_j}{M}p_j$ lies in $\conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-}$.
+
+For (ii), we first prove by induction on $N \ge 1$ that every finite subfamily $C_{\beta_1}, \dots, C_{\beta_N}$ has nonempty intersection. For $N \le d + 1$ this holds by assumption. If $N \ge d + 2$ and every $(N - 1)$-subfamily intersects, choose $p_r \in \bigcap_{k \in [N] \setminus \set{r}} C_{\beta_k}$ for each $r \in [d + 2]$. By (i), $[d + 2] = I_+ \sqcup I_-$ ($I_+, I_- \neq \emptyset$) with a common point $z \in \conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-}$. For every $k \in [N]$, either $k \notin I_+$ (so $p_i \in C_{\beta_k}$ for all $i \in I_+$, hence $z \in C_{\beta_k}$) or $k \in I_+$ (so $k \notin I_-$, hence $p_j \in C_{\beta_k}$ for all $j \in I_-$ and $z \in C_{\beta_k}$). Thus $z \in \bigcap_{k=1}^N C_{\beta_k}$.
+
+For an arbitrary index set $\mathcal{I} \neq \emptyset$, fix $\beta_0 \in \mathcal{I}$. If $\bigcap_{\beta \in \mathcal{I}} C_\beta = \emptyset$, the open sets $\set{\R^d \setminus C_\beta : \beta \in \mathcal{I}}$ cover the compact set $C_{\beta_0}$, so a finite subcover gives $C_{\beta_0} \cap \bigcap_{s=1}^r C_{\beta_s} = \emptyset$, contradicting the finite case.
+\end{proof}
+
+\begin{lemma}[Additivity and continuity of curve variation]
+    \lemlab{variation-continuity}
+    Let $C \subset \R^3$ be a centrally symmetric convex body with $0 \in \interior(C)$, and let $\gamma : [a, b] \to \R^3$ ($a < b$) be a continuous curve with $L_C(\gamma|_{[a, b]}) < \infty$. Define $V : [a, b] \to [0, L_C(\gamma|_{[a, b]})]$ by $V(a) := 0$ and $V(t) := L_C(\gamma|_{[a, t]})$ for $t \in (a, b]$. Then $V(t_2) - V(t_1) = L_C(\gamma|_{[t_1, t_2]})$ for all $a \le t_1 < t_2 \le b$, and $V$ is continuous and nondecreasing on $[a, b]$.
+\end{lemma}
+
+\begin{proof}
+For $a \le t_1 < t_2 < t_3 \le b$, concatenating partitions of $[t_1, t_2]$ and $[t_2, t_3]$ shows $L_C(\gamma|_{[t_1, t_2]}) + L_C(\gamma|_{[t_2, t_3]}) \le L_C(\gamma|_{[t_1, t_3]})$, whereas inserting $t_2$ into any partition of $[t_1, t_3]$ and applying the triangle inequality for $\norm{\cdot}_C$ (\lemref{gauge-props}(i)) gives the reverse inequality. Thus $V(t_2) - V(t_1) = L_C(\gamma|_{[t_1, t_2]}) \ge 0$.
+
+To check right-continuity at $t_0 \in [a, b)$, let $\varepsilon > 0$ and choose a partition $t_0 = \tau_0 < \tau_1 < \dots < \tau_N = b$ with $\sum_{r=1}^N \norm{\gamma(\tau_r) - \gamma(\tau_{r-1})}_C > L_C(\gamma|_{[t_0, b]}) - \frac{\varepsilon}{2}$. By continuity of $\gamma$ at $t_0$ and \lemref{gauge-props}(i), there exists $\delta \in (0, \tau_1 - t_0)$ such that $\norm{\gamma(t) - \gamma(t_0)}_C < \frac{\varepsilon}{2}$ for all $t \in (t_0, t_0 + \delta)$. Using the partition $t < \tau_1 < \dots < \tau_N = b$ of $[t, b]$ and the triangle inequality gives
+\[
+   L_C(\gamma|_{[t, b]})
+   \ge \norm{\gamma(\tau_1) - \gamma(t)}_C + \sum_{r=2}^N \norm{\gamma(\tau_r) - \gamma(\tau_{r-1})}_C
+   > L_C(\gamma|_{[t_0, b]}) - \varepsilon,
+\]
+so $0 \le V(t) - V(t_0) = L_C(\gamma|_{[t_0, b]}) - L_C(\gamma|_{[t, b]}) < \varepsilon$. Left-continuity at $t_0 \in (a, b]$ follows symmetrically by partitioning $[a, t_0]$.
+\end{proof}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/curve_covering}
+    \caption{Covering a short arc (\lemref{curve-covering}): (a) chord differences $x_{r+1} - x_r = a_r(w_r - u_r)$ with $u_r, w_r \in K$, and (b) four ordered points $x_1, x_2, x_3, x_4$ along $\gamma([a, b])$ enclosed by a single smaller homothet $\lambda_0 K + v$.}
+    \figlab{curve-covering}
+\end{figure}
+
+\begin{lemma}[Covering short curves by a single homothet]
+    \lemlab{curve-covering}
+    Let $K \subset \R^3$ be a convex body with $0 \in \interior(K)$ and halved difference body $S = \frac{1}{2}(K - K)$. Let $\gamma : [a, b] \to \R^3$ ($a < b$) be a continuous curve satisfying $L_S(\gamma|_{[a, b]}) < 2$, and set $\lambda_0 := \max\pth{\frac{1}{2}L_S(\gamma|_{[a, b]}), \frac{1}{2}} \in [\frac{1}{2}, 1)$. Then there exists $v \in \R^3$ such that $\gamma([a, b]) \subseteq \lambda_0 K + v$. If moreover $\gamma([a, b]) \subseteq \partial K$, then $v \neq 0$ and the vector $u := -v \in \R^3 \setminus \set{0}$ illuminates every point of $\gamma([a, b])$ in $K$.
+\end{lemma}
+
+\begin{proof}
+For each $t \in [a, b]$, the set $C_t := \gamma(t) - \lambda_0 K$ is compact and convex. Let $F \subseteq [a, b]$ be any finite subset with $1 \le \cardin{F} \le 4$. List the elements of $F$ in nondecreasing order (repeating the largest element if $\cardin{F} < 4$) as $a \le t_1 \le t_2 \le t_3 \le t_4 \le b$, and set $x_j := \gamma(t_j)$ for $j \in [4]$ (\figref{curve-covering}). If $t_1 = t_4$, then $\sum_{r=1}^3 \norm{x_{r+1} - x_r}_S = 0 \le 2\lambda_0$. Otherwise, dropping repeated consecutive values among $t_1, \dots, t_4$ and adjoining $a$ (if $a < t_1$) and $b$ (if $t_4 < b$) embeds the distinct values into a strict partition of $[a, b]$, yielding
+\[
+   \sum_{r=1}^3 \norm{x_{r+1} - x_r}_S \le L_S(\gamma|_{[a, b]}) \le 2\lambda_0.
+\]
+For each $r \in \set{1, 2, 3}$, set $a_r := \frac{1}{2}\norm{x_{r+1} - x_r}_S \ge 0$, so $A := a_1 + a_2 + a_3 \le \lambda_0$. If $a_r = 0$, then $x_{r+1} = x_r$ and we set $u_r = w_r := 0 \in K$. If $a_r > 0$, then $\norm{\frac{x_{r+1} - x_r}{2 a_r}}_S = 1$, so \lemref{gauge-props}(iii) gives $\frac{x_{r+1} - x_r}{2 a_r} \in S = \frac{1}{2}(K - K)$, meaning $x_{r+1} - x_r = a_r(w_r - u_r)$ for some $u_r, w_r \in K$. Define $\tilde{v} := x_1 - (a_1 u_1 + a_2 u_2 + a_3 u_3)$. Using $x_{r+1} = x_r + a_r w_r - a_r u_r$ and $0 \in K$, we obtain
+\begin{align*}
+   x_1 - \tilde{v} &= a_1 u_1 + a_2 u_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+   x_2 - \tilde{v} &= a_1 w_1 + a_2 u_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+   x_3 - \tilde{v} &= a_1 w_1 + a_2 w_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+   x_4 - \tilde{v} &= a_1 w_1 + a_2 w_2 + a_3 w_3 + (\lambda_0 - A)\cdot 0.
+\end{align*}
+Because $a_1, a_2, a_3, \lambda_0 - A \ge 0$ sum to $\lambda_0 > 0$ and $u_r, w_r, 0 \in K$, convexity of $K$ places $x_j - \tilde{v} \in \lambda_0 K$ for each $j \in [4]$, so $\tilde{v} \in \bigcap_{t \in F} C_t$. By Helly's theorem in $\R^3$ (\lemref{helly}(ii)), there exists $v \in \bigcap_{t \in [a, b]} C_t$, which means $\gamma([a, b]) \subseteq \lambda_0 K + v$.
+
+Finally, suppose $\gamma([a, b]) \subseteq \partial K$. For every $x \in \gamma([a, b])$, write $x = \lambda_0 q + v$ with $q \in K$. Since $0 \in \interior(K)$ and $\lambda_0 \in (0, 1)$, \lemref{interior-closure}(i) gives $\lambda_0 q = \lambda_0 q + (1 - \lambda_0)0 \in \interior(K)$. If $v = 0$, then $x = \lambda_0 q \in \interior(K)$, contradicting $x \in \partial K$. Hence $v \neq 0$, and $x + 1 \cdot (-v) = \lambda_0 q \in \interior(K)$, so $u = -v$ illuminates $\gamma([a, b])$.
+\end{proof}
+
+\section{Shadow Boundaries and Directions Parallel to Boundary Segments}
+\seclab{shadow-segments}
+
+We now show that $\set{+w, -w}$ illuminates $\partial K \setminus \Shad{K}{w}$ for every unit direction $w \in S^2$, and prove that almost every direction $w \in S^2$ belongs to $\SegFree{K}$, making $\Shad{K}{w}$ a continuous closed curve.
+
+\begin{lemma}[Illuminating outside the shadow boundary]
+    \lemlab{outside-shadow}
+    Let $K \subset \R^3$ be a convex body and let $w \in S^2$.
+    \begin{compactenumi}
+        \item The planar projection $D := \pi_w(K) \subset w^\perp$ is a $2$-dimensional convex body satisfying $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$, and every boundary point $x \in \partial K \setminus \Shad{K}{w}$ is illuminated by $+w$ or $-w$.
+        \item If $w \in \SegFree{K}$, then for every $z \in \partial_{w^\perp}(D)$ the fiber $K \cap \pi_w^{-1}(z)$ consists of a single point lying in $\Shad{K}{w}$.
+        \item Suppose $0 \in \interior(K)$ and $w \in \SegFree{K}$, and fix an orthonormal basis $(e_1(w), e_2(w))$ of $w^\perp$. Setting $u_w(\theta) := \cos\theta \, e_1(w) + \sin\theta \, e_2(w)$ and $z_w(\theta) := \mu_D(u_w(\theta))^{-1} u_w(\theta) \in \partial_{w^\perp}(D)$ for $\theta \in [0, 2\pi]$, the restriction $\pi_w|_{\Shad{K}{w}} : \Shad{K}{w} \to \partial_{w^\perp}(D)$ is a homeomorphism, and $\gamma_w(\theta) := (\pi_w|_{\Shad{K}{w}})^{-1}(z_w(\theta))$ is a continuous surjection from $[0, 2\pi]$ onto $\Shad{K}{w}$ (bijective on $[0, 2\pi)$) with $\gamma_w(0) = \gamma_w(2\pi)$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), $D = \pi_w(K)$ is compact and convex. Every open ball $B(p, r) \subseteq \interior(K)$ projects onto $B_{w^\perp}(\pi_w(p), r) \subseteq D$, so $\pi_w(\interior(K))$ is a nonempty open subset of $w^\perp$ contained in $\interior_{w^\perp}(D)$. Conversely, fix $p_0 \in \interior(K)$ and take any $z \in \interior_{w^\perp}(D)$. If $z = \pi_w(p_0)$, then $q := p_0 \in \interior(K)$ satisfies $\pi_w(q) = z$. If $z \neq \pi_w(p_0)$, choose $\delta > 0$ with $B_{w^\perp}(z, \delta) \subseteq D$ and choose $\varepsilon \in (0, 1)$ small enough that $\frac{\varepsilon}{1 - \varepsilon}\norm{z - \pi_w(p_0)}_2 < \delta$. Then $z' := z + \frac{\varepsilon}{1 - \varepsilon}(z - \pi_w(p_0)) \in B_{w^\perp}(z, \delta) \subseteq D$, so $z' = \pi_w(y')$ for some $y' \in K$. By \lemref{interior-closure}(i), $q := (1 - \varepsilon)y' + \varepsilon p_0 \in \interior(K)$, and $\pi_w(q) = (1 - \varepsilon)z' + \varepsilon \pi_w(p_0) = z$. Thus $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$.
+
+Now let $x \in \partial K \setminus \Shad{K}{w}$. Since $x \in K$ and $\pi_w(x) \notin \partial_{w^\perp}(D)$, \lemref{interior-closure}(ii) gives $z := \pi_w(x) \in \interior_{w^\perp}(D)$. Pick $q \in \interior(K)$ with $\pi_w(q) = z$. Then $q - x \in \ker(\pi_w) = \R w$, so $q - x = s w$ for some $s \in \R$. Because $q \in \interior(K)$ and $x \in \partial K = K \setminus \interior(K)$, we have $s \neq 0$. If $s > 0$, then $x + s(+w) = q \in \interior(K)$, and if $s < 0$, then $x + (-s)(-w) = q \in \interior(K)$ with $-s > 0$.
+
+For (ii), if $z \in \partial_{w^\perp}(D)$, then $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$ implies that the nonempty compact convex fiber $K \cap \pi_w^{-1}(z)$ is disjoint from $\interior(K)$ and hence contained in $\Shad{K}{w} \subseteq \partial K$. Because $w \in \SegFree{K}$, this subset of the line $z + \R w$ cannot contain two distinct points, so it is a singleton.
+
+For (iii), $\Shad{K}{w}$ is a closed subset of $\partial K$ and therefore compact. By (ii), $\pi_w|_{\Shad{K}{w}} : \Shad{K}{w} \to \partial_{w^\perp}(D)$ is a continuous bijection from a compact space onto a Hausdorff space, hence a homeomorphism. Since $0 \in \interior_{w^\perp}(D)$, \lemref{gauge-props}(i)--(ii) shows that $u \mapsto \mu_D(u)^{-1} u$ is a homeomorphism from $w^\perp \cap S^2$ onto $\partial_{w^\perp}(D)$ with inverse $z \mapsto z / \norm{z}_2$, yielding the stated properties of $\gamma_w$.
+\end{proof}
+
+\begin{lemma}[Lipschitz images on the sphere have measure zero]
+    \lemlab{lipschitz-null}
+    Let $[a, b] \subset \R$ ($a < b$) be an interval, let $T \subseteq [a, b]$ be an arbitrary subset, and let $F : T \to S^2$ satisfy $\norm{F(t_1) - F(t_2)}_2 \le L \abs{t_1 - t_2}$ for all $t_1, t_2 \in T$ and some constant $L \ge 0$. Then $\set{\pm F(t) : t \in T}$ is contained in a Borel subset of $S^2$ of $\sigmatilde$-measure $0$.
+\end{lemma}
+
+\begin{proof}
+For each integer $N \ge 1$, partition $[a, b]$ into $N$ subintervals $J_{N, 1}, \dots, J_{N, N}$ of length $\frac{b - a}{N}$. Whenever $T \cap J_{N, \nu} \neq \emptyset$, pick a representative $t_{N, \nu} \in T \cap J_{N, \nu}$ and set $u_{N, \nu} := F(t_{N, \nu}) \in S^2$. Setting $\delta_N := \frac{L(b - a)}{N}$, the Lipschitz bound places $\set{\pm F(t) : t \in T}$ inside the closed set
+\[
+   E_N := \bigcup_{\nu : T \cap J_{N, \nu} \neq \emptyset} \pth{\pth{S^2 \cap \Bclosed(u_{N, \nu}, \delta_N)} \cup \pth{S^2 \cap \Bclosed(-u_{N, \nu}, \delta_N)}}.
+\]
+For all $N > L(b - a)/2$, we have $\delta_N \in [0, 2]$, so \Eqref{cap-measure} gives $\sigmatilde(E_N) \le 2 N \cdot \frac{\delta_N^2}{4} = \frac{L^2(b - a)^2}{2 N}$. Hence $\bigcap_{N=1}^\infty E_N$ is a Borel subset of $S^2$ containing $\set{\pm F(t) : t \in T}$ with $\sigmatilde$-measure $0$.
+\end{proof}
+
+\begin{lemma}[Countability of flat boundary faces]
+    \lemlab{countable-faces}
+    Let $K \subset \R^3$ be a convex body with $0 \in \interior(K)$, and let $\mathcal{F}_2(K)$ denote the collection of all $2$-dimensional exposed faces of $K$, namely sets $F = K \cap H$ with $\dim(\aff(F)) = 2$ where $H = \set{x \in \R^3 : \iprod{n_F}{x} = h_K(n_F)}$ ($n_F \in S^2$). Then $\mathcal{F}_2(K)$ is at most countable, and $E_{\mathrm{flat}} := \bigcup_{F \in \mathcal{F}_2(K)} (n_F^\perp \cap S^2)$ is a Borel set with $\sigmatilde(E_{\mathrm{flat}}) = 0$.
+\end{lemma}
+
+\begin{proof}
+For each $F = K \cap H \in \mathcal{F}_2(K)$, we have $\aff(F) = H$ and $\beta_F := h_K(n_F) > 0$ since $0 \in \interior(K)$. Because $\dim(\aff(F)) = 2$, $F$ contains three affinely independent points whose $2$-simplex has nonempty interior in $H$, so $U_F := \interior_H(F) \neq \emptyset$. The open radial cone
+\[
+   C_F := \set{\tau x : \tau > 0,\, x \in U_F} = \set{z \in \R^3 : \iprod{n_F}{z} > 0 \text{ and } \frac{\beta_F}{\iprod{n_F}{z}}z \in U_F}
+\]
+is a nonempty open subset of $\R^3$. Suppose $z \in C_{F_1} \cap C_{F_2}$ for $F_1, F_2 \in \mathcal{F}_2(K)$, so $z = \tau_1 x_1 = \tau_2 x_2$ with $\tau_i > 0$ and $x_i \in U_{F_i} \subseteq \partial K$. By \lemref{gauge-props}(ii), $\tau_1 = \mu_K(z) = \tau_2$, whence $x_1 = x_2 =: x_* \in U_{F_1} \cap U_{F_2}$. Choose $\delta > 0$ so $B_{H_1}(x_*, \delta) \subseteq F_1 \subseteq K$. For every $v \in H_1 - H_1$ with $\norm{v}_2 < \delta$, we have $x_* \pm v \in K$, so $\iprod{n_{F_2}}{x_* \pm v} \le \beta_{F_2} = \iprod{n_{F_2}}{x_*}$, forcing $\iprod{n_{F_2}}{v} = 0$. Thus $H_1 - H_1 \subseteq n_{F_2}^\perp$, which with $x_* \in H_1 \cap H_2$ gives $H_1 = H_2$ and $F_1 = F_2$. Choosing a point of $\Q^3 \cap C_F$ in each cone shows $\mathcal{F}_2(K)$ is countable, and each great circle $n_F^\perp \cap S^2$ has $\sigmatilde$-measure $0$.
+\end{proof}
+
+\begin{theorem}[Directions parallel to boundary segments]
+    \thmlab{segment-free-measure}
+    For every convex body $K \subset \R^3$, the set $\SegFree{K}$ of segment-free directions is a Borel $G_\delta$ subset of $S^2$ with $\sigmatilde(\SegFree{K}) = 1$.
+\end{theorem}
+
+\begin{proof}
+Since $\SegFree{K + b} = \SegFree{K}$, translate $K$ so that $0 \in \interior(K)$.
+
+First, write $S^2 \setminus \SegFree{K} = \bigcup_{m=1}^\infty B_m$, where
+\[
+   B_m := \set{u \in S^2 : \exists a, b \in \partial K \text{ with } b - a = \ell u,\, \ell \ge \frac{1}{m},\text{ and } [a, b] \subseteq \partial K}.
+\]
+If $u_k \in B_m$ converges to $u \in S^2$ with witnesses $(a_k, b_k) \in \partial K \times \partial K$, compactness of $\partial K$ yields a convergent subsequence $(a_{k_r}, b_{k_r}) \to (a, b) \in \partial K \times \partial K$ satisfying $\ell := \norm{b - a}_2 \ge \frac{1}{m}$, $b - a = \ell u$, and $[a, b] \subseteq \partial K$. Hence each $B_m$ is closed in $S^2$, making $S^2 \setminus \SegFree{K}$ an $F_\sigma$ set and $\SegFree{K}$ a Borel $G_\delta$ set.
+
+Second, let $E_{\mathrm{flat}}$ be the measure-zero Borel set of \lemref{countable-faces}. Suppose $u \in (S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ is witnessed by a segment $[a, b] \subseteq \partial K$ ($a \neq b$, $b - a \in \R u$) and let $c \in (a, b)$ be an interior point of $[a, b]$. We claim there do not exist linearly independent vectors $w_1, w_2 \in \R^3$ with $c \pm w_1 \in K$ and $c \pm w_2 \in K$. Indeed, if such $w_1, w_2$ existed, \lemref{separation}(ii) would provide $n \in S^2$ with $\iprod{n}{x} \le \iprod{n}{c} = h_K(n)$ for all $x \in K$. The inequalities $\iprod{n}{c \pm w_i} \le \iprod{n}{c}$ force $\iprod{n}{w_i} = 0$ ($i = 1, 2$), so $c, c + w_1, c + w_2 \in K \cap H$ ($H := \set{\iprod{n}{x} = h_K(n)}$) are affinely independent and $F := K \cap H \in \mathcal{F}_2(K)$. Writing $c = (1 - \tau)a + \tau b$ ($\tau \in (0, 1)$) with $\iprod{n}{a}, \iprod{n}{b} \le h_K(n)$ forces $\iprod{n}{a} = \iprod{n}{b} = h_K(n)$, so $u \in n^\perp \cap S^2 \subseteq E_{\mathrm{flat}}$, a contradiction.
+
+Third, for any $u \in (S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ witnessed by $[a, b] \subseteq \partial K$, choose $j \in \set{1, 2, 3}$ maximizing $\abs{b_j - a_j} > 0$. Relabeling $a, b$ so $a_j < b_j$, choose an integer $m \ge 1$ with $b_j - a_j \ge \frac{3}{m}$ and pick a rational $q \in [a_j + \frac{1}{m}, b_j - \frac{1}{m}] \cap \Q$. Thus $(S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ is covered by the countably many sets $E_{j, m, q}$ ($j \in \set{1, 2, 3}$, integer $m \ge 1$, $q \in \Q \cap (\min_{x \in K} x_j, \max_{x \in K} x_j)$), where $E_{j, m, q}$ consists of all $u \in S^2 \setminus E_{\mathrm{flat}}$ witnessed by some $[a, b] \subseteq \partial K$ with $a_j + \frac{1}{m} \le q \le b_j - \frac{1}{m}$. By $\Orth(3)$-invariance of $\sigmatilde$, it suffices to show for $j = 3$ that each $E_{3, m, q}$ is contained in a Borel set of $\sigmatilde$-measure $0$.
+
+Fix an integer $m \ge 1$ and $q \in \Q \cap (\min_{x \in K} x_3, \max_{x \in K} x_3)$. The planar slice $Q := \set{x' \in \R^2 : (x', q) \in K}$ is compact and convex. Since $K = \overline{\interior(K)}$ (\lemref{interior-closure}(ii)), there exist $y_-, y_+ \in \interior(K)$ with $y_{-,3} < q < y_{+,3}$. The point $(o_q, q) \in [y_-, y_+]$ at height $q$ lies in $\interior(K)$, so $o_q \in \interior_{\R^2}(Q)$. Moreover, for any $x' \in \interior_{\R^2}(Q) \setminus \set{o_q}$, choosing $\eta > 0$ so $z' := x' + \eta(x' - o_q) \in Q$ gives $(x', q) = \frac{1}{1 + \eta}(z', q) + \frac{\eta}{1 + \eta}(o_q, q) \in \interior(K)$ by \lemref{interior-closure}(i), while $(x', q) \in \interior(K)$ implies $x' \in \interior_{\R^2}(Q)$. Thus $\partial_{\R^2}(Q)$ consists of all $x' \in \R^2$ with $(x', q) \in \partial K$.
+
+For each $u \in E_{3, m, q}$ witnessed by $[a, b] \subseteq \partial K$ ($a_3 + \frac{1}{m} \le q \le b_3 - \frac{1}{m}$), let $c = (c', q) \in (a, b)$ be the point of $[a, b]$ at height $q$, so $c' \in \partial_{\R^2}(Q)$, and set $v := \frac{b' - a'}{b_3 - a_3} \in \R^2$. Then $c \pm \frac{1}{m}(v, 1) \in [a, b] \subseteq K$, and $u = \pm \Phi(v)$ where $\Phi(v) := \frac{(v, 1)}{\sqrt{\norm{v}_2^2 + 1}} : \R^2 \to S^2$. Note that $\Phi$ is $1$-Lipschitz because for $z_i = (v_i, 1)$ ($\norm{z_i}_2 \ge 1$),
+\[
+   \norm{v_1 - v_2}_2^2 = \norm{z_1 - z_2}_2^2 = (\norm{z_1}_2 - \norm{z_2}_2)^2 + \norm{z_1}_2 \norm{z_2}_2 \norm{\Phi(v_1) - \Phi(v_2)}_2^2 \ge \norm{\Phi(v_1) - \Phi(v_2)}_2^2.
+\]
+Let $A_{m, q} \subseteq \partial_{\R^2}(Q)$ be the set of all such points $c'$. For each $c' \in A_{m, q}$, the slope $v = v(c') \in \R^2$ is uniquely determined by $c'$: if $v_1 \neq v_2$ both satisfied $(c' \pm \frac{1}{m}v_i, q \pm \frac{1}{m}) \in K$, then $\frac{1}{m}(v_1, 1)$ and $\frac{1}{m}(v_2, 1)$ would be linearly independent at $c = (c', q)$, contradicting the claim proved in the second step.
+
+Choose $0 < r_0 < R_0$ so $\Bclosed_{\R^2}(o_q, 2 r_0) \subseteq \interior_{\R^2}(Q)$ and $Q \subseteq \Bclosed_{\R^2}(o_q, R_0)$. For any unit vector $\xi \in S^1$ and orthogonal unit vector $\xi^\perp \in S^1$, every $t \in [-\frac{3}{2}r_0, \frac{3}{2}r_0]$ and $y \in [0, r_0]$ satisfy $\norm{t \xi^\perp + y \xi}_2 \le \frac{\sqrt{13}}{2}r_0 < 2 r_0$, placing $o_q + t \xi^\perp + y \xi \in \interior_{\R^2}(Q)$. Thus $\psi_\xi(t) := \sup\set{y \in \R : o_q + t \xi^\perp + y \xi \in Q}$ satisfies $r_0 < \psi_\xi(t) \le R_0$ and is concave on $[-\frac{3}{2}r_0, \frac{3}{2}r_0]$ by convexity of $Q$. On the open half-strip $W_\xi := \set{o_q + t \xi^\perp + y \xi : t \in (-\frac{r_0}{2}, \frac{r_0}{2}),\, y > 0}$, \lemref{interior-closure}(i) applied to $o_q + t \xi^\perp \in \interior_{\R^2}(Q)$ and $o_q + t \xi^\perp + \psi_\xi(t) \xi \in Q$ gives $\partial_{\R^2}(Q) \cap W_\xi = \set{o_q + t \xi^\perp + \psi_\xi(t) \xi : t \in (-\frac{r_0}{2}, \frac{r_0}{2})}$. Furthermore, $\psi_\xi$ is $M$-Lipschitz on $[-r_0, r_0]$ with $M := \frac{2 R_0}{r_0}$: given $t_1 \neq t_2$ in $[-r_0, r_0]$, relabel them so $\psi_\xi(t_2) \ge \psi_\xi(t_1)$, set $\delta := \abs{t_2 - t_1} > 0$, and define $t_0 := t_1 - \frac{r_0}{2}\sgn(t_2 - t_1) \in [-\frac{3}{2}r_0, \frac{3}{2}r_0]$. Concavity at $t_1 = \frac{\delta}{\delta + r_0/2} t_0 + \frac{r_0/2}{\delta + r_0/2} t_2$ gives
+\[
+   \frac{r_0}{2}\pth{\psi_\xi(t_2) - \psi_\xi(t_1)} \le \delta\pth{\psi_\xi(t_1) - \psi_\xi(t_0)} \le \delta R_0,
+\]
+whence $\abs{\psi_\xi(t_2) - \psi_\xi(t_1)} \le M \abs{t_2 - t_1}$.
+
+Every $p \in \partial_{\R^2}(Q)$ lies in $W_{\xi_p}$ for $\xi_p := \frac{p - o_q}{\norm{p - o_q}_2}$, so by compactness finitely many strips $W_{\xi_1}, \dots, W_{\xi_L}$ cover $\partial_{\R^2}(Q)$. Cover $\R^2$ by the countably many balls $B_{\R^2}(v_0, \frac{m r_0}{2})$ ($v_0 \in \Q^2$). Fix $\ell \in [L]$ and $v_0 \in \Q^2$, and let $T_{\ell, v_0}$ be the set of all $t \in (-\frac{r_0}{2}, \frac{r_0}{2})$ for which $c'(t) := o_q + t \xi_\ell^\perp + \psi_{\xi_\ell}(t) \xi_\ell \in A_{m, q}$ and $v(c'(t)) \in B_{\R^2}(v_0, \frac{m r_0}{2})$. Take any $t_1 < t_2$ in $T_{\ell, v_0}$, and set $c'_i := c'(t_i)$, $\bar{t} := \frac{t_1 + t_2}{2}$, and $\Delta v := v(c'_1) - v(c'_2)$. Taking midpoints of $(c'_1 + \frac{1}{m}v(c'_1), q + \frac{1}{m}) \in K$ with $(c'_2 - \frac{1}{m}v(c'_2), q - \frac{1}{m}) \in K$ and with signs reversed places both points
+\[
+   z_\pm := \frac{c'_1 + c'_2}{2} \pm \frac{\Delta v}{2m}
+   = o_q + (\bar{t} \pm s) \xi_\ell^\perp + \pth{\frac{\psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)}{2} \pm h} \xi_\ell
+\]
+inside $Q$, where $s := \frac{\iprod{\Delta v}{\xi_\ell^\perp}}{2m}$ and $h := \frac{\iprod{\Delta v}{\xi_\ell}}{2m}$. Since $\norm{\Delta v}_2 < m r_0$, we have $\abs{s} < \frac{r_0}{2}$ and $\bar{t} \pm \abs{s} \in (-r_0, r_0)$. If $\abs{s} > \frac{t_2 - t_1}{2}$, setting $a_\pm := \bar{t} \pm \abs{s} \in (-r_0, r_0)$ and $\lambda := \frac{1}{2} + \frac{t_2 - t_1}{4\abs{s}} \in (\frac{1}{2}, 1)$ gives $t_1 = \lambda a_- + (1 - \lambda)a_+$ and $t_2 = (1 - \lambda)a_- + \lambda a_+$. Concavity of $\psi_{\xi_\ell}$ and $z_\pm \in Q$ yield
+\[
+   \psi_{\xi_\ell}(a_-) + \psi_{\xi_\ell}(a_+)
+   \le \psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)
+   \le \psi_{\xi_\ell}(\bar{t} + s) + \psi_{\xi_\ell}(\bar{t} - s)
+   = \psi_{\xi_\ell}(a_-) + \psi_{\xi_\ell}(a_+),
+\]
+forcing $\psi_{\xi_\ell}(t_1) = \lambda \psi_{\xi_\ell}(a_-) + (1 - \lambda)\psi_{\xi_\ell}(a_+)$. For $p_\pm := o_q + a_\pm \xi_\ell^\perp + \psi_{\xi_\ell}(a_\pm) \xi_\ell \in Q$, we get $c'_1 = \lambda p_- + (1 - \lambda)p_+$ and $c'_1 \pm (1 - \lambda)(p_+ - p_-) \in [p_-, p_+] \subseteq Q$ with $p_+ \neq p_-$, so $(c'_1, q) \pm ((1 - \lambda)(p_+ - p_-), 0) \in K$ alongside $(c'_1, q) \pm \frac{1}{m}(v(c'_1), 1) \in K$, again contradicting the second step.
+
+Hence $\abs{s} \le \frac{t_2 - t_1}{2}$, so $\bar{t} \pm s \in [t_1, t_2] \subset (-r_0, r_0)$. By $M$-Lipschitzness of $\psi_{\xi_\ell}$ on $[-r_0, r_0]$,
+\[
+   \pm h \le \psi_{\xi_\ell}(\bar{t} \pm s) - \frac{\psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)}{2}
+   \le \frac{M}{2}\pth{\abs{\bar{t} \pm s - t_1} + \abs{\bar{t} \pm s - t_2}}
+   = \frac{M}{2}(t_2 - t_1),
+\]
+giving $\norm{\Phi(v(c'_1)) - \Phi(v(c'_2))}_2 \le \norm{\Delta v}_2 = 2m\sqrt{s^2 + h^2} \le m\sqrt{1 + M^2}\abs{t_2 - t_1}$. Applying \lemref{lipschitz-null} to $t \mapsto \Phi(v(c'(t)))$ on $T_{\ell, v_0} \subseteq [-\frac{r_0}{2}, \frac{r_0}{2}]$ and taking the countable union over $\ell \in [L]$, $v_0 \in \Q^2$, and $(j, m, q)$ together with $E_{\mathrm{flat}}$ shows $\sigmatilde(S^2 \setminus \SegFree{K}) = 0$.
+\end{proof}
+
+\section{Mean Width in John's Position}
+\seclab{john-mean-width}
+
+We now normalize the centrally symmetric halved difference body $S = \frac{1}{2}(K - K)$ via its maximum-volume inscribed ellipsoid and establish the sharp mean-width inequality and its cube rigidity case.
+
+\begin{lemma}[Parallelepipeds and the halved difference body]
+    \lemlab{diff-parallelepiped}
+    Let $K \subset \R^3$ be a convex body and let $S = \frac{1}{2}(K - K)$. Then $S$ is a parallelepiped if and only if $K$ is a parallelepiped.
+\end{lemma}
+
+\begin{proof}
+If $K = A([-1, 1]^3) + b$ ($A \in \GL_3(\R)$), then $S = \frac{1}{2}A([-1, 1]^3 - [-1, 1]^3) = A([-1, 1]^3)$ is a parallelepiped. Conversely, suppose $S = A([-1, 1]^3) + c_0$ ($A \in \GL_3(\R)$). Since $S = -S$, the unique center of symmetry of $S$ is $c_0 = 0$, so $S = A([-1, 1]^3)$. Set $\widehat{K} := A^{-1}(K)$, so $\widehat{K} - \widehat{K} = 2 A^{-1}(S) = [-2, 2]^3$. For each $j \in \set{1, 2, 3}$, let $a_j := \min_{x \in \widehat{K}} x_j$ and $b_j := \max_{x \in \widehat{K}} x_j$. Then $b_j - a_j = \max_{z \in \widehat{K} - \widehat{K}} z_j = 2$. Setting $t_0 := (\frac{a_1 + b_1}{2}, \frac{a_2 + b_2}{2}, \frac{a_3 + b_3}{2})$ and $K_0 := \widehat{K} - t_0$, we have $K_0 \subseteq [-1, 1]^3$ and $K_0 - K_0 = [-2, 2]^3$. For every sign vector $\sigma \in \set{-1, +1}^3$, since $2\sigma \in K_0 - K_0$, there exist $x, y \in K_0 \subseteq [-1, 1]^3$ with $x - y = 2\sigma$, which forces $x_j = \sigma_j$ and $y_j = -\sigma_j$ for each $j \in \set{1, 2, 3}$. Thus $\sigma \in K_0$ for all $\sigma \in \set{-1, +1}^3$, so $[-1, 1]^3 = \conv(\set{-1, +1}^3) \subseteq K_0 \subseteq [-1, 1]^3$, and $K = A([-1, 1]^3 + t_0)$ is a parallelepiped.
+\end{proof}
+
+\begin{theorem}[John's decomposition for centrally symmetric bodies]
+    \thmlab{john}
+    Let $S \subset \R^3$ be a centrally symmetric convex body ($S = -S$, $0 \in \interior(S)$). There exists a matrix $M_* \in \GL_3(\R)$ maximizing $\abs{\det M}$ over $\mathcal{M} := \set{M \in \R^{3 \times 3} : M(B^3) \subseteq S}$. Setting $\widetilde{S} := M_*^{-1}(S)$, we have $B^3 \subseteq \widetilde{S}$, and there exist an integer $r \ge 3$, pairwise noncollinear contact vectors $\tilde{v}_1, \dots, \tilde{v}_r \in S^2 \cap \partial \widetilde{S}$ ($\tilde{v}_s \neq \pm \tilde{v}_t$ for $s \neq t$), and weights $\tilde{c}_1, \dots, \tilde{c}_r > 0$ such that:
+    \begin{compactenumi}
+        \item $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$ and $\sum_{s=1}^r \tilde{c}_s = 3$, and
+        \item $\abs{\iprod{\tilde{v}_s}{x}} \le 1$ for all $x \in \widetilde{S}$ and all $s \in [r]$.
+    \end{compactenumi}
+\end{theorem}
+
+\begin{proof}
+Choose $0 < r_0 \le R_0$ with $\Bclosed(0, r_0) \subseteq S \subseteq \Bclosed(0, R_0)$. Every $M \in \mathcal{M}$ satisfies $M e_j \in S \subseteq \Bclosed(0, R_0)$ for $j \in \set{1, 2, 3}$, so $\sum_{j=1}^3 \norm{M e_j}_2^2 \le 3 R_0^2$, and closedness of $S$ makes $\mathcal{M}$ closed and hence compact in $\R^{3 \times 3}$. Since $r_0 I_3 \in \mathcal{M}$, $\abs{\det M}$ attains its maximum on $\mathcal{M}$ at some $M_* \in \mathcal{M}$ with $\abs{\det M_*} \ge r_0^3 > 0$, so $M_* \in \GL_3(\R)$.
+
+Set $\widetilde{S} := M_*^{-1}(S) = -\widetilde{S}$. Clearly $B^3 \subseteq \widetilde{S}$, and any $T \in \R^{3 \times 3}$ with $T(B^3) \subseteq \widetilde{S}$ has $M_* T \in \mathcal{M}$ and therefore $\abs{\det T} \le 1$. Let $C := S^2 \cap \partial \widetilde{S}$. If $C = \emptyset$, then $S^2 \subseteq \interior(\widetilde{S})$, so $\alpha := \max_{u \in S^2} \norm{u}_{\widetilde{S}} < 1$ by \lemref{gauge-props}(i)--(ii), giving $\alpha^{-1}I_3(B^3) \subseteq \widetilde{S}$ with $\det(\alpha^{-1}I_3) = \alpha^{-3} > 1$, a contradiction. Thus $C$ is compact and nonempty.
+
+Equip the $6$-dimensional space $\Sym_3(\R)$ of symmetric $3 \times 3$ matrices with the Frobenius inner product $\iprod{X}{Y}_F := \tr(X Y)$. Since $v \mapsto v v^\top$ is continuous on $C$, \lemref{caratheodory} implies that $\mathcal{Q} := \conv\set{v v^\top : v \in C} \subset \Sym_3(\R)$ is compact and convex. Suppose for contradiction that $\frac{1}{3}I_3 \notin \mathcal{Q}$. By \lemref{separation}(i) in $\Sym_3(\R)$, there exist $W \in \Sym_3(\R)$ and $\delta > 0$ such that $\iprod{W}{Q}_F \le \iprod{W}{\frac{1}{3}I_3}_F - \delta$ for all $Q \in \mathcal{Q}$. Set $W_0 := W - (\frac{1}{3}\tr(W) - \frac{\delta}{2})I_3 \in \Sym_3(\R)$. Then $\tr(W_0) = \frac{3\delta}{2} > 0$, and for every $v \in C$ (using $\tr(v v^\top) = \norm{v}_2^2 = 1$),
+\[
+   \iprod{v}{W_0 v} = \iprod{W_0}{v v^\top}_F = \iprod{W}{v v^\top}_F - \frac{1}{3}\tr(W) + \frac{\delta}{2} \le -\frac{\delta}{2} < 0.
+\]
+If $(I_3 + \varepsilon W_0)(B^3) \subseteq \widetilde{S}$ failed along a sequence $\varepsilon_k \downarrow 0^+$, convexity of $\widetilde{S}$ would yield $u_k \in S^2$ with $(I_3 + \varepsilon_k W_0)u_k \notin \widetilde{S}$. Passing to a convergent subsequence $u_{k_j} \to u_* \in S^2$, we must have $u_* \in C$ (otherwise $u_* \in \interior(\widetilde{S})$, putting $(I_3 + \varepsilon_{k_j} W_0)u_{k_j} \in \interior(\widetilde{S})$ for large $j$), so $\iprod{u_*}{W_0 u_*} \le -\frac{\delta}{2}$. For large $j$, this gives $\norm{(I_3 + \varepsilon_{k_j} W_0)u_{k_j}}_2^2 = 1 + 2\varepsilon_{k_j}\iprod{u_{k_j}}{W_0 u_{k_j}} + \varepsilon_{k_j}^2\norm{W_0 u_{k_j}}_2^2 < 1$, placing $(I_3 + \varepsilon_{k_j} W_0)u_{k_j} \in B^3 \subseteq \widetilde{S}$, a contradiction. Thus $(I_3 + \varepsilon W_0)(B^3) \subseteq \widetilde{S}$ for small $\varepsilon > 0$, while $\det(I_3 + \varepsilon W_0) = 1 + \varepsilon\tr(W_0) + O(\varepsilon^2) > 1$, contradicting $\abs{\det T} \le 1$.
+
+Hence $\frac{1}{3}I_3 \in \mathcal{Q}$. Multiplying by $3$, dropping zero weights, and merging antipodal pairs $v = \pm v'$ (since $(-v)(-v)^\top = v v^\top$) yields pairwise noncollinear $\tilde{v}_1, \dots, \tilde{v}_r \in C$ and $\tilde{c}_s > 0$ with $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$. Taking traces gives $\sum_{s=1}^r \tilde{c}_s = 3$, and $r \ge \operatorname{rank}(I_3) = 3$. Finally, for each $\tilde{v}_s \in \partial \widetilde{S}$, \lemref{separation}(ii) gives $n \in S^2$ with $\iprod{n}{x} \le \iprod{n}{\tilde{v}_s}$ for all $x \in \widetilde{S}$. Testing $x = n \in B^3 \subseteq \widetilde{S}$ gives $1 \le \iprod{n}{\tilde{v}_s} \le 1$, forcing $n = \tilde{v}_s$, and $\widetilde{S} = -\widetilde{S}$ gives $\abs{\iprod{\tilde{v}_s}{x}} \le 1$ on $\widetilde{S}$.
+\end{proof}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/john_cube_rigidity}
+    \caption{Mean width in John's position (\thmref{mean-width-rigidity}): (a) for $[-1, 1]^3$, generic shadow boundaries $\Shad{S}{w}$ consist of six edges of $S$-length $2$, whereas (b) nonorthogonal contacts $\tilde{v}_s$ leave a strict gap between $\widetilde{S}$ and the bounding zonotope $Z = \sum_{s=1}^r [-\tilde{c}_s, \tilde{c}_s]\tilde{v}_s$.}
+    \figlab{john-cube}
+\end{figure}
+
+\begin{theorem}[Mean width in John's position]
+    \thmlab{mean-width-rigidity}
+    Let $K \subset \R^3$ be a convex body, let $S = \frac{1}{2}(K - K)$, and let $\widetilde{S} = M_*^{-1}(S)$ be normalized as in \thmref{john}. Then
+    \[
+       \int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u) \le \frac{3}{2},
+    \]
+    with equality if and only if $\widetilde{S} = Q^\top([-1, 1]^3)$ for some $Q \in \Orth(3)$, which holds if and only if $K$ is a parallelepiped.
+\end{theorem}
+
+\begin{proof}
+For every $x \in \widetilde{S}$ and $u \in \R^3$, \thmref{john}(i)--(ii) give
+\[
+   \iprod{x}{u} = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{x}\iprod{\tilde{v}_s}{u}
+   \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{x}}\abs{\iprod{\tilde{v}_s}{u}}
+   \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}.
+\]
+Taking the maximum over $x \in \widetilde{S}$ yields $h_{\widetilde{S}}(u) \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$ for all $u \in \R^3$ (\figref{john-cube}). By $\Orth(3)$-invariance of $\sigmatilde$ and \Eqref{spherical-integral}, every unit vector $v \in S^2$ satisfies $\int_{S^2} \abs{\iprod{v}{u}} \, d\sigmatilde(u) = \int_{S^2} \abs{u_3} \, d\sigmatilde(u) = \frac{1}{2}\int_0^\pi \abs{\cos\psi}\sin\psi \, d\psi = \frac{1}{2}$. Integrating $h_{\widetilde{S}}$ over $S^2$ therefore yields
+\[
+   \int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u)
+   \le \sum_{s=1}^r \tilde{c}_s \int_{S^2} \abs{\iprod{\tilde{v}_s}{u}} \, d\sigmatilde(u)
+   = \frac{1}{2}\sum_{s=1}^r \tilde{c}_s = \frac{3}{2}.
+\]
+
+Suppose equality holds. Then $g(u) := \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}} - h_{\widetilde{S}}(u)$ is continuous and nonnegative on $S^2$ with $\int_{S^2} g \, d\sigmatilde = 0$. If $g(u_0) > 0$ at some $u_0 \in S^2$, continuity gives $\delta \in (0, 2)$ and $\eta_0 > 0$ with $g \ge \eta_0$ on $S^2 \cap \Bclosed(u_0, \delta)$, forcing $\int_{S^2} g \, d\sigmatilde \ge \eta_0 \frac{\delta^2}{4} > 0$ by \Eqref{cap-measure}. Thus $h_{\widetilde{S}}(u) = \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$ for all $u \in S^2$. Evaluating at $u = \tilde{v}_t$ ($t \in [r]$) and using $h_{\widetilde{S}}(\tilde{v}_t) = 1 = \norm{\tilde{v}_t}_2^2 = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{\tilde{v}_t}^2$ gives
+\[
+   \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{\tilde{v}_t}}\pth{1 - \abs{\iprod{\tilde{v}_s}{\tilde{v}_t}}} = 0.
+\]
+Since $\tilde{c}_s > 0$ and $\abs{\iprod{\tilde{v}_s}{\tilde{v}_t}} \in [0, 1]$, we have $\abs{\iprod{\tilde{v}_s}{\tilde{v}_t}} \in \set{0, 1}$, and because $\tilde{v}_s \neq \pm \tilde{v}_t$ for $s \neq t$, we get $\iprod{\tilde{v}_s}{\tilde{v}_t} = 0$ for all $s \neq t$. Thus $\tilde{v}_1, \dots, \tilde{v}_r$ are orthonormal in $\R^3$, forcing $r = 3$ and $\tilde{c}_t = \iprod{\tilde{v}_t}{I_3 \tilde{v}_t} = 1$. Defining $Q \in \Orth(3)$ with rows $\tilde{v}_1^\top, \tilde{v}_2^\top, \tilde{v}_3^\top$, the cube $Z := Q^\top([-1, 1]^3) = \sum_{s=1}^3 [-1, 1]\tilde{v}_s$ satisfies $h_Z(u) = \sum_{s=1}^3 \abs{\iprod{\tilde{v}_s}{u}} = h_{\widetilde{S}}(u)$ for all $u \in \R^3$. By \lemref{separation}(i), two compact convex sets with identical support functions coincide, so $\widetilde{S} = Q^\top([-1, 1]^3)$, $S = M_* Q^\top([-1, 1]^3)$ is a parallelepiped, and \lemref{diff-parallelepiped} shows $K$ is a parallelepiped.
+
+Conversely, suppose $K$ is a parallelepiped, so $S = A([-1, 1]^3)$ for some $A \in \GL_3(\R)$ by \lemref{diff-parallelepiped}. Since $B^3 \subseteq [-1, 1]^3$, we have $A \in \mathcal{M}$ and hence $\abs{\det M_*} \ge \abs{\det A}$. Set $T := A^{-1}M_*$, with rows $r_1^\top, r_2^\top, r_3^\top$. Because $T(B^3) \subseteq [-1, 1]^3$, testing $u = r_i / \norm{r_i}_2 \in B^3$ (if $r_i \neq 0$) gives $\norm{r_i}_2 \le 1$ for $i \in \set{1, 2, 3}$. By Lagrange's cross-product identity $\norm{r_2 \times r_3}_2^2 = \norm{r_2}_2^2 \norm{r_3}_2^2 - \iprod{r_2}{r_3}^2$, we have
+\[
+   1 \le \abs{\det T}^2 = \iprod{r_1}{r_2 \times r_3}^2 \le \norm{r_1}_2^2 \pth{\norm{r_2}_2^2 \norm{r_3}_2^2 - \iprod{r_2}{r_3}^2} \le \norm{r_1}_2^2 \norm{r_2}_2^2 \norm{r_3}_2^2 \le 1,
+\]
+forcing $\norm{r_i}_2 = 1$ and (applying the same equality to every row ordering) $\iprod{r_i}{r_j} = 0$ for $i \neq j$. Thus $T \in \Orth(3)$, $\widetilde{S} = T^{-1}([-1, 1]^3) = T^\top([-1, 1]^3)$, and $\Orth(3)$-invariance of $\sigmatilde$ gives $\int_{S^2} h_{\widetilde{S}} \, d\sigmatilde = \int_{S^2} (\abs{u_1} + \abs{u_2} + \abs{u_3}) \, d\sigmatilde(u) = \frac{3}{2}$.
+\end{proof}
+
+\section{Average Length of the Shadow Boundary}
+\seclab{shadow-length}
+
+We finally relate the average shadow-boundary length of an outer polytope to its mean width via Cauchy's planar perimeter formula, pass to a short shadow boundary on $K$ itself, and complete the proof of \thmref{main}.
+
+\begin{definition}[Irredundant polytope]
+    \deflab{irredundant-polytope}
+    An \emphi{irredundant polytope} containing $0$ in its interior is a compact set $P = \bigcap_{i=1}^M \set{x \in \R^3 : \iprod{n_i}{x} \le b_i}$ ($M \ge 4$, $n_i \in S^2$, $b_i > 0$) such that omitting any single inequality strictly enlarges the intersection: $\bigcap_{j \in [M] \setminus \set{i}} \set{x \in \R^3 : \iprod{n_j}{x} \le b_j} \neq P$ for every $i \in [M]$.
+\end{definition}
+
+\begin{lemma}[Outer polytope approximation]
+    \lemlab{outer-polytope}
+    For every convex body $K \subset \R^3$ with $0 \in \interior(K)$ and every $\varepsilon > 0$, there exists an irredundant polytope $P$ with $0 \in \interior(P)$ satisfying $K \subseteq P \subseteq (1 + \varepsilon)K$.
+\end{lemma}
+
+\begin{proof}
+By \lemref{interior-closure}(i) applied to $(1 + \varepsilon)K$ at ratio $\frac{1}{1 + \varepsilon} \in (0, 1)$, we have $K \subseteq \interior((1 + \varepsilon)K)$, so $K \cap \partial((1 + \varepsilon)K) = \emptyset$. For each $y \in \partial((1 + \varepsilon)K)$, \lemref{separation}(i) provides $n_y \in S^2$ and $\delta_y > 0$ such that $\iprod{n_y}{x} \le \iprod{n_y}{y} - 2\delta_y$ for all $x \in K$. Set $b_y := \iprod{n_y}{y} - \delta_y$. Since $0 \in K$, we have $b_y \ge \delta_y > 0$, and the open halfspaces $U_y := \set{z \in \R^3 : \iprod{n_y}{z} > b_y}$ cover the compact set $\partial((1 + \varepsilon)K)$. Extracting a finite subcover $U_{y_1}, \dots, U_{y_{M_0}}$, define $P := \bigcap_{j=1}^{M_0} \set{z \in \R^3 : \iprod{n_{y_j}}{z} \le b_{y_j}}$. Clearly $K \subseteq P$ and $0 \in \interior(P)$. If some $z \in P$ lay outside $(1 + \varepsilon)K$, then $\tau_* := \sup\set{\tau \in [0, 1] : \tau z \in (1 + \varepsilon)K} \in (0, 1)$ would put $\tau_* z \in \partial((1 + \varepsilon)K) \subseteq \bigcup_{j=1}^{M_0} U_{y_j}$, yielding $\iprod{n_{y_j}}{z} > b_{y_j} / \tau_* > b_{y_j}$ for some $j$, a contradiction. Thus $P \subseteq (1 + \varepsilon)K$ is compact. Iteratively discarding any redundant inequality leaves an irredundant polytope with $M \ge 4$ facets (since any nonempty intersection of at most three halfspaces in $\R^3$ is unbounded).
+\end{proof}
+
+\begin{lemma}[Great-circle averages on the sphere]
+    \lemlab{great-circle}
+    Let $f : S^2 \to \R$ be continuous. For each $w \in S^2$, define $M_f(w) := \frac{1}{2\pi}\int_0^{2\pi} f(\cos\alpha \, e_1(w) + \sin\alpha \, e_2(w)) \, d\alpha$, where $(e_1(w), e_2(w))$ is any orthonormal basis of $w^\perp$. Then $M_f(w)$ is independent of the choice of $(e_1(w), e_2(w))$, $M_f : S^2 \to \R$ is Borel measurable, and
+    \[
+       \int_{S^2} M_f(w) \, d\sigmatilde(w) = \int_{S^2} f(u) \, d\sigmatilde(u).
+    \]
+\end{lemma}
+
+\begin{proof}
+Any two orthonormal bases of $w^\perp$ differ by a planar rotation or reflection, shifting $\alpha \mapsto \alpha + \alpha_0$ or $\alpha \mapsto \alpha_0 - \alpha$ and leaving $M_f(w)$ unchanged. For each $\varepsilon \in (0, 1)$, the function $(w, u) \mapsto f(u)\ind{\set{\abs{\iprod{w}{u}} \le \varepsilon}}$ is bounded and Borel measurable on $S^2 \times S^2$. By $\Orth(3)$-invariance and \Eqref{spherical-integral}, every $u \in S^2$ satisfies $\sigmatilde(\set{w \in S^2 : \abs{\iprod{w}{u}} \le \varepsilon}) = \frac{1}{2}\int_{\arccos\varepsilon}^{\pi - \arccos\varepsilon} \sin\psi \, d\psi = \varepsilon$, so Fubini's theorem on $(S^2 \times S^2, \sigmatilde \times \sigmatilde)$ shows that $M_{f, \varepsilon}(w) := \frac{1}{\varepsilon}\int_{S^2} f(u)\ind{\set{\abs{\iprod{w}{u}} \le \varepsilon}} \, d\sigmatilde(u)$ is Borel measurable with $\int_{S^2} M_{f, \varepsilon}(w) \, d\sigmatilde(w) = \int_{S^2} f(u) \, d\sigmatilde(u)$.
+
+For fixed $w \in S^2$, choosing $(e_1(w), e_2(w))$ with $[e_1(w), e_2(w), w] \in \Orth(3)$ and substituting $t = \cos\psi \in [-\varepsilon, \varepsilon]$ in \Eqref{spherical-integral} gives
+\[
+   M_{f, \varepsilon}(w) = \frac{1}{2\varepsilon}\int_{-\varepsilon}^{\varepsilon} \pth{\frac{1}{2\pi}\int_0^{2\pi} f\pth{\sqrt{1 - t^2}\, u_w(\alpha) + t w} \, d\alpha} dt,
+   \qquad u_w(\alpha) := \cos\alpha \, e_1(w) + \sin\alpha \, e_2(w).
+\]
+Since $\norm{\sqrt{1 - t^2}\, u_w(\alpha) + t w - u_w(\alpha)}_2^2 = 2 - 2\sqrt{1 - t^2} \le 2 t^2 \le 2\varepsilon^2$ and $f$ is uniformly continuous on $S^2$, $M_{f, 1/n} \to M_f$ uniformly on $S^2$ as $n \to \infty$, proving measurability of $M_f$ and the integral identity.
+\end{proof}
+
+\begin{lemma}[Average length of a polyhedral shadow boundary]
+    \lemlab{polyhedral-crofton}
+    Let $P \subset \R^3$ be an irredundant polytope $P = \bigcap_{i=1}^M \set{x \in \R^3 : \iprod{n_i}{x} \le b_i}$ with $0 \in \interior(P)$, and let $S_P := \frac{1}{2}(P - P)$. Let $E(P)$ be the set of unordered pairs $e = \set{i, j}$ ($1 \le i < j \le M$) for which the intersection $e_{ij} := P \cap \set{x \in \R^3 : \iprod{n_i}{x} = b_i,\ \iprod{n_j}{x} = b_j}$ is a nondegenerate segment $[p_e, q_e]$ ($p_e \neq q_e$), and set $\theta(e) := \arccos(\iprod{n_i}{n_j}) \in (0, \pi)$. Define
+    \[
+       \GenDir{P} := \set{w \in S^2 : \iprod{n_i}{w} \neq 0 \ \forall i \in [M],\text{ and } w \notin \R(q_e - p_e) \ \forall e \in E(P)}.
+    \]
+    \begin{compactenumi}
+        \item The set $\GenDir{P}$ is open in $S^2$ with $\sigmatilde(\GenDir{P}) = 1$ and $\GenDir{P} \subseteq \SegFree{P}$.
+        \item For every $w \in \GenDir{P}$, $\Shad{P}{w} = \bigcup_{e = \set{i, j} \in E(P) : \iprod{n_i}{w}\iprod{n_j}{w} < 0} e_{ij}$, and for any centrally symmetric convex body $C \subset \R^3$ with $0 \in \interior(C)$ and the radial parameterization $\gamma_w^P : [0, 2\pi] \to \Shad{P}{w}$ of \lemref{outside-shadow}(iii),
+        \[
+           L_C\pth{\gamma_w^P|_{[0, 2\pi]}} = \sum_{e = \set{i, j} \in E(P)} \norm{q_e - p_e}_C \, \ind{\set{\iprod{n_i}{w}\iprod{n_j}{w} < 0}}.
+        \]
+        \item Integrating over $\GenDir{P}$ gives
+        \begin{align*}
+           \int_{\GenDir{P}} L_{S_P}\pth{\gamma_w^P|_{[0, 2\pi]}} d\sigmatilde(w) &= \frac{1}{\pi}\sum_{e \in E(P)} \norm{q_e - p_e}_{S_P}\theta(e), \\
+           \frac{1}{\pi}\sum_{e \in E(P)} \norm{q_e - p_e}_2 \theta(e) &= 8 \int_{S^2} h_{S_P}(u) \, d\sigmatilde(u).
+        \end{align*}
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), $S^2 \setminus \GenDir{P}$ is a finite union of great circles and antipodal point pairs, so $\GenDir{P}$ is open with $\sigmatilde(\GenDir{P}) = 1$. Any segment $[a, b] \subseteq \partial P$ ($a \neq b$) has midpoint $z = \frac{a + b}{2} \in \partial P$ satisfying $\iprod{n_i}{z} = b_i$ for some $i \in [M]$, forcing $\iprod{n_i}{b - a} = 0$ and ruling out $b - a \in \R w$ for $w \in \GenDir{P}$. Thus $\GenDir{P} \subseteq \SegFree{P}$.
+
+For (ii), by irredundancy $n_1, \dots, n_M$ are pairwise distinct, and if $n_i = -n_j$ then $\set{\iprod{n_i}{x} = b_i} \cap \set{\iprod{n_j}{x} = b_j} = \emptyset$ since $b_i + b_j > 0$. For $x \in \partial P$, set $I(x) := \set{i \in [M] : \iprod{n_i}{x} = b_i} \neq \emptyset$. If $\cardin{I(x)} \ge 3$, then $\linspan\set{n_i : i \in I(x)} = \R^3$: otherwise $\set{n_i : i \in I(x)}$ would lie on an open semicircle $\set{n \in v^\perp \cap S^2 : \iprod{n}{x} > 0}$ ($v \in S^2$), so an intermediate vector $n_{k_3} = \alpha_1 n_{k_1} + \alpha_2 n_{k_2}$ ($\alpha_1, \alpha_2 > 0$) would satisfy $b_{k_3} = \alpha_1 b_{k_1} + \alpha_2 b_{k_2}$ and make $\iprod{n_{k_3}}{y} \le b_{k_3}$ redundant. Consequently, $V(P) := \set{x \in \partial P : \cardin{I(x)} \ge 3}$ is finite, and for every $e = \set{i, j} \in E(P)$ every point $z \in \relint(e_{ij})$ has $I(z) = \set{i, j}$ and $\theta(e) \in (0, \pi)$.
+
+Fix $w \in \GenDir{P}$ and let $E_w := \set{\set{i, j} \in E(P) : \iprod{n_i}{w}\iprod{n_j}{w} < 0}$. If $I(x) = \set{i}$, or if $I(x) = \set{i, j}$ with $\iprod{n_i}{w}\iprod{n_j}{w} > 0$, then $x - \delta\sgn(\iprod{n_i}{w})w \in \interior(P)$ for small $\delta > 0$, so $x \notin \Shad{P}{w}$. If $\set{i, j} \in E_w$, then $n_* := \abs{\iprod{n_j}{w}}n_i + \abs{\iprod{n_i}{w}}n_j \in w^\perp \setminus \set{0}$ satisfies $\iprod{n_*}{\pi_w(y)} = \iprod{n_*}{y} \le \iprod{n_*}{z} = \iprod{n_*}{\pi_w(z)}$ for all $y \in P$ and $z \in e_{ij}$, placing $e_{ij} \subseteq \Shad{P}{w}$. Thus $\bigcup_{e \in E_w} [p_e, q_e] \subseteq \Shad{P}{w} \subseteq V(P) \cup \bigcup_{e \in E_w} \relint([p_e, q_e])$. By \lemref{outside-shadow}(iii), $\Shad{P}{w}$ is homeomorphic to $S^1$ and has no isolated points, while $V(P)$ is finite, so taking closures gives $\Shad{P}{w} = \bigcup_{e \in E_w} [p_e, q_e]$ with pairwise disjoint relative interiors. In $D_w := \pi_w(P)$, each segment $s_e := \pi_w([p_e, q_e]) = [\pi_w(p_e), \pi_w(q_e)]$ ($e \in E_w$) is nondegenerate (since $w \notin \R(q_e - p_e)$) and its affine hull misses $0 \in \interior_{w^\perp}(D_w)$ by \lemref{interior-closure}(i). Hence $\gamma_w^P(\theta)$ traverses each $[p_e, q_e]$ ($e \in E_w$) collinearly and monotonically across its angular sector (splitting into two collinear subsegments of total $C$-norm $\norm{q_e - p_e}_C$ if $\theta = 0$ lands in $\relint([p_e, q_e])$), and \lemref{variation-continuity} gives $L_C(\gamma_w^P|_{[0, 2\pi]}) = \sum_{e \in E_w} \norm{q_e - p_e}_C$.
+
+For (iii), fix $e = \set{i, j} \in E(P)$ with $\theta := \theta(e) \in (0, \pi)$. Setting $f_3 := \frac{q_e - p_e}{\norm{q_e - p_e}_2}$, $f_1 := n_i$, and $f_2 := \frac{n_j - \cos\theta \, n_i}{\sin\theta}$ gives $Q = [f_1, f_2, f_3] \in \Orth(3)$ with $n_i = Q e_1$ and $n_j = Q(\cos\theta \, e_1 + \sin\theta \, e_2)$. Writing $w = Q(\sin\psi\cos\phi, \sin\psi\sin\phi, \cos\psi)$ in \Eqref{spherical-integral}, we have $\norm{\pi_w(q_e - p_e)}_2 = \norm{q_e - p_e}_2 \sin\psi$, while $\iprod{n_i}{w}\iprod{n_j}{w} = \sin^2\psi \cos\phi \cos(\phi - \theta) < 0$ holds on $(-\frac{\pi}{2}, -\frac{\pi}{2} + \theta) \cup (\frac{\pi}{2}, \frac{\pi}{2} + \theta)$ of $\phi$-length $2\theta$. Integrating gives
+\begin{align*}
+   \sigmatilde\pth{\set{w \in S^2 : \iprod{n_i}{w}\iprod{n_j}{w} < 0}}
+   &= \frac{1}{4\pi}\pth{\int_0^\pi \sin\psi \, d\psi}(2\theta) = \frac{\theta}{\pi}, \\
+   \int_{S^2} \norm{\pi_w(q_e - p_e)}_2 \, \ind{\set{\iprod{n_i}{w}\iprod{n_j}{w} < 0}} \, d\sigmatilde(w)
+   &= \frac{\norm{q_e - p_e}_2}{4\pi}\pth{\int_0^\pi \sin^2\psi \, d\psi}(2\theta) = \frac{1}{4}\norm{q_e - p_e}_2 \theta.
+\end{align*}
+Summing the first formula over $e \in E(P)$ proves the $S_P$-expectation identity.
+
+For the Euclidean identity, fix $w \in \GenDir{P}$ and write $s_e = [z_e^-, z_e^+]$ for $e \in E_w$. Take any $u \in w^\perp \cap S^2$ not orthogonal to any $z_e^+ - z_e^-$, and pick $z_\pm \in D_w$ attaining $h_{D_w}(u) = \iprod{z_+}{u} > 0$ and $-h_{D_w}(-u) = \iprod{z_-}{u} < 0$. For every $t \in (-h_{D_w}(-u), h_{D_w}(u))$, setting $q_0 := 0$, $q_t := \frac{t}{h_{D_w}(u)}z_+ + (1 - \frac{t}{h_{D_w}(u)})0$ for $t > 0$, and $q_t := \frac{-t}{h_{D_w}(-u)}z_- + (1 - \frac{-t}{h_{D_w}(-u)})0$ for $t < 0$ places $q_t \in \interior_{w^\perp}(D_w)$ with $\iprod{q_t}{u} = t$ by \lemref{interior-closure}(i). Thus the line $\ell_t := \set{z \in w^\perp : \iprod{z}{u} = t}$ meets $D_w$ in a nondegenerate chord whose interior lies in $\interior_{w^\perp}(D_w)$, so $\partial_{w^\perp}(D_w) \cap \ell_t$ has cardinality $2$. Excluding the finitely many values $t \in \set{\iprod{z_e^\pm}{u} : e \in E_w}$ and integrating $t$ over $(-h_{D_w}(-u), h_{D_w}(u))$ gives $\sum_{e \in E_w} \abs{\iprod{z_e^+ - z_e^-}{u}} = 2(h_{D_w}(u) + h_{D_w}(-u))$. Averaging $u(\alpha) = \cos\alpha \, e_1(w) + \sin\alpha \, e_2(w)$ over $\alpha \in [0, 2\pi]$ (using $\frac{1}{2\pi}\int_0^{2\pi} \abs{\cos\alpha}\,d\alpha = \frac{2}{\pi}$ and $h_{D_w}(u) = h_P(u)$ on $w^\perp$) yields $\sum_{e \in E_w} \norm{\pi_w(q_e - p_e)}_2 = 2\pi M_{h_P}(w)$. Integrating over $w \in \GenDir{P}$, applying \lemref{great-circle} to $f = h_P$, and using $\int_{S^2} h_{S_P}\,d\sigmatilde = \frac{1}{2}\int_{S^2} (h_P(u) + h_P(-u))\,d\sigmatilde(u) = \int_{S^2} h_P\,d\sigmatilde$ gives $\frac{1}{4}\sum_{e \in E(P)} \norm{q_e - p_e}_2 \theta(e) = 2\pi \int_{S^2} h_{S_P}\,d\sigmatilde$, and multiplying by $\frac{4}{\pi}$ finishes the proof.
+\end{proof}
+
+\begin{theorem}[Existence of a short shadow boundary]
+    \thmlab{short-shadow}
+    Let $K \subset \R^3$ be a convex body with $0 \in \interior(K)$ whose halved difference body $S = \frac{1}{2}(K - K)$ satisfies $B^3 \subseteq S$ and $\int_{S^2} h_S(u) \, d\sigmatilde(u) < \frac{3}{2}$. Then there exists a segment-free direction $w_* \in \SegFree{K}$ whose radial shadow-boundary curve $\gamma_{w_*} : [0, 2\pi] \to \Shad{K}{w_*}$ satisfies $0 < L_S(\gamma_{w_*}|_{[0, 2\pi]}) < 12$.
+\end{theorem}
+
+\begin{proof}
+Set $\eta := 12 - 8 \int_{S^2} h_S(u) \, d\sigmatilde(u) > 0$. For each integer $k \ge 1$, set $\varepsilon_k := \frac{1}{k}$ and apply \lemref{outer-polytope} to choose an irredundant polytope $P_k$ with $0 \in \interior(P_k)$ and $K \subseteq P_k \subseteq (1 + \varepsilon_k)K$. Setting $S_k := \frac{1}{2}(P_k - P_k)$, we have $B^3 \subseteq S \subseteq S_k \subseteq (1 + \varepsilon_k)S$, which gives for all $v \in \R^3$ and $u \in S^2$:
+\[
+   \norm{v}_{S_k} \le \norm{v}_2,
+   \qquad
+   \norm{v}_S \le (1 + \varepsilon_k)\norm{v}_{S_k},
+   \qquad
+   h_{S_k}(u) \le (1 + \varepsilon_k)h_S(u).
+\]
+By \thmref{segment-free-measure} and \lemref{polyhedral-crofton}(i), $\Omega := \SegFree{K} \cap \bigcap_{k=1}^\infty \GenDir{P_k}$ is a Borel subset of $S^2$ with $\sigmatilde(\Omega) = 1$. On $\Omega$, define $f_k(w) := L_S(\gamma_w^{P_k}|_{[0, 2\pi]})$, which is a nonnegative Borel step function by \lemref{polyhedral-crofton}(ii) ($C = S$). By \lemref{polyhedral-crofton}(iii) and the comparison inequalities above,
+\begin{align*}
+   \int_\Omega f_k(w) \, d\sigmatilde(w)
+   &\le (1 + \varepsilon_k) \int_{\GenDir{P_k}} L_{S_k}\pth{\gamma_w^{P_k}|_{[0, 2\pi]}} d\sigmatilde(w)
+    = \frac{1 + \varepsilon_k}{\pi}\sum_{e \in E(P_k)} \norm{q_e - p_e}_{S_k}\theta(e) \\
+   &\le \frac{1 + \varepsilon_k}{\pi}\sum_{e \in E(P_k)} \norm{q_e - p_e}_2 \theta(e)
+    = 8(1 + \varepsilon_k) \int_{S^2} h_{S_k}(u) \, d\sigmatilde(u) \\
+   &\le 8(1 + \varepsilon_k)^2 \int_{S^2} h_S(u) \, d\sigmatilde(u) = (1 + \varepsilon_k)^2(12 - \eta).
+\end{align*}
+By Fatou's lemma on $(\Omega, \sigmatilde)$,
+\[
+   \int_\Omega \pth{\liminf_{k \to \infty} f_k(w)} d\sigmatilde(w)
+   \le \liminf_{k \to \infty} \int_\Omega f_k(w) \, d\sigmatilde(w)
+   \le \liminf_{k \to \infty} \pth{1 + \frac{1}{k}}^2 (12 - \eta) = 12 - \eta.
+\]
+Since $\sigmatilde(\Omega) = 1$, there exists $w_* \in \Omega \subseteq \SegFree{K}$ such that $\liminf_{k \to \infty} f_k(w_*) \le 12 - \eta < 12$.
+
+Fix an orthonormal basis $(e_1(w_*), e_2(w_*))$ of $w_*^\perp$, let $D := \pi_{w_*}(K)$ and $D_k := \pi_{w_*}(P_k)$, and let $\gamma_{w_*} : [0, 2\pi] \to \Shad{K}{w_*}$ and $\gamma_k := \gamma_{w_*}^{P_k} : [0, 2\pi] \to \Shad{P_k}{w_*}$ be the radial parameterizations from \lemref{outside-shadow}(iii). Because $D \subseteq D_k \subseteq (1 + \varepsilon_k)D$, we have $(1 + \varepsilon_k)^{-1}\mu_D \le \mu_{D_k} \le \mu_D$, so $\pi_{w_*}(\gamma_k(\theta)) \to z_{w_*}(\theta)$ as $k \to \infty$ for every $\theta \in [0, 2\pi]$. For fixed $\theta \in [0, 2\pi]$, $\gamma_k(\theta) \in P_k \subseteq 2 K$ is bounded, and any cluster point $x_\infty$ of $\set{\gamma_k(\theta)}_{k \ge 1}$ satisfies $x_\infty = \lim_j (1 + \varepsilon_{k_j})^{-1}\gamma_{k_j}(\theta) \in K$ and $\pi_{w_*}(x_\infty) = z_{w_*}(\theta)$, forcing $x_\infty = \gamma_{w_*}(\theta)$ by \lemref{outside-shadow}(ii). Thus $\gamma_k(\theta) \to \gamma_{w_*}(\theta)$ pointwise on $[0, 2\pi]$.
+
+For any partition $0 = \theta_0 < \theta_1 < \dots < \theta_N = 2\pi$, continuity of $\norm{\cdot}_S$ gives
+\[
+   \sum_{r=1}^N \norm{\gamma_{w_*}(\theta_r) - \gamma_{w_*}(\theta_{r-1})}_S
+   = \lim_{k \to \infty} \sum_{r=1}^N \norm{\gamma_k(\theta_r) - \gamma_k(\theta_{r-1})}_S
+   \le \liminf_{k \to \infty} f_k(w_*) \le 12 - \eta.
+\]
+Taking the supremum over all partitions yields $L_S(\gamma_{w_*}|_{[0, 2\pi]}) \le 12 - \eta < 12$. Finally, since $0 \in \interior_{w_*^\perp}(D)$, we have $\pi_{w_*}(\gamma_{w_*}(\pi) - \gamma_{w_*}(0)) = -(\mu_D(e_1(w_*))^{-1} + \mu_D(-e_1(w_*))^{-1})e_1(w_*) \neq 0$, whence $L_S(\gamma_{w_*}|_{[0, 2\pi]}) \ge 2\norm{\gamma_{w_*}(\pi) - \gamma_{w_*}(0)}_S > 0$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\thmref{main}}{Theorem 1.1}}
+\seclab{main-proof}
+
+\begin{proof}
+Let $K \subset \R^3$ be an arbitrary convex body. If $K$ is a parallelepiped, \lemref{parallelepipeds}(ii) and \propref{equiv-illumination} give $c(K) = 8$ with a uniform homothety ratio $\lambda \in (0, 1)$.
+
+Assume now that $K$ is not a parallelepiped. Pick $p_0 \in \interior(K)$ and apply \thmref{john} to $S := \frac{1}{2}(K - K)$ to obtain $M_* \in \GL_3(\R)$ such that $\widetilde{K} := M_*^{-1}(K - p_0)$ satisfies $0 \in \interior(\widetilde{K})$ and $B^3 \subseteq \widetilde{S} := \frac{1}{2}(\widetilde{K} - \widetilde{K}) = M_*^{-1}(S)$. Since $K$ is not a parallelepiped, \thmref{mean-width-rigidity} gives $\int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u) < \frac{3}{2}$.
+
+By \thmref{short-shadow} applied to $\widetilde{K}$, there exists a direction $w_* \in \SegFree{\widetilde{K}}$ whose radial shadow-boundary curve $\gamma_{w_*} : [0, 2\pi] \to \Shad{\widetilde{K}}{w_*}$ satisfies $L := L_{\widetilde{S}}(\gamma_{w_*}|_{[0, 2\pi]}) \in (0, 12)$. By \lemref{variation-continuity}, the cumulative variation $V(\theta) := L_{\widetilde{S}}(\gamma_{w_*}|_{[0, \theta]})$ is continuous and nondecreasing on $[0, 2\pi]$ with $V(0) = 0$ and $V(2\pi) = L$. Applying the Intermediate Value Theorem gives parameters $0 = s_0 < s_1 < s_2 < s_3 < s_4 < s_5 < s_6 = 2\pi$ with $V(s_i) = \frac{i L}{6}$ for $i = 0, 1, \dots, 6$. For each $i \in [6]$, \lemref{variation-continuity} gives
+\[
+   L_{\widetilde{S}}\pth{\gamma_{w_*}|_{[s_{i-1}, s_i]}} = V(s_i) - V(s_{i-1}) = \frac{L}{6} < 2.
+\]
+Since $\alpha_i := \gamma_{w_*}([s_{i-1}, s_i]) \subseteq \Shad{\widetilde{K}}{w_*} \subseteq \partial \widetilde{K}$, \lemref{curve-covering} provides a nonzero vector $u_i \in \R^3 \setminus \set{0}$ that illuminates every point of $\alpha_i$ in $\widetilde{K}$. Because $\bigcup_{i=1}^6 \alpha_i = \gamma_{w_*}([0, 2\pi]) = \Shad{\widetilde{K}}{w_*}$ by \lemref{outside-shadow}(iii), the six vectors $u_1, \dots, u_6$ illuminate $\Shad{\widetilde{K}}{w_*}$.
+
+Set $u_7 := +w_*$ and $u_8 := -w_*$. By \lemref{outside-shadow}(i), $\set{u_7, u_8}$ illuminates $\partial \widetilde{K} \setminus \Shad{\widetilde{K}}{w_*}$. Thus $u_1, \dots, u_8 \in \R^3 \setminus \set{0}$ illuminate all of $\partial \widetilde{K}$. By \propref{equiv-illumination} and \lemref{parallelepipeds}(i), $c(K) = c(\widetilde{K}) \le 8$, and there exist $\lambda \in (0, 1)$ and $v_1, \dots, v_8 \in \R^3$ such that $K \subseteq \bigcup_{i=1}^8 (\lambda K + v_i)$.
+\end{proof}
+
+\bibliographystyle{alpha}%
+\bibliography{refs}%
+
+\appendix
+
+\section{Formal Verification in Lean 4}
+\seclab{lean-verification}
+
+\thmref{main} and its proof in \secref{preliminaries} through \secref{shadow-length} have been formalized in Lean~4 (\texttt{v4.33.1} with Mathlib \texttt{v4.33.1}; $13{,}725$~lines across $34$~files, with no external dependencies). The complete formalization and verification scripts are included in the arXiv ancillary files (\texttt{hadwiger\_\allowbreak 3d\_\allowbreak lean.tar.gz} and \texttt{README.txt}), where the project can be rebuilt and checked locally with \texttt{lake} and \texttt{comparator}. \figref{lean-challenge} prints \texttt{Challenge.lean} verbatim: an $18$-line standalone specification of \thmref{main} stated directly in terms of Mathlib's \texttt{IsCompact}, \texttt{Convex}, and \texttt{interior} on \texttt{EuclideanSpace} $\R$ \texttt{(Fin 3)}, with no custom definitions.
+
+Independent statement and proof-faithfulness audits machine-checked in Lean (\texttt{Challenge\allowbreak Audit.lean} and a $20$-theorem mutation suite) that \texttt{Challenge.\allowbreak lean} is equivalent to the non-uniform ratio ($\lambda_1, \dots, \lambda_8 \in (0, 1)$) and Boltyanski illumination formulations on $\R^3$, is sharp on $[0, 1]^3$, and fails when compactness or convexity is dropped, and verified that \texttt{Solution} follows the paper's proof across all sections. Finally, \texttt{Solution} was checked against \texttt{Challenge.\allowbreak lean} with \texttt{comparator} via \texttt{lean4export} replay in the Lean~4 kernel, confirming exact type equality, zero \texttt{sorry}s, and dependence only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}), alongside a static check ruling out metaprogramming, custom axioms, and \texttt{native\_\allowbreak decide}.
+
+\begin{figure}[!htb]
+\begin{lstlisting}[style=leanstyle]
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+
+open Set
+
+/-- **Hadwiger's covering conjecture in three dimensions (Theorem 1.1)**:
+Every compact convex subset `K ⊂ ℝ³` with nonempty interior can be covered by
+eight smaller positive homothetic copies of itself, with a single uniform ratio
+`r ∈ (0, 1)`. -/
+theorem hadwiger_covering_3d
+    (K : Set (EuclideanSpace ℝ (Fin 3)))
+    (hK_compact : IsCompact K)
+    (hK_convex : Convex ℝ K)
+    (hK_interior : (interior K).Nonempty) :
+    ∃ (r : ℝ), 0 < r ∧ r < 1 ∧
+      ∃ (v : Fin 8 → EuclideanSpace ℝ (Fin 3)),
+        K ⊆ ⋃ i : Fin 8, (fun x => r • x + v i) '' K := by
+  sorry
+\end{lstlisting}
+\caption{Standalone $18$-line Lean~4 challenge specification (\texttt{Challenge.lean}) for \thmref{main}.}
+\figlab{lean-challenge}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,70 @@
+\begin{thebibliography}{{Gem}26}
+
+\bibitem[Bol60]{Boltyanski60}
+Vladimir~G. Boltyanski.
+\newblock The problem of illuminating the boundary of a convex body.
+\newblock {\em Izvestiya Moldavskogo Filiala Akademii Nauk SSSR},
+  10(76):77--84, 1960.
+
+\bibitem[ELR70]{ELR70}
+G{\"u}nter Ewald, David~G. Larman, and C.~Ambrose Rogers.
+\newblock The directions of the line segments and of the {$r$}-dimensional
+  balls on the boundary of a convex body in {Euclidean} space.
+\newblock {\em Mathematika}, 17(1):1--20, 1970.
+
+\bibitem[{Gem}26]{Gemini4Carbon26}
+{Gemini Team, Google}.
+\newblock {Gemini~4 Carbon Model Card}.
+\newblock Google DeepMind Model Card, 2026.
+
+\bibitem[GM60]{GM60}
+Israel Gohberg and Alexander~S. Markus.
+\newblock A certain problem about the covering of convex sets with homothetic
+  ones.
+\newblock {\em Izvestiya Moldavskogo Filiala Akademii Nauk SSSR},
+  10(76):87--90, 1960.
+
+\bibitem[Had57]{Hadwiger57}
+Hugo Hadwiger.
+\newblock Ungel{\"o}ste {Probleme} {Nr.~20}.
+\newblock {\em Elemente der Mathematik}, 12:121, 1957.
+
+\bibitem[Hel23]{Helly23}
+Eduard Helly.
+\newblock {\"U}ber {Mengen} konvexer {K\"orper} mit gemeinschaftlichen
+  {Punkten}.
+\newblock {\em Jahresbericht der Deutschen Mathematiker-Vereinigung},
+  32:175--176, 1923.
+
+\bibitem[Joh48]{John48}
+Fritz John.
+\newblock Extremum problems with inequalities as subsidiary conditions.
+\newblock In {\em Studies and Essays Presented to R. Courant on his 60th
+  Birthday, January 8, 1948}, pages 187--204. Interscience Publishers, New
+  York, 1948.
+
+\bibitem[Las84]{Lassak84}
+Marek Lassak.
+\newblock Solution of {Hadwiger's} covering problem for centrally symmetric
+  convex bodies in {$E^3$}.
+\newblock {\em Journal of the London Mathematical Society (2)}, 30(3):501--511,
+  1984.
+
+\bibitem[Lev55]{Levi55}
+Friedrich~Wilhelm Levi.
+\newblock {\"U}berdeckung eines {Eibereiches} durch {Parallelverschiebungen}
+  seines offenen {Kerns}.
+\newblock {\em Archiv der Mathematik}, 6(5):369--370, 1955.
+
+\bibitem[Pap99]{Papadoperakis99}
+Ioannis Papadoperakis.
+\newblock An estimate for the problem of illumination of the boundary of a
+  convex body in {$E^3$}.
+\newblock {\em Geometriae Dedicata}, 75(3):275--285, 1999.
+
+\bibitem[Pry23]{Prymak23}
+Andriy Prymak.
+\newblock A new bound for {Hadwiger's} covering problem in {$\mathbb{E}^3$}.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 37(1):17--24, 2023.
+
+\end{thebibliography}

@@ -1,0 +1,12 @@
+# LaTeX 编译产物
+*.aux
+*.log
+*.out
+*.toc
+*.thm
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+build/
+# macOS
+.DS_Store

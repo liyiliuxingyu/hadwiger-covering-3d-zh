@@ -1,0 +1,182 @@
+\section{Preliminaries and Illumination Equivalence}
+\seclab{preliminaries}
+
+For an integer $m \ge 1$, write $[m] := \set{1, \dots, m}$. Equip $\R^d$ ($d \ge 1$) with the standard Euclidean inner product $\iprod{x}{y} = \sum_{j=1}^d x_j y_j$ and norm $\norm{x}_2 = \sqrt{\iprod{x}{x}}$, and denote the standard basis of $\R^3$ by $e_1, e_2, e_3$. For $x \in \R^d$ and $r > 0$, write $B(x, r) := \set{y \in \R^d : \norm{y - x}_2 < r}$ for the open Euclidean ball and $\Bclosed(x, r) := \set{y \in \R^d : \norm{y - x}_2 \le r}$ for the closed ball. In $\R^3$, write $B^3 := \Bclosed(0, 1)$ for the closed unit ball and $S^2 := \set{u \in \R^3 : \norm{u}_2 = 1}$ for the unit sphere, and in $\R^2$ write $S^1 := \set{u \in \R^2 : \norm{u}_2 = 1}$. For any affine or linear subspace $W \subseteq \R^d$, write $B_W(z, r) := \set{y \in W : \norm{y - z}_2 < r}$, $\Bclosed_W(z, r) := \set{y \in W : \norm{y - z}_2 \le r}$, $\interior_W(E)$, and $\partial_W(E) := \overline{E} \setminus \interior_W(E)$ for the open ball, closed ball, interior, and boundary relative to $W$. Write $\GL_3(\R)$ for the group of invertible $3 \times 3$ real matrices and $\Orth(3) := \set{Q \in \R^{3 \times 3} : Q^\top Q = I_3}$ for the orthogonal group.
+
+Let $\vol_3$ denote $3$-dimensional Lebesgue measure on $\R^3$. Since $(0, 1] \times S^2 \to B^3 \setminus \set{0}$, $(r, u) \mapsto r u$, is a homeomorphism with inverse $x \mapsto (\norm{x}_2, x / \norm{x}_2)$, the radial sector $\set{r u : r \in (0, 1],\, u \in A}$ is a Borel subset of $\R^3$ for every Borel set $A \subseteq S^2$. We define the normalized spherical probability measure $\sigmatilde$ on $S^2$ by
+\[
+   \sigmatilde(A) := \frac{\vol_3\pth{\set{r u : r \in (0, 1],\, u \in A}}}{\vol_3(B^3)}.
+\]
+Because $\vol_3(Q E) = \abs{\det Q}\vol_3(E) = \vol_3(E)$ for every $Q \in \Orth(3)$, we have $\sigmatilde(Q A) = \sigmatilde(A)$ for all $Q \in \Orth(3)$ and all Borel sets $A \subseteq S^2$. Passing to spherical coordinates $x = (r\sin\psi\cos\phi,\, r\sin\psi\sin\phi,\, r\cos\psi)$ on $B^3$ ($r \in (0, 1]$, $\psi \in [0, \pi]$, $\phi \in [0, 2\pi)$, Jacobian $r^2\sin\psi$, $\vol_3(B^3) = \frac{4\pi}{3}$), every bounded or nonnegative Borel function $g : S^2 \to \R$ satisfies
+\begin{equation}
+   \int_{S^2} g(u) \, d\sigmatilde(u)
+   = \frac{1}{4\pi} \int_0^{2\pi} \int_0^\pi g(\sin\psi\cos\phi,\, \sin\psi\sin\phi,\, \cos\psi) \sin\psi \, d\psi \, d\phi.
+   \eqlab{spherical-integral}
+\end{equation}
+In particular, for any $u_0 \in S^2$ and $\delta \in [0, 2]$, choosing $Q \in \Orth(3)$ with $Q e_3 = u_0$ and noting that $\norm{u - u_0}_2 \le \delta$ on $S^2$ is equivalent to $\iprod{u}{u_0} \ge 1 - \frac{\delta^2}{2}$ yields the spherical cap identity
+\begin{equation}
+   \sigmatilde\pth{S^2 \cap \Bclosed(u_0, \delta)}
+   = \frac{1}{4\pi} \int_0^{2\pi} \int_0^{\arccos(1 - \delta^2/2)} \sin\psi \, d\psi \, d\phi
+   = \frac{\delta^2}{4},
+   \eqlab{cap-measure}
+\end{equation}
+and every great circle $n^\perp \cap S^2$ ($n \in S^2$) satisfies $\sigmatilde(n^\perp \cap S^2) = 0$.
+
+\begin{definition}[Convex body]
+    \deflab{convex-body}
+    A subset $K \subset \R^d$ is a \emphi{convex body} if $K$ is compact, convex, and has nonempty interior $\interior(K) \neq \emptyset$.
+\end{definition}
+
+\begin{definition}[Covering number]
+    \deflab{covering-number}
+    For a convex body $K \subset \R^3$, a \emphi{smaller positive homothet} of $K$ is a set of the form $\lambda K + v$ with $\lambda \in (0, 1)$ and $v \in \R^3$. The \emphi{covering number} $c(K)$ is the smallest integer $m \ge 1$ for which there exist $\lambda_1, \dots, \lambda_m \in (0, 1)$ and $v_1, \dots, v_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$.
+\end{definition}
+
+\begin{definition}[Parallelepiped]
+    \deflab{parallelepiped}
+    A subset $K \subset \R^3$ is a \emphi{parallelepiped} if $K = A([-1, 1]^3) + b$ for some invertible matrix $A \in \GL_3(\R)$ and vector $b \in \R^3$.
+\end{definition}
+
+\begin{definition}[Boundary illumination]
+    \deflab{illumination}
+    Let $K \subset \R^3$ be a convex body. A nonzero vector $u \in \R^3 \setminus \set{0}$ \emphi{illuminates} a boundary point $x \in \partial K$ if there exists $t > 0$ such that $x + t u \in \interior(K)$. A collection of nonzero vectors $u_1, \dots, u_m \in \R^3 \setminus \set{0}$ \emphi{illuminates $\partial K$} if every $x \in \partial K$ is illuminated by at least one $u_i$.
+\end{definition}
+
+\begin{definition}[Support function]
+    \deflab{support-function}
+    For a nonempty compact subset $C \subset \R^d$, its \emphi{support function} $h_C : \R^d \to \R$ is defined by $h_C(u) := \max_{x \in C} \iprod{x}{u}$.
+\end{definition}
+
+\begin{definition}[Minkowski gauge]
+    \deflab{minkowski-gauge}
+    For a convex body $C \subset \R^d$ satisfying $0 \in \interior(C)$, its \emphi{Minkowski gauge} $\mu_C : \R^d \to [0, \infty)$ is defined by $\mu_C(x) := \inf\set{t > 0 : x \in t C}$. When $C = -C$ is centrally symmetric, we also write $\norm{x}_C := \mu_C(x)$ and call $\norm{\cdot}_C$ the \emphi{Minkowski norm} of $C$.
+\end{definition}
+
+\begin{definition}[Halved difference body]
+    \deflab{difference-body}
+    For a convex body $K \subset \R^3$, its \emphi{halved difference body} is the set $S := \frac{1}{2}(K - K) = \set{\frac{1}{2}(x - y) : x, y \in K}$.
+\end{definition}
+
+\begin{definition}[Curve variation]
+    \deflab{curve-variation}
+    Let $C \subset \R^3$ be a centrally symmetric convex body with $0 \in \interior(C)$, and let $\gamma : [a, b] \to \R^3$ ($a < b$) be a continuous curve. The \emphi{$C$-variation} (or \emphi{$C$-length}) of $\gamma$ on $[a, b]$ is
+    \[
+       L_C(\gamma|_{[a, b]}) := \sup_{a = t_0 < t_1 < \dots < t_N = b} \sum_{r=1}^N \norm{\gamma(t_r) - \gamma(t_{r-1})}_C \in [0, \infty].
+    \]
+\end{definition}
+
+\begin{definition}[Shadow boundary]
+    \deflab{shadow-boundary}
+    For a convex body $K \subset \R^3$ and a unit vector $w \in S^2$, let $\pi_w(x) := x - \iprod{x}{w} w$ denote orthogonal projection onto the plane $w^\perp := \set{z \in \R^3 : \iprod{z}{w} = 0}$. The \emphi{shadow boundary} of $K$ in direction $w$ is the set
+    \[
+       \Shad{K}{w} := \partial K \cap \pi_w^{-1}\pth{\partial_{w^\perp}(\pi_w(K))}.
+    \]
+\end{definition}
+
+\begin{definition}[Segment-free directions]
+    \deflab{segment-free}
+    For a convex body $K \subset \R^3$, a unit vector $w \in S^2$ is a \emphi{segment-free direction} of $K$ if $\partial K$ contains no nondegenerate line segment parallel to $w$, meaning there do not exist distinct points $a, b \in \partial K$ with $[a, b] \subseteq \partial K$ and $b - a \in \R w$. Denote by $\SegFree{K} \subseteq S^2$ the set of all segment-free directions of $K$.
+\end{definition}
+
+We now record the basic topological and gauge properties of convex bodies.
+
+\begin{lemma}[Interior and closure of convex sets]
+    \lemlab{interior-closure}
+    Let $C \subseteq \R^d$ ($d \ge 1$) be convex with $p \in \interior(C)$.
+    \begin{compactenumi}
+        \item For every $x \in \overline{C}$ and every $t \in (0, 1]$, the point $(1 - t)x + t p$ belongs to $\interior(C)$.
+        \item If $C$ is closed, then $\interior(C)$ is convex, $C = \overline{\interior(C)}$, and $\partial C = C \setminus \interior(C)$. If $C$ is compact, then $\partial C$ is compact and nonempty.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), the case $t = 1$ gives $p \in \interior(C)$. Assume $t \in (0, 1)$ and choose $r > 0$ such that $B(p, r) \subseteq C$. Since $x \in \overline{C}$, there exists $y \in C$ with $\norm{y - x}_2 < \frac{t r}{2(1 - t)}$. Set $z_0 := (1 - t)x + t p$. For every $z \in B(z_0, \frac{t r}{2})$, the point $q := \frac{z - (1 - t)y}{t} = p + \frac{(z - z_0) + (1 - t)(x - y)}{t}$ satisfies
+\[
+   \norm{q - p}_2 \le \frac{\norm{z - z_0}_2}{t} + \frac{1 - t}{t}\norm{x - y}_2 < \frac{r}{2} + \frac{r}{2} = r,
+\]
+so $q \in B(p, r) \subseteq C$, and convexity of $C$ gives $z = (1 - t)y + t q \in C$. Thus $B(z_0, \frac{t r}{2}) \subseteq C$ and $z_0 \in \interior(C)$.
+
+For (ii), applying (i) to points of $\interior(C)$ shows $\interior(C)$ is convex. For every $x \in C$, $(1 - \frac{1}{k})x + \frac{1}{k}p \in \interior(C)$ converges to $x$ as $k \to \infty$, giving $C = \overline{\interior(C)}$ and $\partial C = C \setminus \interior(C)$. If $C$ is compact, $\partial C$ is closed in $C$ and hence compact, and for any unit vector $u \in \R^d$ the finite supremum $s_* := \sup\set{s \ge 0 : p + s u \in C} > 0$ satisfies $p + s_* u \in C \setminus \interior(C) = \partial C$.
+\end{proof}
+
+\begin{lemma}[Separation and supporting hyperplanes]
+    \lemlab{separation}
+    Let $V$ be a finite-dimensional real inner-product space equipped with $\norm{v} = \sqrt{\iprod{v}{v}}$.
+    \begin{compactenumi}
+        \item Let $Q \subseteq V$ be nonempty, closed, and convex, and let $y_0 \in V \setminus Q$. There exists a point $q_* \in Q$ minimizing $\norm{y_0 - q}$ over $q \in Q$, and the nonzero vector $w := y_0 - q_*$ satisfies $\iprod{w}{q} \le \iprod{w}{y_0} - \norm{w}^2$ for all $q \in Q$.
+        \item Let $C \subset \R^d$ be a convex body and let $x_0 \in \partial C$. There exists $n \in \R^d$ with $\norm{n}_2 = 1$ such that $\iprod{n}{x} \le \iprod{n}{x_0} = h_C(n)$ for all $x \in C$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), fix $q_1 \in Q$ and set $R := \norm{y_0 - q_1}$. The set $Q_0 := Q \cap \set{q \in V : \norm{y_0 - q} \le R}$ is nonempty and compact, so $q \mapsto \norm{y_0 - q}^2$ attains its minimum on $Q_0$ (and hence on all of $Q$) at some $q_* \in Q_0$. Since $y_0 \notin Q$, we have $w := y_0 - q_* \neq 0$. For any $q \in Q$ and $t \in (0, 1)$, convexity gives $(1 - t)q_* + t q \in Q$, so
+\[
+   \norm{w}^2 \le \norm{y_0 - q_* - t(q - q_*)}^2 = \norm{w}^2 - 2t\iprod{w}{q - q_*} + t^2\norm{q - q_*}^2.
+\]
+Dividing by $t > 0$ and letting $t \downarrow 0^+$ yields $\iprod{w}{q - q_*} \le 0$, so $\iprod{w}{q} \le \iprod{w}{q_*} = \iprod{w}{y_0} - \norm{w}^2$.
+
+For (ii), choose $y_k \in \R^d \setminus C$ with $y_k \to x_0$. By (i), for each $k \ge 1$ there exists a unit vector $n_k \in \R^d$ with $\iprod{n_k}{x} \le \iprod{n_k}{y_k}$ for all $x \in C$. Passing to a convergent subsequence $n_{k_j} \to n$ on the compact unit sphere and taking the limit gives $\iprod{n}{x} \le \iprod{n}{x_0}$ for all $x \in C$.
+\end{proof}
+
+\begin{lemma}[Properties of the Minkowski gauge]
+    \lemlab{gauge-props}
+    Let $C \subset \R^d$ be a convex body with $0 \in \interior(C)$, and choose $0 < r \le R$ such that $\Bclosed(0, r) \subseteq C \subseteq \Bclosed(0, R)$.
+    \begin{compactenumi}
+        \item For all $x, y \in \R^d$ and $\alpha \ge 0$, we have $\frac{1}{R}\norm{x}_2 \le \mu_C(x) \le \frac{1}{r}\norm{x}_2$, $\mu_C(\alpha x) = \alpha \mu_C(x)$, $\mu_C(x + y) \le \mu_C(x) + \mu_C(y)$, and $\abs{\mu_C(x) - \mu_C(y)} \le \frac{1}{r}\norm{x - y}_2$. If $C = -C$, then $\norm{\cdot}_C = \mu_C$ is a norm on $\R^d$.
+        \item The gauge characterizes $C$, its interior, and its boundary:
+        \[
+           C = \set{x \in \R^d : \mu_C(x) \le 1},
+           \;
+           \interior(C) = \set{x \in \R^d : \mu_C(x) < 1},
+           \;
+           \partial C = \set{x \in \R^d : \mu_C(x) = 1}.
+        \]
+        \item If $K \subset \R^3$ is a convex body, then $S = \frac{1}{2}(K - K)$ is a centrally symmetric convex body with $0 \in \interior(S)$, so $\norm{\cdot}_S$ is a norm on $\R^3$ with $S = \set{v \in \R^3 : \norm{v}_S \le 1}$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), $0 \in t C$ for all $t > 0$ gives $\mu_C(0) = 0$. For $x \neq 0$, $\frac{r}{\norm{x}_2}x \in \Bclosed(0, r) \subseteq C$ gives $\mu_C(x) \le \frac{1}{r}\norm{x}_2$, while $x \in t C \subseteq \Bclosed(0, t R)$ forces $t \ge \frac{1}{R}\norm{x}_2$, giving $\mu_C(x) \ge \frac{1}{R}\norm{x}_2$. Positive homogeneity is immediate, and $C = -C$ implies $\mu_C(-x) = \mu_C(x)$. For $x, y \in \R^d$ and $\varepsilon > 0$, choose $s \in (\mu_C(x), \mu_C(x) + \varepsilon)$ and $t \in (\mu_C(y), \mu_C(y) + \varepsilon)$ with $x \in s C$ and $y \in t C$. Convexity of $C$ puts $\frac{x + y}{s + t} = \frac{s}{s + t}\frac{x}{s} + \frac{t}{s + t}\frac{y}{t} \in C$, so $\mu_C(x + y) \le s + t < \mu_C(x) + \mu_C(y) + 2\varepsilon$. Letting $\varepsilon \downarrow 0^+$ proves subadditivity and $\abs{\mu_C(x) - \mu_C(y)} \le \frac{1}{r}\norm{x - y}_2$.
+
+For (ii), $x \in C$ implies $\mu_C(x) \le 1$. Conversely, if $\mu_C(x) \le 1$, either $x = 0 \in C$ or $0 < \mu_C(x) \le 1$, in which case taking $t_k \downarrow \mu_C(x)$ with $\frac{1}{t_k}x \in C$ and using closedness and convexity of $C$ with $0 \in C$ gives $\frac{1}{\mu_C(x)}x \in C$ and $x = \mu_C(x)(\frac{1}{\mu_C(x)}x) + (1 - \mu_C(x))0 \in C$. Continuity of $\mu_C$ makes $\set{\mu_C < 1}$ an open subset of $C$, while every $x \in \interior(C)$ satisfies $(1 + \delta)x \in C$ for small $\delta > 0$, giving $\mu_C(x) \le (1 + \delta)^{-1} < 1$. Thus $\interior(C) = \set{\mu_C < 1}$, and \lemref{interior-closure}(ii) gives $\partial C = \set{\mu_C = 1}$.
+
+For (iii), $S$ is the image of the compact convex set $K \times K$ under $(x, y) \mapsto \frac{1}{2}(x - y)$, hence compact and convex with $S = -S$. Picking $p_0 \in \interior(K)$ and $r > 0$ with $\Bclosed(p_0, r) \subseteq K$, every $z \in \Bclosed(0, r)$ satisfies $p_0 \pm z \in K$ and $z = \frac{1}{2}((p_0 + z) - (p_0 - z)) \in S$, so $0 \in \interior(S)$ and (i)--(ii) apply to $S$.
+\end{proof}
+
+\begin{proposition}[Equivalence of covering and illumination]
+    \proplab{equiv-illumination}
+    Let $K \subset \R^3$ be a convex body and let $m \ge 1$ be an integer. The following four statements are equivalent:
+    \begin{compactenumi}
+        \item There exist $\lambda_1, \dots, \lambda_m \in (0, 1)$ and $v_1, \dots, v_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$.
+        \item There exist $\lambda \in (0, 1)$ and $v_1, \dots, v_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\lambda K + v_i)$.
+        \item There exist $w_1, \dots, w_m \in \R^3$ such that $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$.
+        \item There exist nonzero vectors $u_1, \dots, u_m \in \R^3 \setminus \set{0}$ that illuminate $\partial K$.
+    \end{compactenumi}
+\end{proposition}
+
+\begin{proof}
+The implication (ii) $\implies$ (i) is immediate with $\lambda_i := \lambda$.
+
+For (i) $\implies$ (iii), fix $p_0 \in \interior(K)$. For each $i \in [m]$ and $z \in K$, \lemref{interior-closure}(i) gives $\lambda_i z + (1 - \lambda_i)p_0 \in \interior(K)$ because $\lambda_i \in (0, 1)$. Setting $w_i := v_i - (1 - \lambda_i)p_0$, we obtain $\lambda_i K + v_i \subseteq \interior(K) + w_i$, so $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$.
+
+For (iii) $\implies$ (ii), fix $p_0 \in \interior(K)$ and set $K_0 := K - p_0$, so $0 \in \interior(K_0)$ and $K_0 \subseteq \bigcup_{i=1}^m (\interior(K_0) + w_i)$. By \lemref{gauge-props}(i)--(ii), the function $f(y) := \min_{1 \le i \le m} \mu_{K_0}(y - w_i)$ is continuous on the compact set $K_0$ and satisfies $f(y) < 1$ for every $y \in K_0$. Hence $\lambda := \max\pth{\frac{1}{2}, \max_{y \in K_0} f(y)} \in (0, 1)$, and every $y \in K_0$ satisfies $\mu_{K_0}(y - w_i) \le \lambda$ for some $i \in [m]$, meaning $K_0 \subseteq \bigcup_{i=1}^m (\lambda K_0 + w_i)$. Adding $p_0$ gives $K \subseteq \bigcup_{i=1}^m (\lambda K + v_i)$ with $v_i := w_i + (1 - \lambda)p_0$.
+
+For (iii) $\implies$ (iv), set $u_i := -w_i$ if $w_i \neq 0$, and $u_i := e_1$ if $w_i = 0$. Given $x \in \partial K$, pick $i \in [m]$ with $x \in \interior(K) + w_i$. Because $x \in \partial K = K \setminus \interior(K)$, we must have $w_i \neq 0$, so $u_i = -w_i \neq 0$ and $x + 1 \cdot u_i = x - w_i \in \interior(K)$.
+
+For (iv) $\implies$ (iii), for each $i \in [m]$ and $s > 0$ let $U_i(s) := \interior(K) - s u_i$. If $0 < s_1 < s_2$ and $x \in K \cap U_i(s_2)$, then $x \in K$ and $x + s_2 u_i \in \interior(K)$, so \lemref{interior-closure}(i) gives $x + s_1 u_i = (1 - \frac{s_1}{s_2})x + \frac{s_1}{s_2}(x + s_2 u_i) \in \interior(K)$ and hence $x \in K \cap U_i(s_1)$. Thus the relatively open sets $W_n := \bigcup_{i=1}^m (K \cap U_i(1/n))$ ($n \ge 1$) satisfy $W_1 \subseteq W_2 \subseteq \cdots$. Every $x \in \partial K$ satisfies $x + t_x u_i \in \interior(K)$ for some $i \in [m]$ and $t_x > 0$, placing $x \in W_n$ for all $n \ge 1/t_x$, while every $x \in \interior(K)$ has $B(x, \rho) \subseteq \interior(K)$ for some $\rho > 0$ and lies in $W_n$ for all $n > \norm{u_1}_2 / \rho$. By compactness of $K$, $K = W_N$ for some $N \ge 1$, giving $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$ with $w_i := -\frac{1}{N}u_i$.
+\end{proof}
+
+\begin{lemma}[Affine invariance and parallelepipeds]
+    \lemlab{parallelepipeds}
+    \begin{compactenumi}
+        \item For every invertible affine map $\Phi(x) = A x + b$ ($A \in \GL_3(\R)$, $b \in \R^3$) and every convex body $K \subset \R^3$, we have $c(\Phi(K)) = c(K)$.
+        \item Every parallelepiped $K \subset \R^3$ satisfies $c(K) = 8$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), if $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$, then $\Phi(K) \subseteq \bigcup_{i=1}^m (\lambda_i \Phi(K) + A v_i + (1 - \lambda_i)b)$, so $c(\Phi(K)) \le c(K)$, and applying $\Phi^{-1}$ gives equality.
+
+For (ii), by (i) it suffices to show $c([0, 1]^3) = 8$. For every $x = (x_1, x_2, x_3) \in [0, 1]^3$, define $\sigma = (\sigma_1, \sigma_2, \sigma_3) \in \set{0, 1}^3$ by setting $\sigma_j := 0$ if $x_j \le \frac{1}{2}$ and $\sigma_j := 1$ if $x_j > \frac{1}{2}$. In both cases $x_j \in [\frac{1}{3}\sigma_j, \frac{2}{3} + \frac{1}{3}\sigma_j]$, so $[0, 1]^3 \subseteq \bigcup_{\sigma \in \set{0, 1}^3} (\frac{2}{3}[0, 1]^3 + \frac{1}{3}\sigma)$ and $c([0, 1]^3) \le 8$. Conversely, if $[0, 1]^3 \subseteq \bigcup_{i=1}^m (\lambda_i[0, 1]^3 + v_i)$ with $\lambda_i \in (0, 1)$, each box $\prod_{j=1}^3 [v_{i,j}, v_{i,j} + \lambda_i]$ has coordinate width $\lambda_i < 1$ and contains at most one vertex of $\set{0, 1}^3$, forcing $m \ge 8$.
+\end{proof}
+

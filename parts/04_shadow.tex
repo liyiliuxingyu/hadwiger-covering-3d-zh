@@ -1,0 +1,105 @@
+\section{影子边界与平行于边界线段的方向}
+\seclab{shadow-segments}
+
+我们现在证明：对每个单位方向 $w \in S^2$，$\set{+w, -w}$ 都能照亮 $\partial K \setminus \Shad{K}{w}$；并证明几乎所有方向 $w \in S^2$ 都属于 $\SegFree{K}$，从而使 $\Shad{K}{w}$ 成为一条连续的闭曲线。
+
+\begin{lemma}[在影子边界之外照明]
+    \lemlab{outside-shadow}
+    设 $K \subset \R^3$ 是凸体，并设 $w \in S^2$。
+    \begin{compactenumi}
+        \item 平面投影 $D := \pi_w(K) \subset w^\perp$ 是 $2$ 维凸体，且满足 $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$；每个边界点 $x \in \partial K \setminus \Shad{K}{w}$ 都会被 $+w$ 或 $-w$ 照亮。
+        \item 若 $w \in \SegFree{K}$，则对每个 $z \in \partial_{w^\perp}(D)$，纤维 $K \cap \pi_w^{-1}(z)$ 由单个点构成，且该点落在 $\Shad{K}{w}$ 中。
+        \item 设 $0 \in \interior(K)$ 且 $w \in \SegFree{K}$，并固定 $w^\perp$ 的一组标准正交基 $(e_1(w), e_2(w))$。令 $u_w(\theta) := \cos\theta \, e_1(w) + \sin\theta \, e_2(w)$，并对 $\theta \in [0, 2\pi]$ 令 $z_w(\theta) := \mu_D(u_w(\theta))^{-1} u_w(\theta) \in \partial_{w^\perp}(D)$，则限制映射 $\pi_w|_{\Shad{K}{w}} : \Shad{K}{w} \to \partial_{w^\perp}(D)$ 是同胚，且 $\gamma_w(\theta) := (\pi_w|_{\Shad{K}{w}})^{-1}(z_w(\theta))$ 是从 $[0, 2\pi]$ 到 $\Shad{K}{w}$ 上的连续满射（在 $[0, 2\pi)$ 上为双射），并满足 $\gamma_w(0) = \gamma_w(2\pi)$。
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+对于 (i)，$D = \pi_w(K)$ 是紧且凸的。每个开球 $B(p, r) \subseteq \interior(K)$ 都投影到 $B_{w^\perp}(\pi_w(p), r) \subseteq D$，故 $\pi_w(\interior(K))$ 是 $w^\perp$ 中包含于 $\interior_{w^\perp}(D)$ 的非空开子集。反之，固定 $p_0 \in \interior(K)$，任取 $z \in \interior_{w^\perp}(D)$。若 $z = \pi_w(p_0)$，则 $q := p_0 \in \interior(K)$ 满足 $\pi_w(q) = z$。若 $z \neq \pi_w(p_0)$，取 $\delta > 0$ 使 $B_{w^\perp}(z, \delta) \subseteq D$，并取足够小的 $\varepsilon \in (0, 1)$ 使 $\frac{\varepsilon}{1 - \varepsilon}\norm{z - \pi_w(p_0)}_2 < \delta$。则 $z' := z + \frac{\varepsilon}{1 - \varepsilon}(z - \pi_w(p_0)) \in B_{w^\perp}(z, \delta) \subseteq D$，故存在 $y' \in K$ 使 $z' = \pi_w(y')$。由 \lemref{interior-closure}(i)，$q := (1 - \varepsilon)y' + \varepsilon p_0 \in \interior(K)$，且 $\pi_w(q) = (1 - \varepsilon)z' + \varepsilon \pi_w(p_0) = z$。因此 $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$。
+
+现在设 $x \in \partial K \setminus \Shad{K}{w}$。由于 $x \in K$ 且 $\pi_w(x) \notin \partial_{w^\perp}(D)$，由 \lemref{interior-closure}(ii) 得 $z := \pi_w(x) \in \interior_{w^\perp}(D)$。取 $q \in \interior(K)$ 使 $\pi_w(q) = z$。则 $q - x \in \ker(\pi_w) = \R w$，故存在 $s \in \R$ 使 $q - x = s w$。由于 $q \in \interior(K)$ 而 $x \in \partial K = K \setminus \interior(K)$，有 $s \neq 0$。若 $s > 0$，则 $x + s(+w) = q \in \interior(K)$；若 $s < 0$，则 $-s > 0$ 且 $x + (-s)(-w) = q \in \interior(K)$。
+
+对于 (ii)，若 $z \in \partial_{w^\perp}(D)$，则由 $\pi_w(\interior(K)) = \interior_{w^\perp}(D)$ 可知，非空紧凸纤维 $K \cap \pi_w^{-1}(z)$ 与 $\interior(K)$ 不交，从而包含于 $\Shad{K}{w} \subseteq \partial K$。由于 $w \in \SegFree{K}$，直线 $z + \R w$ 的这一子集不可能含有两个不同的点，故它是单点集。
+
+对于 (iii)，$\Shad{K}{w}$ 是 $\partial K$ 的闭子集，因此是紧的。由 (ii)，$\pi_w|_{\Shad{K}{w}} : \Shad{K}{w} \to \partial_{w^\perp}(D)$ 是从紧空间到 Hausdorff 空间的连续双射，因此是同胚。由于 $0 \in \interior_{w^\perp}(D)$，\lemref{gauge-props}(i)--(ii) 表明 $u \mapsto \mu_D(u)^{-1} u$ 是从 $w^\perp \cap S^2$ 到 $\partial_{w^\perp}(D)$ 上的同胚，其逆映射为 $z \mapsto z / \norm{z}_2$，由此得到 $\gamma_w$ 的所述性质。
+\end{proof}
+
+\begin{lemma}[球面上 Lipschitz 像的测度为零]
+    \lemlab{lipschitz-null}
+    设 $[a, b] \subset \R$（$a < b$）是一区间，$T \subseteq [a, b]$ 是任意子集，且 $F : T \to S^2$ 满足：对一切 $t_1, t_2 \in T$ 与某常数 $L \ge 0$，有 $\norm{F(t_1) - F(t_2)}_2 \le L \abs{t_1 - t_2}$。则 $\set{\pm F(t) : t \in T}$ 包含于 $S^2$ 的一个 $\sigmatilde$ 测度为 $0$ 的 Borel 子集中。
+\end{lemma}
+
+\begin{proof}
+对每个整数 $N \ge 1$，把 $[a, b]$ 分成 $N$ 个长度为 $\frac{b - a}{N}$ 的子区间 $J_{N, 1}, \dots, J_{N, N}$。只要 $T \cap J_{N, \nu} \neq \emptyset$，就取代表元 $t_{N, \nu} \in T \cap J_{N, \nu}$，并令 $u_{N, \nu} := F(t_{N, \nu}) \in S^2$。令 $\delta_N := \frac{L(b - a)}{N}$，则 Lipschitz 界表明 $\set{\pm F(t) : t \in T}$ 含于下述闭集之内：
+\[
+   E_N := \bigcup_{\nu : T \cap J_{N, \nu} \neq \emptyset} \pth{\pth{S^2 \cap \Bclosed(u_{N, \nu}, \delta_N)} \cup \pth{S^2 \cap \Bclosed(-u_{N, \nu}, \delta_N)}}.
+\]
+对所有 $N > L(b - a)/2$，有 $\delta_N \in [0, 2]$，故由 \Eqref{cap-measure} 得 $\sigmatilde(E_N) \le 2 N \cdot \frac{\delta_N^2}{4} = \frac{L^2(b - a)^2}{2 N}$。于是 $\bigcap_{N=1}^\infty E_N$ 是 $S^2$ 的 Borel 子集，包含 $\set{\pm F(t) : t \in T}$，且其 $\sigmatilde$ 测度为 $0$。
+\end{proof}
+
+\begin{lemma}[平坦边界面的可数性]
+    \lemlab{countable-faces}
+    设 $K \subset \R^3$ 是满足 $0 \in \interior(K)$ 的凸体，并以 $\mathcal{F}_2(K)$ 表示 $K$ 的全部 $2$ 维暴露面（exposed face）构成的集族，即满足 $\dim(\aff(F)) = 2$ 的集合 $F = K \cap H$，其中 $H = \set{x \in \R^3 : \iprod{n_F}{x} = h_K(n_F)}$（$n_F \in S^2$）。则 $\mathcal{F}_2(K)$ 至多可数，且 $E_{\mathrm{flat}} := \bigcup_{F \in \mathcal{F}_2(K)} (n_F^\perp \cap S^2)$ 是满足 $\sigmatilde(E_{\mathrm{flat}}) = 0$ 的 Borel 集。
+\end{lemma}
+
+\begin{proof}
+对每个 $F = K \cap H \in \mathcal{F}_2(K)$，由于 $0 \in \interior(K)$，有 $\aff(F) = H$ 且 $\beta_F := h_K(n_F) > 0$。因为 $\dim(\aff(F)) = 2$，$F$ 含有三个仿射无关的点，其 $2$-单纯形在 $H$ 中有非空内部，故 $U_F := \interior_H(F) \neq \emptyset$。开径向锥
+\[
+   C_F := \set{\tau x : \tau > 0,\, x \in U_F} = \set{z \in \R^3 : \iprod{n_F}{z} > 0 \text{ 且 } \frac{\beta_F}{\iprod{n_F}{z}}z \in U_F}
+\]
+是 $\R^3$ 的非空开子集。设对 $F_1, F_2 \in \mathcal{F}_2(K)$ 有 $z \in C_{F_1} \cap C_{F_2}$，即 $z = \tau_1 x_1 = \tau_2 x_2$，其中 $\tau_i > 0$、$x_i \in U_{F_i} \subseteq \partial K$。由 \lemref{gauge-props}(ii) 得 $\tau_1 = \mu_K(z) = \tau_2$，从而 $x_1 = x_2 =: x_* \in U_{F_1} \cap U_{F_2}$。取 $\delta > 0$ 使 $B_{H_1}(x_*, \delta) \subseteq F_1 \subseteq K$。对每个满足 $\norm{v}_2 < \delta$ 的 $v \in H_1 - H_1$，有 $x_* \pm v \in K$，故 $\iprod{n_{F_2}}{x_* \pm v} \le \beta_{F_2} = \iprod{n_{F_2}}{x_*}$，从而迫使 $\iprod{n_{F_2}}{v} = 0$。因此 $H_1 - H_1 \subseteq n_{F_2}^\perp$；结合 $x_* \in H_1 \cap H_2$ 即得 $H_1 = H_2$，从而 $F_1 = F_2$。在每个锥中取一个属于 $\Q^3 \cap C_F$ 的点，即可看出 $\mathcal{F}_2(K)$ 可数；而每个大圆 $n_F^\perp \cap S^2$ 的 $\sigmatilde$ 测度为 $0$。
+\end{proof}
+
+\begin{theorem}[与边界线段平行的方向]
+    \thmlab{segment-free-measure}
+    对每个凸体 $K \subset \R^3$，无段方向构成的集合 $\SegFree{K}$ 是 $S^2$ 的 Borel $G_\delta$ 子集，且 $\sigmatilde(\SegFree{K}) = 1$。
+\end{theorem}
+
+\begin{proof}
+由于 $\SegFree{K + b} = \SegFree{K}$，可平移 $K$ 使 $0 \in \interior(K)$。
+
+首先，记 $S^2 \setminus \SegFree{K} = \bigcup_{m=1}^\infty B_m$，其中
+\[
+   B_m := \set{u \in S^2 : \exists a, b \in \partial K \text{ 满足 } b - a = \ell u,\, \ell \ge \frac{1}{m},\text{ 且 } [a, b] \subseteq \partial K}.
+\]
+若 $u_k \in B_m$ 收敛到 $u \in S^2$，且以 $(a_k, b_k) \in \partial K \times \partial K$ 为见证，则由 $\partial K$ 的紧性可取得收敛子列 $(a_{k_r}, b_{k_r}) \to (a, b) \in \partial K \times \partial K$，它满足 $\ell := \norm{b - a}_2 \ge \frac{1}{m}$、$b - a = \ell u$ 与 $[a, b] \subseteq \partial K$。因此每个 $B_m$ 在 $S^2$ 中闭，从而 $S^2 \setminus \SegFree{K}$ 是 $F_\sigma$ 集，$\SegFree{K}$ 是 Borel $G_\delta$ 集。
+
+其次，令 $E_{\mathrm{flat}}$ 为 \lemref{countable-faces} 中测度为零的 Borel 集。设 $u \in (S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ 以线段 $[a, b] \subseteq \partial K$ 为见证（$a \neq b$，$b - a \in \R u$），并令 $c \in (a, b)$ 是 $[a, b]$ 的内点。我们断言：不存在线性无关的向量 $w_1, w_2 \in \R^3$ 同时满足 $c \pm w_1 \in K$ 与 $c \pm w_2 \in K$。事实上，若这样的 $w_1, w_2$ 存在，则由 \lemref{separation}(ii) 可得 $n \in S^2$，使得对一切 $x \in K$ 有 $\iprod{n}{x} \le \iprod{n}{c} = h_K(n)$。不等式 $\iprod{n}{c \pm w_i} \le \iprod{n}{c}$ 迫使 $\iprod{n}{w_i} = 0$（$i = 1, 2$），故 $c, c + w_1, c + w_2 \in K \cap H$（$H := \set{\iprod{n}{x} = h_K(n)}$）仿射无关，从而 $F := K \cap H \in \mathcal{F}_2(K)$。将 $c = (1 - \tau)a + \tau b$（$\tau \in (0, 1)$）与 $\iprod{n}{a}, \iprod{n}{b} \le h_K(n)$ 联立可推出 $\iprod{n}{a} = \iprod{n}{b} = h_K(n)$，于是 $u \in n^\perp \cap S^2 \subseteq E_{\mathrm{flat}}$，矛盾。
+
+再次，对任意以 $[a, b] \subseteq \partial K$ 为见证的 $u \in (S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$，选取使 $\abs{b_j - a_j} > 0$ 达到最大的 $j \in \set{1, 2, 3}$。重新标号 $a, b$ 使 $a_j < b_j$，取整数 $m \ge 1$ 使 $b_j - a_j \ge \frac{3}{m}$，并取有理数 $q \in [a_j + \frac{1}{m}, b_j - \frac{1}{m}] \cap \Q$。于是 $(S^2 \setminus \SegFree{K}) \setminus E_{\mathrm{flat}}$ 被可数多个集合 $E_{j, m, q}$（$j \in \set{1, 2, 3}$，整数 $m \ge 1$，$q \in \Q \cap (\min_{x \in K} x_j, \max_{x \in K} x_j)$）覆盖，其中 $E_{j, m, q}$ 由所有以某个满足 $a_j + \frac{1}{m} \le q \le b_j - \frac{1}{m}$ 的 $[a, b] \subseteq \partial K$ 为见证的 $u \in S^2 \setminus E_{\mathrm{flat}}$ 组成。由 $\sigmatilde$ 的 $\Orth(3)$ 不变性，只需对 $j = 3$ 证明每个 $E_{3, m, q}$ 都包含于某个 $\sigmatilde$ 测度为 $0$ 的 Borel 集中。
+
+固定整数 $m \ge 1$ 与 $q \in \Q \cap (\min_{x \in K} x_3, \max_{x \in K} x_3)$。平面截片 $Q := \set{x' \in \R^2 : (x', q) \in K}$ 是紧且凸的。由于 $K = \overline{\interior(K)}$（\lemref{interior-closure}(ii)），存在 $y_-, y_+ \in \interior(K)$ 使 $y_{-,3} < q < y_{+,3}$。高度为 $q$ 的点 $(o_q, q) \in [y_-, y_+]$ 落在 $\interior(K)$ 中，故 $o_q \in \interior_{\R^2}(Q)$。此外，对任意 $x' \in \interior_{\R^2}(Q) \setminus \set{o_q}$，取 $\eta > 0$ 使 $z' := x' + \eta(x' - o_q) \in Q$，则由 \lemref{interior-closure}(i) 得 $(x', q) = \frac{1}{1 + \eta}(z', q) + \frac{\eta}{1 + \eta}(o_q, q) \in \interior(K)$；反过来，$(x', q) \in \interior(K)$ 蕴含 $x' \in \interior_{\R^2}(Q)$。因此 $\partial_{\R^2}(Q)$ 恰由所有满足 $(x', q) \in \partial K$ 的 $x' \in \R^2$ 组成。
+
+对每个以 $[a, b] \subseteq \partial K$（$a_3 + \frac{1}{m} \le q \le b_3 - \frac{1}{m}$）为见证的 $u \in E_{3, m, q}$，令 $c = (c', q) \in (a, b)$ 为 $[a, b]$ 中高度为 $q$ 的点，于是 $c' \in \partial_{\R^2}(Q)$；再令 $v := \frac{b' - a'}{b_3 - a_3} \in \R^2$。则 $c \pm \frac{1}{m}(v, 1) \in [a, b] \subseteq K$，且 $u = \pm \Phi(v)$，其中 $\Phi(v) := \frac{(v, 1)}{\sqrt{\norm{v}_2^2 + 1}} : \R^2 \to S^2$。注意 $\Phi$ 是 $1$-Lipschitz 的，因为对 $z_i = (v_i, 1)$（$\norm{z_i}_2 \ge 1$）有
+\[
+   \norm{v_1 - v_2}_2^2 = \norm{z_1 - z_2}_2^2 = (\norm{z_1}_2 - \norm{z_2}_2)^2 + \norm{z_1}_2 \norm{z_2}_2 \norm{\Phi(v_1) - \Phi(v_2)}_2^2 \ge \norm{\Phi(v_1) - \Phi(v_2)}_2^2.
+\]
+令 $A_{m, q} \subseteq \partial_{\R^2}(Q)$ 为所有这样的点 $c'$ 构成的集合。对每个 $c' \in A_{m, q}$，斜率 $v = v(c') \in \R^2$ 由 $c'$ 唯一确定：若 $v_1 \neq v_2$ 都满足 $(c' \pm \frac{1}{m}v_i, q \pm \frac{1}{m}) \in K$，则 $\frac{1}{m}(v_1, 1)$ 与 $\frac{1}{m}(v_2, 1)$ 在 $c = (c', q)$ 处线性无关，这与第二步所证的断言矛盾。
+
+选取 $0 < r_0 < R_0$ 使 $\Bclosed_{\R^2}(o_q, 2 r_0) \subseteq \interior_{\R^2}(Q)$ 且 $Q \subseteq \Bclosed_{\R^2}(o_q, R_0)$。对任意单位向量 $\xi \in S^1$ 与正交单位向量 $\xi^\perp \in S^1$，每个 $t \in [-\frac{3}{2}r_0, \frac{3}{2}r_0]$ 与 $y \in [0, r_0]$ 都满足 $\norm{t \xi^\perp + y \xi}_2 \le \frac{\sqrt{13}}{2}r_0 < 2 r_0$，从而 $o_q + t \xi^\perp + y \xi \in \interior_{\R^2}(Q)$。于是 $\psi_\xi(t) := \sup\set{y \in \R : o_q + t \xi^\perp + y \xi \in Q}$ 满足 $r_0 < \psi_\xi(t) \le R_0$，且由 $Q$ 的凸性在 $[-\frac{3}{2}r_0, \frac{3}{2}r_0]$ 上是凹的。在开半带 $W_\xi := \set{o_q + t \xi^\perp + y \xi : t \in (-\frac{r_0}{2}, \frac{r_0}{2}),\, y > 0}$ 上，对 $o_q + t \xi^\perp \in \interior_{\R^2}(Q)$ 与 $o_q + t \xi^\perp + \psi_\xi(t) \xi \in Q$ 应用 \lemref{interior-closure}(i)，得 $\partial_{\R^2}(Q) \cap W_\xi = \set{o_q + t \xi^\perp + \psi_\xi(t) \xi : t \in (-\frac{r_0}{2}, \frac{r_0}{2})}$。此外，$\psi_\xi$ 在 $[-r_0, r_0]$ 上是 $M$-Lipschitz 的，其中 $M := \frac{2 R_0}{r_0}$：给定 $[-r_0, r_0]$ 中的 $t_1 \neq t_2$，重新标号使 $\psi_\xi(t_2) \ge \psi_\xi(t_1)$，令 $\delta := \abs{t_2 - t_1} > 0$，并定义 $t_0 := t_1 - \frac{r_0}{2}\sgn(t_2 - t_1) \in [-\frac{3}{2}r_0, \frac{3}{2}r_0]$。在 $t_1 = \frac{\delta}{\delta + r_0/2} t_0 + \frac{r_0/2}{\delta + r_0/2} t_2$ 处使用凹性得
+\[
+   \frac{r_0}{2}\pth{\psi_\xi(t_2) - \psi_\xi(t_1)} \le \delta\pth{\psi_\xi(t_1) - \psi_\xi(t_0)} \le \delta R_0,
+\]
+从而 $\abs{\psi_\xi(t_2) - \psi_\xi(t_1)} \le M \abs{t_2 - t_1}$。
+
+每个 $p \in \partial_{\R^2}(Q)$ 都落在 $W_{\xi_p}$ 中，其中 $\xi_p := \frac{p - o_q}{\norm{p - o_q}_2}$，故由紧性，有限条带 $W_{\xi_1}, \dots, W_{\xi_L}$ 覆盖 $\partial_{\R^2}(Q)$。用可数多个球 $B_{\R^2}(v_0, \frac{m r_0}{2})$（$v_0 \in \Q^2$）覆盖 $\R^2$。固定 $\ell \in [L]$ 与 $v_0 \in \Q^2$，令 $T_{\ell, v_0}$ 为所有满足 $c'(t) := o_q + t \xi_\ell^\perp + \psi_{\xi_\ell}(t) \xi_\ell \in A_{m, q}$ 且 $v(c'(t)) \in B_{\R^2}(v_0, \frac{m r_0}{2})$ 的 $t \in (-\frac{r_0}{2}, \frac{r_0}{2})$ 构成的集合。任取 $T_{\ell, v_0}$ 中的 $t_1 < t_2$，并令 $c'_i := c'(t_i)$、$\bar{t} := \frac{t_1 + t_2}{2}$、$\Delta v := v(c'_1) - v(c'_2)$。将 $(c'_1 + \frac{1}{m}v(c'_1), q + \frac{1}{m}) \in K$ 与 $(c'_2 - \frac{1}{m}v(c'_2), q - \frac{1}{m}) \in K$ 取中点，并把符号反过来，即可把两点
+\[
+   z_\pm := \frac{c'_1 + c'_2}{2} \pm \frac{\Delta v}{2m}
+   = o_q + (\bar{t} \pm s) \xi_\ell^\perp + \pth{\frac{\psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)}{2} \pm h} \xi_\ell
+\]
+都置于 $Q$ 内，其中 $s := \frac{\iprod{\Delta v}{\xi_\ell^\perp}}{2m}$，$h := \frac{\iprod{\Delta v}{\xi_\ell}}{2m}$。由于 $\norm{\Delta v}_2 < m r_0$，有 $\abs{s} < \frac{r_0}{2}$ 且 $\bar{t} \pm \abs{s} \in (-r_0, r_0)$。若 $\abs{s} > \frac{t_2 - t_1}{2}$，令 $a_\pm := \bar{t} \pm \abs{s} \in (-r_0, r_0)$ 与 $\lambda := \frac{1}{2} + \frac{t_2 - t_1}{4\abs{s}} \in (\frac{1}{2}, 1)$，则 $t_1 = \lambda a_- + (1 - \lambda)a_+$，$t_2 = (1 - \lambda)a_- + \lambda a_+$。由 $\psi_{\xi_\ell}$ 的凹性与 $z_\pm \in Q$ 得
+\[
+   \psi_{\xi_\ell}(a_-) + \psi_{\xi_\ell}(a_+)
+   \le \psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)
+   \le \psi_{\xi_\ell}(\bar{t} + s) + \psi_{\xi_\ell}(\bar{t} - s)
+   = \psi_{\xi_\ell}(a_-) + \psi_{\xi_\ell}(a_+),
+\]
+从而迫使 $\psi_{\xi_\ell}(t_1) = \lambda \psi_{\xi_\ell}(a_-) + (1 - \lambda)\psi_{\xi_\ell}(a_+)$。对 $p_\pm := o_q + a_\pm \xi_\ell^\perp + \psi_{\xi_\ell}(a_\pm) \xi_\ell \in Q$，有 $c'_1 = \lambda p_- + (1 - \lambda)p_+$，且 $c'_1 \pm (1 - \lambda)(p_+ - p_-) \in [p_-, p_+] \subseteq Q$，其中 $p_+ \neq p_-$；于是 $(c'_1, q) \pm ((1 - \lambda)(p_+ - p_-), 0) \in K$，同时又有 $(c'_1, q) \pm \frac{1}{m}(v(c'_1), 1) \in K$，这再次与第二步矛盾。
+
+因此 $\abs{s} \le \frac{t_2 - t_1}{2}$，故 $\bar{t} \pm s \in [t_1, t_2] \subset (-r_0, r_0)$。由 $\psi_{\xi_\ell}$ 在 $[-r_0, r_0]$ 上的 $M$-Lipschitz 性得
+\[
+   \pm h \le \psi_{\xi_\ell}(\bar{t} \pm s) - \frac{\psi_{\xi_\ell}(t_1) + \psi_{\xi_\ell}(t_2)}{2}
+   \le \frac{M}{2}\pth{\abs{\bar{t} \pm s - t_1} + \abs{\bar{t} \pm s - t_2}}
+   = \frac{M}{2}(t_2 - t_1),
+\]
+从而 $\norm{\Phi(v(c'_1)) - \Phi(v(c'_2))}_2 \le \norm{\Delta v}_2 = 2m\sqrt{s^2 + h^2} \le m\sqrt{1 + M^2}\abs{t_2 - t_1}$。对 $T_{\ell, v_0} \subseteq [-\frac{r_0}{2}, \frac{r_0}{2}]$ 上的映射 $t \mapsto \Phi(v(c'(t)))$ 应用 \lemref{lipschitz-null}；再对 $\ell \in [L]$、$v_0 \in \Q^2$ 与 $(j, m, q)$ 取可数并，连同 $E_{\mathrm{flat}}$ 一并计入，即得 $\sigmatilde(S^2 \setminus \SegFree{K}) = 0$。
+\end{proof}

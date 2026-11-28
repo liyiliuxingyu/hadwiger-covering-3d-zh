@@ -1,0 +1,76 @@
+\section{Covering Short Curves by a Single Homothet}
+\seclab{short-curves}
+
+We next prove Carath\'eodory's theorem, Helly's theorem for compact convex sets, continuity of curve variation, and the curve-covering lemma for arcs of $S$-length strictly less than $2$.
+
+\begin{lemma}[Carath\'eodory's theorem]
+    \lemlab{caratheodory}
+    Let $X \subseteq \R^d$ ($d \ge 1$) be nonempty. Every $z \in \conv(X)$ can be written as $z = \sum_{j=0}^d \lambda_j x_j$ with $x_0, \dots, x_d \in X$, $\lambda_j \ge 0$, and $\sum_{j=0}^d \lambda_j = 1$. In particular, if $X$ is compact, then $\conv(X)$ is compact.
+\end{lemma}
+
+\begin{proof}
+Write $z = \sum_{j=1}^k \mu_j x_j$ with $x_j \in X$, $\mu_j > 0$, $\sum_{j=1}^k \mu_j = 1$, and $k \ge 1$ minimal. If $k \ge d + 2$, the $k - 1 \ge d + 1$ vectors $x_2 - x_1, \dots, x_k - x_1 \in \R^d$ are linearly dependent, so there exist scalars $\alpha_2, \dots, \alpha_k \in \R$, not all zero, with $\sum_{j=2}^k \alpha_j(x_j - x_1) = 0$. Setting $\alpha_1 := -\sum_{j=2}^k \alpha_j$ gives $\sum_{j=1}^k \alpha_j = 0$ and $\sum_{j=1}^k \alpha_j x_j = 0$, with $\alpha_j > 0$ for at least one $j$. Let $\tau := \min\set{\mu_j / \alpha_j : \alpha_j > 0} > 0$, and set $\tilde{\mu}_j := \mu_j - \tau \alpha_j \ge 0$. Then $\sum_{j=1}^k \tilde{\mu}_j = 1$, $\sum_{j=1}^k \tilde{\mu}_j x_j = z$, and at least one $\tilde{\mu}_{j_0}$ vanishes, contradicting minimality of $k$. Thus $k \le d + 1$, and repeating $x_1$ with weight $0$ if needed gives $d + 1$ terms. When $X$ is compact, $\conv(X)$ is the continuous image of $\set{(\lambda_0, \dots, \lambda_d) \in [0, 1]^{d+1} : \sum_{j=0}^d \lambda_j = 1} \times X^{d+1}$ and is therefore compact.
+\end{proof}
+
+\begin{lemma}[Radon's lemma and Helly's theorem]
+    \lemlab{helly}
+    \begin{compactenumi}
+        \item Any $d + 2$ points $p_1, \dots, p_{d+2} \in \R^d$ admit a partition $[d + 2] = I_+ \sqcup I_-$ into two nonempty subsets such that $\conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-} \neq \emptyset$.
+        \item Let $\set{C_\beta}_{\beta \in \mathcal{I}}$ ($\mathcal{I} \neq \emptyset$) be a family of compact convex subsets of $\R^d$. If every subfamily of at most $d + 1$ sets has nonempty intersection, then $\bigcap_{\beta \in \mathcal{I}} C_\beta \neq \emptyset$.
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+For (i), since $p_2 - p_1, \dots, p_{d+2} - p_1 \in \R^d$ are linearly dependent, there exists $\alpha \in \R^{d+2} \setminus \set{0}$ with $\sum_{r=1}^{d+2} \alpha_r = 0$ and $\sum_{r=1}^{d+2} \alpha_r p_r = 0$. Set $I_+ := \set{i : \alpha_i > 0}$ and $I_- := \set{j : \alpha_j \le 0}$. Both sets are nonempty, $M := \sum_{i \in I_+} \alpha_i = \sum_{j \in I_-} (-\alpha_j) > 0$, and $\sum_{i \in I_+} \frac{\alpha_i}{M}p_i = \sum_{j \in I_-} \frac{-\alpha_j}{M}p_j$ lies in $\conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-}$.
+
+For (ii), we first prove by induction on $N \ge 1$ that every finite subfamily $C_{\beta_1}, \dots, C_{\beta_N}$ has nonempty intersection. For $N \le d + 1$ this holds by assumption. If $N \ge d + 2$ and every $(N - 1)$-subfamily intersects, choose $p_r \in \bigcap_{k \in [N] \setminus \set{r}} C_{\beta_k}$ for each $r \in [d + 2]$. By (i), $[d + 2] = I_+ \sqcup I_-$ ($I_+, I_- \neq \emptyset$) with a common point $z \in \conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-}$. For every $k \in [N]$, either $k \notin I_+$ (so $p_i \in C_{\beta_k}$ for all $i \in I_+$, hence $z \in C_{\beta_k}$) or $k \in I_+$ (so $k \notin I_-$, hence $p_j \in C_{\beta_k}$ for all $j \in I_-$ and $z \in C_{\beta_k}$). Thus $z \in \bigcap_{k=1}^N C_{\beta_k}$.
+
+For an arbitrary index set $\mathcal{I} \neq \emptyset$, fix $\beta_0 \in \mathcal{I}$. If $\bigcap_{\beta \in \mathcal{I}} C_\beta = \emptyset$, the open sets $\set{\R^d \setminus C_\beta : \beta \in \mathcal{I}}$ cover the compact set $C_{\beta_0}$, so a finite subcover gives $C_{\beta_0} \cap \bigcap_{s=1}^r C_{\beta_s} = \emptyset$, contradicting the finite case.
+\end{proof}
+
+\begin{lemma}[Additivity and continuity of curve variation]
+    \lemlab{variation-continuity}
+    Let $C \subset \R^3$ be a centrally symmetric convex body with $0 \in \interior(C)$, and let $\gamma : [a, b] \to \R^3$ ($a < b$) be a continuous curve with $L_C(\gamma|_{[a, b]}) < \infty$. Define $V : [a, b] \to [0, L_C(\gamma|_{[a, b]})]$ by $V(a) := 0$ and $V(t) := L_C(\gamma|_{[a, t]})$ for $t \in (a, b]$. Then $V(t_2) - V(t_1) = L_C(\gamma|_{[t_1, t_2]})$ for all $a \le t_1 < t_2 \le b$, and $V$ is continuous and nondecreasing on $[a, b]$.
+\end{lemma}
+
+\begin{proof}
+For $a \le t_1 < t_2 < t_3 \le b$, concatenating partitions of $[t_1, t_2]$ and $[t_2, t_3]$ shows $L_C(\gamma|_{[t_1, t_2]}) + L_C(\gamma|_{[t_2, t_3]}) \le L_C(\gamma|_{[t_1, t_3]})$, whereas inserting $t_2$ into any partition of $[t_1, t_3]$ and applying the triangle inequality for $\norm{\cdot}_C$ (\lemref{gauge-props}(i)) gives the reverse inequality. Thus $V(t_2) - V(t_1) = L_C(\gamma|_{[t_1, t_2]}) \ge 0$.
+
+To check right-continuity at $t_0 \in [a, b)$, let $\varepsilon > 0$ and choose a partition $t_0 = \tau_0 < \tau_1 < \dots < \tau_N = b$ with $\sum_{r=1}^N \norm{\gamma(\tau_r) - \gamma(\tau_{r-1})}_C > L_C(\gamma|_{[t_0, b]}) - \frac{\varepsilon}{2}$. By continuity of $\gamma$ at $t_0$ and \lemref{gauge-props}(i), there exists $\delta \in (0, \tau_1 - t_0)$ such that $\norm{\gamma(t) - \gamma(t_0)}_C < \frac{\varepsilon}{2}$ for all $t \in (t_0, t_0 + \delta)$. Using the partition $t < \tau_1 < \dots < \tau_N = b$ of $[t, b]$ and the triangle inequality gives
+\[
+   L_C(\gamma|_{[t, b]})
+   \ge \norm{\gamma(\tau_1) - \gamma(t)}_C + \sum_{r=2}^N \norm{\gamma(\tau_r) - \gamma(\tau_{r-1})}_C
+   > L_C(\gamma|_{[t_0, b]}) - \varepsilon,
+\]
+so $0 \le V(t) - V(t_0) = L_C(\gamma|_{[t_0, b]}) - L_C(\gamma|_{[t, b]}) < \varepsilon$. Left-continuity at $t_0 \in (a, b]$ follows symmetrically by partitioning $[a, t_0]$.
+\end{proof}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/curve_covering}
+    \caption{Covering a short arc (\lemref{curve-covering}): (a) chord differences $x_{r+1} - x_r = a_r(w_r - u_r)$ with $u_r, w_r \in K$, and (b) four ordered points $x_1, x_2, x_3, x_4$ along $\gamma([a, b])$ enclosed by a single smaller homothet $\lambda_0 K + v$.}
+    \figlab{curve-covering}
+\end{figure}
+
+\begin{lemma}[Covering short curves by a single homothet]
+    \lemlab{curve-covering}
+    Let $K \subset \R^3$ be a convex body with $0 \in \interior(K)$ and halved difference body $S = \frac{1}{2}(K - K)$. Let $\gamma : [a, b] \to \R^3$ ($a < b$) be a continuous curve satisfying $L_S(\gamma|_{[a, b]}) < 2$, and set $\lambda_0 := \max\pth{\frac{1}{2}L_S(\gamma|_{[a, b]}), \frac{1}{2}} \in [\frac{1}{2}, 1)$. Then there exists $v \in \R^3$ such that $\gamma([a, b]) \subseteq \lambda_0 K + v$. If moreover $\gamma([a, b]) \subseteq \partial K$, then $v \neq 0$ and the vector $u := -v \in \R^3 \setminus \set{0}$ illuminates every point of $\gamma([a, b])$ in $K$.
+\end{lemma}
+
+\begin{proof}
+For each $t \in [a, b]$, the set $C_t := \gamma(t) - \lambda_0 K$ is compact and convex. Let $F \subseteq [a, b]$ be any finite subset with $1 \le \cardin{F} \le 4$. List the elements of $F$ in nondecreasing order (repeating the largest element if $\cardin{F} < 4$) as $a \le t_1 \le t_2 \le t_3 \le t_4 \le b$, and set $x_j := \gamma(t_j)$ for $j \in [4]$ (\figref{curve-covering}). If $t_1 = t_4$, then $\sum_{r=1}^3 \norm{x_{r+1} - x_r}_S = 0 \le 2\lambda_0$. Otherwise, dropping repeated consecutive values among $t_1, \dots, t_4$ and adjoining $a$ (if $a < t_1$) and $b$ (if $t_4 < b$) embeds the distinct values into a strict partition of $[a, b]$, yielding
+\[
+   \sum_{r=1}^3 \norm{x_{r+1} - x_r}_S \le L_S(\gamma|_{[a, b]}) \le 2\lambda_0.
+\]
+For each $r \in \set{1, 2, 3}$, set $a_r := \frac{1}{2}\norm{x_{r+1} - x_r}_S \ge 0$, so $A := a_1 + a_2 + a_3 \le \lambda_0$. If $a_r = 0$, then $x_{r+1} = x_r$ and we set $u_r = w_r := 0 \in K$. If $a_r > 0$, then $\norm{\frac{x_{r+1} - x_r}{2 a_r}}_S = 1$, so \lemref{gauge-props}(iii) gives $\frac{x_{r+1} - x_r}{2 a_r} \in S = \frac{1}{2}(K - K)$, meaning $x_{r+1} - x_r = a_r(w_r - u_r)$ for some $u_r, w_r \in K$. Define $\tilde{v} := x_1 - (a_1 u_1 + a_2 u_2 + a_3 u_3)$. Using $x_{r+1} = x_r + a_r w_r - a_r u_r$ and $0 \in K$, we obtain
+\begin{align*}
+   x_1 - \tilde{v} &= a_1 u_1 + a_2 u_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+   x_2 - \tilde{v} &= a_1 w_1 + a_2 u_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+   x_3 - \tilde{v} &= a_1 w_1 + a_2 w_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+   x_4 - \tilde{v} &= a_1 w_1 + a_2 w_2 + a_3 w_3 + (\lambda_0 - A)\cdot 0.
+\end{align*}
+Because $a_1, a_2, a_3, \lambda_0 - A \ge 0$ sum to $\lambda_0 > 0$ and $u_r, w_r, 0 \in K$, convexity of $K$ places $x_j - \tilde{v} \in \lambda_0 K$ for each $j \in [4]$, so $\tilde{v} \in \bigcap_{t \in F} C_t$. By Helly's theorem in $\R^3$ (\lemref{helly}(ii)), there exists $v \in \bigcap_{t \in [a, b]} C_t$, which means $\gamma([a, b]) \subseteq \lambda_0 K + v$.
+
+Finally, suppose $\gamma([a, b]) \subseteq \partial K$. For every $x \in \gamma([a, b])$, write $x = \lambda_0 q + v$ with $q \in K$. Since $0 \in \interior(K)$ and $\lambda_0 \in (0, 1)$, \lemref{interior-closure}(i) gives $\lambda_0 q = \lambda_0 q + (1 - \lambda_0)0 \in \interior(K)$. If $v = 0$, then $x = \lambda_0 q \in \interior(K)$, contradicting $x \in \partial K$. Hence $v \neq 0$, and $x + 1 \cdot (-v) = \lambda_0 q \in \interior(K)$, so $u = -v$ illuminates $\gamma([a, b])$.
+\end{proof}
+

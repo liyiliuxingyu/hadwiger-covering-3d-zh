@@ -1,0 +1,60 @@
+\section{Introduction}
+\seclab{intro}
+
+A subset $K \subset \R^d$ is a convex body if it is compact, convex, and has nonempty interior. Denote by $c(K)$ the smallest positive integer $m$ for which $K$ can be covered by $m$ smaller positive homothetic copies $\lambda_1 K + v_1, \dots, \lambda_m K + v_m$ with $\lambda_i \in (0, 1)$ and $v_i \in \R^d$. Every $d$-dimensional parallelepiped satisfies $c(K) = 2^d$, since a smaller positive homothet of the cube $[0, 1]^d$ can contain at most one of its $2^d$ vertices.
+
+In 1955, Levi~\cite{Levi55} proved that every planar convex body $K \subset \R^2$ satisfies $c(K) \le 4$, with equality if and only if $K$ is a parallelogram, and observed that every smooth convex body in $\R^d$ satisfies $c(K) \le d + 1$. Shortly thereafter, Hadwiger~\cite{Hadwiger57} and independently Gohberg and Markus~\cite{GM60} conjectured that $c(K) \le 2^d$ holds for every convex body $K \subset \R^d$. Boltyanski~\cite{Boltyanski60} reformulated the problem in terms of boundary illumination: $c(K)$ equals the smallest number of nonzero directions $u_1, \dots, u_m \in \R^d \setminus \set{0}$ such that for every boundary point $x \in \partial K$, the open ray $\set{x + t u_i : t > 0}$ meets $\interior(K)$ for at least one $i$.
+
+Despite extensive work over nearly seven decades, Hadwiger's conjecture has remained open in all dimensions $d \ge 3$. In three dimensions ($d = 3$), Lassak~\cite{Lassak84} proved $c(K) \le 8$ when $K \subset \R^3$ is centrally symmetric. For general three-dimensional convex bodies without symmetry assumptions, Papadoperakis~\cite{Papadoperakis99} established $c(K) \le 16$, and Prymak~\cite{Prymak23} improved the bound to $c(K) \le 14$.
+
+In this paper, we prove Hadwiger's covering conjecture unconditionally for all convex bodies in $\R^3$.
+
+\begin{theorem}[Hadwiger's covering conjecture in $\R^3$]
+    \thmlab{main}
+    Let $K \subset \R^3$ be a compact convex set with nonempty interior. There exist scalars $\lambda_1, \dots, \lambda_8 \in (0, 1)$ and translation vectors $v_1, \dots, v_8 \in \R^3$ such that
+    \[
+       K \subseteq \bigcup_{i=1}^{8} (\lambda_i K + v_i).
+    \]
+    Equivalently, there exist a single scalar $\lambda \in (0, 1)$ and translation vectors $v_1, \dots, v_8 \in \R^3$ such that $K \subseteq \bigcup_{i=1}^{8} (\lambda K + v_i)$, so $c(K) \le 8$.
+\end{theorem}
+
+Although we cite classical theorems of Helly~\cite{Helly23}, John~\cite{John48}, and Ewald \etal~\cite{ELR70} for historical context, we prove every geometric, combinatorial, and analytic statement used in the paper from scratch using only elementary linear algebra, multivariable calculus, and basic Lebesgue and Borel measure on $\R^3$.
+
+\subsection{Proof Overview}
+\seclab{overview}
+
+Before turning to formal definitions, we outline the four geometric ideas behind the proof of \thmref{main}.
+
+\paragraph{1. Illumination in $2 + 6 = 8$ directions.}
+Covering $K$ by eight smaller positive homothets is affine-invariant and equivalent to illuminating $\partial K$ by eight nonzero vectors (\propref{equiv-illumination} and \lemref{parallelepipeds}). If $K$ is a parallelepiped, eight translates of $\frac{2}{3} K$ cover $K$ directly, giving $c(K) = 8$. Assume henceforth that $K$ is not a parallelepiped and has been translated so that $0 \in \interior(K)$.
+
+Fix a unit vector $w \in S^2$ and let $\pi_w : \R^3 \to w^\perp$ be orthogonal projection onto the plane perpendicular to $w$. The shadow boundary $\Shad{K}{w}$ consists of all boundary points $x \in \partial K$ that project onto the boundary of the planar shadow $\pi_w(K)$. Every other boundary point $x \in \partial K \setminus \Shad{K}{w}$ projects into the relative interior of $\pi_w(K)$. Because $\pi_w(\interior(K)) = \interior_{w^\perp}(\pi_w(K))$, the vertical line through $x$ parallel to $w$ meets $\interior(K)$ at some point $q = x + s w$ with $s \neq 0$, so either $+w$ or $-w$ illuminates $x$ (\lemref{outside-shadow} and \figref{illumination-scheme}(a)). This holds without any smoothness assumption on $\partial K$, whether $x$ is a sharp conical vertex, an edge point, or an interior point of a flat face. Two directions $\{+w, -w\}$ therefore illuminate $\partial K \setminus \Shad{K}{w}$, leaving a budget of six directions to illuminate the shadow boundary $\Shad{K}{w}$ (\figref{illumination-scheme}(b)).
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/illumination_scheme}
+    \caption{The $2 + 6 = 8$ illumination scheme: (a) $-w_*$ and $+w_*$ illuminate $\partial K \setminus \Shad{K}{w_*}$, and (b) $\Shad{K}{w_*}$ splits into six contiguous arcs $\alpha_1, \dots, \alpha_6$ of $S$-length strictly less than $2$, each illuminated by one inward direction.}
+    \figlab{illumination-scheme}
+\end{figure}
+
+\paragraph{2. Covering short boundary arcs via Helly's theorem.}
+How long can a continuous curve $\gamma : [a, b] \to \partial K$ be if a single smaller homothet $\lambda_0 K + v$ ($\lambda_0 \in (0, 1)$) is guaranteed to cover it? Even when $K$ is not centrally symmetric, its halved difference body $S := \frac{1}{2}(K - K)$ is a centrally symmetric convex body containing $0$ in its interior, so its Minkowski gauge $\norm{\cdot}_S$ is a norm on $\R^3$. Suppose $\gamma$ has total $S$-variation $L_S(\gamma|_{[a, b]}) \le 2\lambda_0 < 2$. By Helly's theorem for compact convex sets in $\R^3$ (\lemref{helly}), the translates $\gamma(t) - \lambda_0 K$ ($t \in [a, b]$) share a common point $v$ as soon as any four of them intersect. Given any four ordered points $x_1, x_2, x_3, x_4$ along $\gamma$, their three consecutive chord differences satisfy $\frac{1}{2}\sum_{r=1}^3 \norm{x_{r+1} - x_r}_S \le \lambda_0$. Writing each chord as $x_{r+1} - x_r = a_r(w_r - u_r)$ with $u_r, w_r \in K$ and $a_r = \frac{1}{2}\norm{x_{r+1} - x_r}_S$, and setting $\tilde{v} := x_1 - (a_1 u_1 + a_2 u_2 + a_3 u_3)$, each $x_j - \tilde{v}$ ($j = 1, 2, 3, 4$) telescopes into a nonnegative combination $a_1 w_1 + \dots + a_{j-1} w_{j-1} + a_j u_j + \dots + a_3 u_3 + (\lambda_0 - a_1 - a_2 - a_3)\cdot 0 \in \lambda_0 K$ (\lemref{curve-covering} and \figref{curve-covering}). Because $0 \in \interior(K)$ and $\lambda_0 < 1$, the translate $\lambda_0 K + v$ lies inside $\interior(K) + v$, so $u = -v$ illuminates the entire arc. Consequently, whenever $\Shad{K}{w}$ is a closed curve of total $S$-variation strictly less than $6 \times 2 = 12$, dividing it into six arcs of equal $S$-variation illuminates $\Shad{K}{w}$ with six directions.
+
+\paragraph{3. Mean width in John's position and cube rigidity.}
+To compare $S$-variation with Euclidean geometry, we apply an invertible linear map placing $S = \frac{1}{2}(K - K)$ in John's position so that the unit ball $B^3$ is the maximum-volume origin-centered ellipsoid inside $S$ (\thmref{john}). Then $B^3 \subseteq S$ implies $\norm{v}_S \le \norm{v}_2$ for all $v \in \R^3$, while maximality of $\vol_3(B^3)$ yields contact vectors $\tilde{v}_1, \dots, \tilde{v}_r \in S^2 \cap \partial S$ and positive weights $\tilde{c}_1, \dots, \tilde{c}_r > 0$ satisfying $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$ and $\sum_{s=1}^r \tilde{c}_s = 3$. Since $\abs{\iprod{\tilde{v}_s}{x}} \le 1$ for every $x \in S$, expanding $\iprod{x}{u} = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{x}\iprod{\tilde{v}_s}{u}$ bounds $h_S(u) \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$. Averaging over $u \in S^2$ (where $\int_{S^2} \abs{\iprod{\tilde{v}_s}{u}} \, d\sigmatilde(u) = \frac{1}{2}$) gives $8 \int_{S^2} h_S \, d\sigmatilde \le 8 \cdot \frac{3}{2} = 12$, with equality if and only if the contact vectors form an orthonormal frame of $\R^3$ and $S$ is an orthogonal cube (\thmref{mean-width-rigidity}). Because $S = \frac{1}{2}(K - K)$ is a parallelepiped if and only if $K$ is a parallelepiped (\lemref{diff-parallelepiped}), every non-parallelepiped has a strict mean-width margin $8 \int_{S^2} h_S \, d\sigmatilde = 12 - \eta$ with $\eta > 0$. This explains why parallelepipeds must be treated first: on $[-1, 1]^3$, generic shadow boundaries have $S$-length identically $12$, leaving no room below the strict threshold $6 \times 2 = 12$.
+
+\paragraph{4. Avoiding the approximation trap via outer polytopes and Fatou's lemma.}
+A well-known pitfall in Hadwiger's problem is that $c(K)$ is upper semicontinuous, not lower semicontinuous, in the Hausdorff metric: smooth strictly convex bodies $K_k \subset \R^3$ satisfy $c(K_k) \le 4$ by Levi~\cite{Levi55}, yet can converge in Hausdorff distance to the cube $[0, 1]^3$ with $c([0, 1]^3) = 8$ because their homothety factors $\lambda_k$ approach $1$. One therefore cannot prove $c(K) \le 8$ merely by proving $c(P_k) \le 8$ on approximating polytopes $P_k \to K$.
+
+Instead, we never cover the approximating polytopes $P_k$. We sandwich $K \subseteq P_k \subseteq (1 + \frac{1}{k}) K$ by outer polytopes solely as a length-comparison tool. On each polytope $P_k$, Cauchy's 2D perimeter formula applied to planar projections $\pi_w(P_k)$ shows that the spherical average of the Euclidean length of $\Shad{P_k}{w}$ equals $\frac{1}{\pi}\sum_{e \in E(P_k)} \norm{q_e - p_e}_2 \theta(e) = 8 \int_{S^2} h_{S_{P_k}} \, d\sigmatilde \le (1 + \frac{1}{k})(12 - \eta)$ (\lemref{polyhedral-crofton}). Meanwhile, an elementary slice-concavity argument shows that the set $\SegFree{K} \subseteq S^2$ of directions parallel to no line segment on $\partial K$ has full spherical measure $\sigmatilde(\SegFree{K}) = 1$ (\thmref{segment-free-measure}). Applying Fatou's lemma on $\SegFree{K} \cap \bigcap_{k \ge 1} \GenDir{P_k}$ selects a single direction $w_* \in \SegFree{K}$ along which $\liminf_{k \to \infty} L_S(\gamma_k) \le 12 - \eta$. Because $w_* \in \SegFree{K}$, every boundary fiber of $K$ over $\partial_{w_*^\perp}(\pi_{w_*}(K))$ is a singleton, forcing the polyhedral shadow curves $\gamma_k(\theta)$ to converge pointwise to the radial parameterization $\gamma_{w_*}(\theta)$ of $\Shad{K}{w_*}$. Here lower semicontinuity works in our favor: pointwise convergence of curves can only decrease variation, yielding $L_S(\gamma_{w_*}) \le 12 - \eta < 12$ directly on the unapproximated body $K$ (\thmref{short-shadow}).
+
+\subsection{Formal Verification}
+\seclab{formal-verification}
+
+\thmref{main} and its complete proof have been formally verified in Lean~4 with Mathlib ($13{,}725$~lines across $34$~files, with no unproved steps and only Lean's standard axioms); \HLink{Appendix}{sec:lean-verification} prints the standalone $18$-line theorem statement verbatim, and the complete Lean~4 source is included in the arXiv ancillary files.
+
+\subsection{AI Disclosure}
+\seclab{ai-disclosure}
+
+An experimental harness at Google on top of Gemini~4 Carbon~\cite{Gemini4Carbon26} discovered the proof with minimal human steering from Dror Aiger and Goran \v{Z}u\v{z}i\'c, and an agentic harness on Gemini~4 Carbon produced the formal verification in Lean~4. Dror Aiger, Sariel Har-Peled, and Goran \v{Z}u\v{z}i\'c verified the mathematics and prepared the presentation of the paper.
+

@@ -1,0 +1,135 @@
+\section{影子边界平均长度}
+\seclab{shadow-length}
+
+我们最终借助 Cauchy 平面周长公式，把外多胞形（outer polytope）的影子边界（shadow boundary）的平均长度与其平均宽度（mean width）联系起来，进而过渡到 $K$ 自身的一条短影子边界，并完成\thmref{main}的证明。
+
+\begin{definition}[无冗余多胞形]
+    \deflab{irredundant-polytope}
+    内部包含 $0$ 的\emphi{无冗余多胞形（irredundant polytope）}是指紧集 $P = \bigcap_{i=1}^M \set{x \in \R^3 : \iprod{n_i}{x} \le b_i}$（$M \ge 4$，$n_i \in S^2$，$b_i > 0$），使得去掉其中任何一个不等式都会严格扩大交集：$\bigcap_{j \in [M] \setminus \set{i}} \set{x \in \R^3 : \iprod{n_j}{x} \le b_j} \neq P$ 对每个 $i \in [M]$ 都成立。
+\end{definition}
+
+\begin{lemma}[外多面体逼近]
+    \lemlab{outer-polytope}
+    对每个满足 $0 \in \interior(K)$ 的凸体 $K \subset \R^3$ 以及每个 $\varepsilon > 0$，都存在满足 $0 \in \interior(P)$ 与 $K \subseteq P \subseteq (1 + \varepsilon)K$ 的无冗余多胞形 $P$。
+\end{lemma}
+
+\begin{proof}
+由 \lemref{interior-closure}(i) 应用于 $(1 + \varepsilon)K$、比例取 $\frac{1}{1 + \varepsilon} \in (0, 1)$，可得 $K \subseteq \interior((1 + \varepsilon)K)$，故 $K \cap \partial((1 + \varepsilon)K) = \emptyset$。对每个 $y \in \partial((1 + \varepsilon)K)$，\lemref{separation}(i) 给出 $n_y \in S^2$ 与 $\delta_y > 0$，使得对所有 $x \in K$ 都有 $\iprod{n_y}{x} \le \iprod{n_y}{y} - 2\delta_y$。置 $b_y := \iprod{n_y}{y} - \delta_y$。由于 $0 \in K$，有 $b_y \ge \delta_y > 0$，并且开半空间 $U_y := \set{z \in \R^3 : \iprod{n_y}{z} > b_y}$ 覆盖紧集 $\partial((1 + \varepsilon)K)$。取出有限子覆盖 $U_{y_1}, \dots, U_{y_{M_0}}$，定义 $P := \bigcap_{j=1}^{M_0} \set{z \in \R^3 : \iprod{n_{y_j}}{z} \le b_{y_j}}$。显然 $K \subseteq P$ 且 $0 \in \interior(P)$。若某个 $z \in P$ 落在 $(1 + \varepsilon)K$ 之外，则 $\tau_* := \sup\set{\tau \in [0, 1] : \tau z \in (1 + \varepsilon)K} \in (0, 1)$ 会使 $\tau_* z \in \partial((1 + \varepsilon)K) \subseteq \bigcup_{j=1}^{M_0} U_{y_j}$，于是对某个 $j$ 有 $\iprod{n_{y_j}}{z} > b_{y_j} / \tau_* > b_{y_j}$，矛盾。因此 $P \subseteq (1 + \varepsilon)K$，从而是紧集。反复丢弃任何冗余不等式，最终得到具有 $M \ge 4$ 个面的无冗余多胞形（因为 $\R^3$ 中至多三个半空间的非空交集都是无界的）。
+\end{proof}
+
+\begin{lemma}[球面上的大圆平均]
+    \lemlab{great-circle}
+    设 $f : S^2 \to \R$ 连续。对每个 $w \in S^2$，定义 $M_f(w) := \frac{1}{2\pi}\int_0^{2\pi} f(\cos\alpha \, e_1(w) + \sin\alpha \, e_2(w)) \, d\alpha$，其中 $(e_1(w), e_2(w))$ 是 $w^\perp$ 的任意一组标准正交基。则 $M_f(w)$ 与 $(e_1(w), e_2(w))$ 的选取无关，$M_f : S^2 \to \R$ 是 Borel 可测的，并且
+    \[
+       \int_{S^2} M_f(w) \, d\sigmatilde(w) = \int_{S^2} f(u) \, d\sigmatilde(u).
+    \]
+\end{lemma}
+
+\begin{proof}
+$w^\perp$ 的任意两组标准正交基只相差一个平面旋转或反射，即把 $\alpha \mapsto \alpha + \alpha_0$ 或 $\alpha \mapsto \alpha_0 - \alpha$，从而 $M_f(w)$ 保持不变。对每个 $\varepsilon \in (0, 1)$，函数 $(w, u) \mapsto f(u)\ind{\set{\abs{\iprod{w}{u}} \le \varepsilon}}$ 在 $S^2 \times S^2$ 上有界且 Borel 可测。由 $\Orth(3)$-不变性与 \Eqref{spherical-integral}，每个 $u \in S^2$ 都满足 $\sigmatilde(\set{w \in S^2 : \abs{\iprod{w}{u}} \le \varepsilon}) = \frac{1}{2}\int_{\arccos\varepsilon}^{\pi - \arccos\varepsilon} \sin\psi \, d\psi = \varepsilon$，因此 $(S^2 \times S^2, \sigmatilde \times \sigmatilde)$ 上的 Fubini 定理表明 $M_{f, \varepsilon}(w) := \frac{1}{\varepsilon}\int_{S^2} f(u)\ind{\set{\abs{\iprod{w}{u}} \le \varepsilon}} \, d\sigmatilde(u)$ 是 Borel 可测的，并且 $\int_{S^2} M_{f, \varepsilon}(w) \, d\sigmatilde(w) = \int_{S^2} f(u) \, d\sigmatilde(u)$。
+
+对固定的 $w \in S^2$，选取满足 $[e_1(w), e_2(w), w] \in \Orth(3)$ 的 $(e_1(w), e_2(w))$，并在 \Eqref{spherical-integral} 中作代换 $t = \cos\psi \in [-\varepsilon, \varepsilon]$，可得
+\[
+   M_{f, \varepsilon}(w) = \frac{1}{2\varepsilon}\int_{-\varepsilon}^{\varepsilon} \pth{\frac{1}{2\pi}\int_0^{2\pi} f\pth{\sqrt{1 - t^2}\, u_w(\alpha) + t w} \, d\alpha} dt,
+   \qquad u_w(\alpha) := \cos\alpha \, e_1(w) + \sin\alpha \, e_2(w).
+\]
+由于 $\norm{\sqrt{1 - t^2}\, u_w(\alpha) + t w - u_w(\alpha)}_2^2 = 2 - 2\sqrt{1 - t^2} \le 2 t^2 \le 2\varepsilon^2$，且 $f$ 在 $S^2$ 上一致连续，所以当 $n \to \infty$ 时 $M_{f, 1/n} \to M_f$ 在 $S^2$ 上一致成立，这就证明了 $M_f$ 的可测性以及上述积分恒等式。
+\end{proof}
+
+\begin{lemma}[多面体影子边界的平均长度]
+    \lemlab{polyhedral-crofton}
+    设 $P \subset \R^3$ 是满足 $0 \in \interior(P)$ 的无冗余多胞形 $P = \bigcap_{i=1}^M \set{x \in \R^3 : \iprod{n_i}{x} \le b_i}$，并令 $S_P := \frac{1}{2}(P - P)$。令 $E(P)$ 为满足下述条件的无序对 $e = \set{i, j}$（$1 \le i < j \le M$）的集合：交集 $e_{ij} := P \cap \set{x \in \R^3 : \iprod{n_i}{x} = b_i,\ \iprod{n_j}{x} = b_j}$ 是非退化线段 $[p_e, q_e]$（$p_e \neq q_e$）；并置 $\theta(e) := \arccos(\iprod{n_i}{n_j}) \in (0, \pi)$。定义
+    \[
+       \GenDir{P} := \set{w \in S^2 : \iprod{n_i}{w} \neq 0 \ \forall i \in [M],\text{ 且 } w \notin \R(q_e - p_e) \ \forall e \in E(P)}.
+    \]
+    \begin{compactenumi}
+        \item 集合 $\GenDir{P}$ 在 $S^2$ 中是开的，且 $\sigmatilde(\GenDir{P}) = 1$、$\GenDir{P} \subseteq \SegFree{P}$。
+        \item 对每个 $w \in \GenDir{P}$，$\Shad{P}{w} = \bigcup_{e = \set{i, j} \in E(P) : \iprod{n_i}{w}\iprod{n_j}{w} < 0} e_{ij}$；并且对任意中心对称凸体 $C \subset \R^3$（$0 \in \interior(C)$）与 \lemref{outside-shadow}(iii) 中的径向参数化 $\gamma_w^P : [0, 2\pi] \to \Shad{P}{w}$，有
+        \[
+           L_C\pth{\gamma_w^P|_{[0, 2\pi]}} = \sum_{e = \set{i, j} \in E(P)} \norm{q_e - p_e}_C \, \ind{\set{\iprod{n_i}{w}\iprod{n_j}{w} < 0}}.
+        \]
+        \item 在 $\GenDir{P}$ 上积分可得
+        \begin{align*}
+           \int_{\GenDir{P}} L_{S_P}\pth{\gamma_w^P|_{[0, 2\pi]}} d\sigmatilde(w) &= \frac{1}{\pi}\sum_{e \in E(P)} \norm{q_e - p_e}_{S_P}\theta(e), \\
+           \frac{1}{\pi}\sum_{e \in E(P)} \norm{q_e - p_e}_2 \theta(e) &= 8 \int_{S^2} h_{S_P}(u) \, d\sigmatilde(u).
+        \end{align*}
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+关于 (i)，$S^2 \setminus \GenDir{P}$ 是有限多个大圆与对径点对的并集，故 $\GenDir{P}$ 是开的且 $\sigmatilde(\GenDir{P}) = 1$。任何线段 $[a, b] \subseteq \partial P$（$a \neq b$）的中点为 $z = \frac{a + b}{2} \in \partial P$，它对某个 $i \in [M]$ 满足 $\iprod{n_i}{z} = b_i$，从而迫使 $\iprod{n_i}{b - a} = 0$，于是对 $w \in \GenDir{P}$ 排除了 $b - a \in \R w$。因此 $\GenDir{P} \subseteq \SegFree{P}$。
+
+关于 (ii)，由无冗余性，$n_1, \dots, n_M$ 两两不同；并且若 $n_i = -n_j$，则由于 $b_i + b_j > 0$ 有 $\set{\iprod{n_i}{x} = b_i} \cap \set{\iprod{n_j}{x} = b_j} = \emptyset$。对 $x \in \partial P$，置 $I(x) := \set{i \in [M] : \iprod{n_i}{x} = b_i} \neq \emptyset$。若 $\cardin{I(x)} \ge 3$，则 $\linspan\set{n_i : i \in I(x)} = \R^3$：否则 $\set{n_i : i \in I(x)}$ 会落在某个开半圆 $\set{n \in v^\perp \cap S^2 : \iprod{n}{x} > 0}$（$v \in S^2$）上，于是某个中间向量 $n_{k_3} = \alpha_1 n_{k_1} + \alpha_2 n_{k_2}$（$\alpha_1, \alpha_2 > 0$）将满足 $b_{k_3} = \alpha_1 b_{k_1} + \alpha_2 b_{k_2}$，并使 $\iprod{n_{k_3}}{y} \le b_{k_3}$ 成为冗余的。于是 $V(P) := \set{x \in \partial P : \cardin{I(x)} \ge 3}$ 是有限集，并且对每个 $e = \set{i, j} \in E(P)$，每个点 $z \in \relint(e_{ij})$ 都满足 $I(z) = \set{i, j}$ 与 $\theta(e) \in (0, \pi)$。
+
+固定 $w \in \GenDir{P}$，令 $E_w := \set{\set{i, j} \in E(P) : \iprod{n_i}{w}\iprod{n_j}{w} < 0}$。若 $I(x) = \set{i}$，或者 $I(x) = \set{i, j}$ 且 $\iprod{n_i}{w}\iprod{n_j}{w} > 0$，则对充分小的 $\delta > 0$ 有 $x - \delta\sgn(\iprod{n_i}{w})w \in \interior(P)$，故 $x \notin \Shad{P}{w}$。若 $\set{i, j} \in E_w$，则 $n_* := \abs{\iprod{n_j}{w}}n_i + \abs{\iprod{n_i}{w}}n_j \in w^\perp \setminus \set{0}$ 对所有 $y \in P$ 与 $z \in e_{ij}$ 满足 $\iprod{n_*}{\pi_w(y)} = \iprod{n_*}{y} \le \iprod{n_*}{z} = \iprod{n_*}{\pi_w(z)}$，从而 $e_{ij} \subseteq \Shad{P}{w}$。于是 $\bigcup_{e \in E_w} [p_e, q_e] \subseteq \Shad{P}{w} \subseteq V(P) \cup \bigcup_{e \in E_w} \relint([p_e, q_e])$。由 \lemref{outside-shadow}(iii)，$\Shad{P}{w}$ 同胚于 $S^1$ 且没有孤立点，而 $V(P)$ 有限，故取闭包得 $\Shad{P}{w} = \bigcup_{e \in E_w} [p_e, q_e]$，且各相对内部两两不交。在 $D_w := \pi_w(P)$ 中，每条线段 $s_e := \pi_w([p_e, q_e]) = [\pi_w(p_e), \pi_w(q_e)]$（$e \in E_w$）都是非退化的（因为 $w \notin \R(q_e - p_e)$），并且由 \lemref{interior-closure}(i)，其仿射包不包含 $0 \in \interior_{w^\perp}(D_w)$。因此 $\gamma_w^P(\theta)$ 跨越各自的角扇区时共线且单调地遍历每条 $[p_e, q_e]$（$e \in E_w$）（若 $\theta = 0$ 落在 $\relint([p_e, q_e])$ 内，则分裂成两段共线子线段，其总 $C$-范数为 $\norm{q_e - p_e}_C$），而 \lemref{variation-continuity} 给出 $L_C(\gamma_w^P|_{[0, 2\pi]}) = \sum_{e \in E_w} \norm{q_e - p_e}_C$。
+
+关于 (iii)，固定 $e = \set{i, j} \in E(P)$，记 $\theta := \theta(e) \in (0, \pi)$。令 $f_3 := \frac{q_e - p_e}{\norm{q_e - p_e}_2}$、$f_1 := n_i$、$f_2 := \frac{n_j - \cos\theta \, n_i}{\sin\theta}$，得 $Q = [f_1, f_2, f_3] \in \Orth(3)$，且 $n_i = Q e_1$、$n_j = Q(\cos\theta \, e_1 + \sin\theta \, e_2)$。在 \Eqref{spherical-integral} 中写 $w = Q(\sin\psi\cos\phi, \sin\psi\sin\phi, \cos\psi)$，则 $\norm{\pi_w(q_e - p_e)}_2 = \norm{q_e - p_e}_2 \sin\psi$，而 $\iprod{n_i}{w}\iprod{n_j}{w} = \sin^2\psi \cos\phi \cos(\phi - \theta) < 0$ 在 $(-\frac{\pi}{2}, -\frac{\pi}{2} + \theta) \cup (\frac{\pi}{2}, \frac{\pi}{2} + \theta)$ 上成立，其 $\phi$-长度为 $2\theta$。积分得
+\begin{align*}
+   \sigmatilde\pth{\set{w \in S^2 : \iprod{n_i}{w}\iprod{n_j}{w} < 0}}
+   &= \frac{1}{4\pi}\pth{\int_0^\pi \sin\psi \, d\psi}(2\theta) = \frac{\theta}{\pi}, \\
+   \int_{S^2} \norm{\pi_w(q_e - p_e)}_2 \, \ind{\set{\iprod{n_i}{w}\iprod{n_j}{w} < 0}} \, d\sigmatilde(w)
+   &= \frac{\norm{q_e - p_e}_2}{4\pi}\pth{\int_0^\pi \sin^2\psi \, d\psi}(2\theta) = \frac{1}{4}\norm{q_e - p_e}_2 \theta.
+\end{align*}
+将第一个公式对 $e \in E(P)$ 求和，即证得 $S_P$ 期望恒等式。
+
+对于欧氏恒等式，固定 $w \in \GenDir{P}$，并对 $e \in E_w$ 记 $s_e = [z_e^-, z_e^+]$。取任一 $u \in w^\perp \cap S^2$，使它与所有 $z_e^+ - z_e^-$ 都不正交，再取 $z_\pm \in D_w$ 使得 $h_{D_w}(u) = \iprod{z_+}{u} > 0$ 与 $-h_{D_w}(-u) = \iprod{z_-}{u} < 0$。对每个 $t \in (-h_{D_w}(-u), h_{D_w}(u))$，置 $q_0 := 0$，对 $t > 0$ 置 $q_t := \frac{t}{h_{D_w}(u)}z_+ + (1 - \frac{t}{h_{D_w}(u)})0$，对 $t < 0$ 置 $q_t := \frac{-t}{h_{D_w}(-u)}z_- + (1 - \frac{-t}{h_{D_w}(-u)})0$，由 \lemref{interior-closure}(i) 就得到 $q_t \in \interior_{w^\perp}(D_w)$ 且 $\iprod{q_t}{u} = t$。于是直线 $\ell_t := \set{z \in w^\perp : \iprod{z}{u} = t}$ 与 $D_w$ 相交于一条非退化弦，其内部位于 $\interior_{w^\perp}(D_w)$ 中，因此 $\partial_{w^\perp}(D_w) \cap \ell_t$ 的基数为 $2$。去掉有限多个值 $t \in \set{\iprod{z_e^\pm}{u} : e \in E_w}$，并对 $t$ 在 $(-h_{D_w}(-u), h_{D_w}(u))$ 上积分，得 $\sum_{e \in E_w} \abs{\iprod{z_e^+ - z_e^-}{u}} = 2(h_{D_w}(u) + h_{D_w}(-u))$。对 $\alpha \in [0, 2\pi]$ 求平均 $u(\alpha) = \cos\alpha \, e_1(w) + \sin\alpha \, e_2(w)$（利用 $\frac{1}{2\pi}\int_0^{2\pi} \abs{\cos\alpha}\,d\alpha = \frac{2}{\pi}$ 以及 $w^\perp$ 上 $h_{D_w}(u) = h_P(u)$），得到 $\sum_{e \in E_w} \norm{\pi_w(q_e - p_e)}_2 = 2\pi M_{h_P}(w)$。对 $w \in \GenDir{P}$ 积分，对 $f = h_P$ 应用 \lemref{great-circle}，并利用 $\int_{S^2} h_{S_P}\,d\sigmatilde = \frac{1}{2}\int_{S^2} (h_P(u) + h_P(-u))\,d\sigmatilde(u) = \int_{S^2} h_P\,d\sigmatilde$，得 $\frac{1}{4}\sum_{e \in E(P)} \norm{q_e - p_e}_2 \theta(e) = 2\pi \int_{S^2} h_{S_P}\,d\sigmatilde$；再乘以 $\frac{4}{\pi}$ 即完成证明。
+\end{proof}
+
+\begin{theorem}[短影子边界的存在性]
+    \thmlab{short-shadow}
+    设 $K \subset \R^3$ 是满足 $0 \in \interior(K)$ 的凸体，其半差分体（halved difference body）$S = \frac{1}{2}(K - K)$ 满足 $B^3 \subseteq S$ 且 $\int_{S^2} h_S(u) \, d\sigmatilde(u) < \frac{3}{2}$。则存在无段方向（segment-free direction）$w_* \in \SegFree{K}$，其径向影子边界曲线 $\gamma_{w_*} : [0, 2\pi] \to \Shad{K}{w_*}$ 满足 $0 < L_S(\gamma_{w_*}|_{[0, 2\pi]}) < 12$。
+\end{theorem}
+
+\begin{proof}
+令 $\eta := 12 - 8 \int_{S^2} h_S(u) \, d\sigmatilde(u) > 0$。对每个整数 $k \ge 1$，令 $\varepsilon_k := \frac{1}{k}$，并应用 \lemref{outer-polytope} 选取满足 $0 \in \interior(P_k)$ 与 $K \subseteq P_k \subseteq (1 + \varepsilon_k)K$ 的无冗余多胞形 $P_k$。置 $S_k := \frac{1}{2}(P_k - P_k)$，则 $B^3 \subseteq S \subseteq S_k \subseteq (1 + \varepsilon_k)S$，由此对所有 $v \in \R^3$ 与 $u \in S^2$ 有：
+\[
+   \norm{v}_{S_k} \le \norm{v}_2,
+   \qquad
+   \norm{v}_S \le (1 + \varepsilon_k)\norm{v}_{S_k},
+   \qquad
+   h_{S_k}(u) \le (1 + \varepsilon_k)h_S(u).
+\]
+由 \thmref{segment-free-measure} 与 \lemref{polyhedral-crofton}(i)，$\Omega := \SegFree{K} \cap \bigcap_{k=1}^\infty \GenDir{P_k}$ 是 $S^2$ 的 Borel 子集，且 $\sigmatilde(\Omega) = 1$。在 $\Omega$ 上定义 $f_k(w) := L_S(\gamma_w^{P_k}|_{[0, 2\pi]})$，由 \lemref{polyhedral-crofton}(ii)（取 $C = S$）知它是非负 Borel 阶梯函数。由 \lemref{polyhedral-crofton}(iii) 与上述比较不等式，
+\begin{align*}
+   \int_\Omega f_k(w) \, d\sigmatilde(w)
+   &\le (1 + \varepsilon_k) \int_{\GenDir{P_k}} L_{S_k}\pth{\gamma_w^{P_k}|_{[0, 2\pi]}} d\sigmatilde(w)
+    = \frac{1 + \varepsilon_k}{\pi}\sum_{e \in E(P_k)} \norm{q_e - p_e}_{S_k}\theta(e) \\
+   &\le \frac{1 + \varepsilon_k}{\pi}\sum_{e \in E(P_k)} \norm{q_e - p_e}_2 \theta(e)
+    = 8(1 + \varepsilon_k) \int_{S^2} h_{S_k}(u) \, d\sigmatilde(u) \\
+   &\le 8(1 + \varepsilon_k)^2 \int_{S^2} h_S(u) \, d\sigmatilde(u) = (1 + \varepsilon_k)^2(12 - \eta).
+\end{align*}
+由 $(\Omega, \sigmatilde)$ 上的 Fatou 引理，
+\[
+   \int_\Omega \pth{\liminf_{k \to \infty} f_k(w)} d\sigmatilde(w)
+   \le \liminf_{k \to \infty} \int_\Omega f_k(w) \, d\sigmatilde(w)
+   \le \liminf_{k \to \infty} \pth{1 + \frac{1}{k}}^2 (12 - \eta) = 12 - \eta.
+\]
+由于 $\sigmatilde(\Omega) = 1$，存在 $w_* \in \Omega \subseteq \SegFree{K}$ 使得 $\liminf_{k \to \infty} f_k(w_*) \le 12 - \eta < 12$。
+
+固定 $w_*^\perp$ 的一组标准正交基 $(e_1(w_*), e_2(w_*))$，令 $D := \pi_{w_*}(K)$ 与 $D_k := \pi_{w_*}(P_k)$，并令 $\gamma_{w_*} : [0, 2\pi] \to \Shad{K}{w_*}$ 与 $\gamma_k := \gamma_{w_*}^{P_k} : [0, 2\pi] \to \Shad{P_k}{w_*}$ 为 \lemref{outside-shadow}(iii) 中的径向参数化。由于 $D \subseteq D_k \subseteq (1 + \varepsilon_k)D$，有 $(1 + \varepsilon_k)^{-1}\mu_D \le \mu_{D_k} \le \mu_D$，因此对每个 $\theta \in [0, 2\pi]$，当 $k \to \infty$ 时 $\pi_{w_*}(\gamma_k(\theta)) \to z_{w_*}(\theta)$。对固定的 $\theta \in [0, 2\pi]$，$\gamma_k(\theta) \in P_k \subseteq 2 K$ 有界，且 $\set{\gamma_k(\theta)}_{k \ge 1}$ 的任一聚点 $x_\infty$ 都满足 $x_\infty = \lim_j (1 + \varepsilon_{k_j})^{-1}\gamma_{k_j}(\theta) \in K$ 与 $\pi_{w_*}(x_\infty) = z_{w_*}(\theta)$，从而由 \lemref{outside-shadow}(ii) 迫使 $x_\infty = \gamma_{w_*}(\theta)$。因此 $\gamma_k(\theta) \to \gamma_{w_*}(\theta)$ 在 $[0, 2\pi]$ 上逐点成立。
+
+对任意分割 $0 = \theta_0 < \theta_1 < \dots < \theta_N = 2\pi$，由 $\norm{\cdot}_S$ 的连续性给出
+\[
+   \sum_{r=1}^N \norm{\gamma_{w_*}(\theta_r) - \gamma_{w_*}(\theta_{r-1})}_S
+   = \lim_{k \to \infty} \sum_{r=1}^N \norm{\gamma_k(\theta_r) - \gamma_k(\theta_{r-1})}_S
+   \le \liminf_{k \to \infty} f_k(w_*) \le 12 - \eta.
+\]
+对所有分割取上确界，即得 $L_S(\gamma_{w_*}|_{[0, 2\pi]}) \le 12 - \eta < 12$。最后，由于 $0 \in \interior_{w_*^\perp}(D)$，有 $\pi_{w_*}(\gamma_{w_*}(\pi) - \gamma_{w_*}(0)) = -(\mu_D(e_1(w_*))^{-1} + \mu_D(-e_1(w_*))^{-1})e_1(w_*) \neq 0$，从而 $L_S(\gamma_{w_*}|_{[0, 2\pi]}) \ge 2\norm{\gamma_{w_*}(\pi) - \gamma_{w_*}(0)}_S > 0$。
+\end{proof}
+
+\subsection{\texorpdfstring{\thmref{main}}{定理 1.1}的证明}
+\seclab{main-proof}
+
+\begin{proof}
+设 $K \subset \R^3$ 是任意凸体。若 $K$ 是平行六面体，则 \lemref{parallelepipeds}(ii) 与 \propref{equiv-illumination} 给出 $c(K) = 8$，并存在统一的位似比 $\lambda \in (0, 1)$。
+
+现在假设 $K$ 不是平行六面体。取 $p_0 \in \interior(K)$，并对 $S := \frac{1}{2}(K - K)$ 应用 \thmref{john}，得到 $M_* \in \GL_3(\R)$，使得 $\widetilde{K} := M_*^{-1}(K - p_0)$ 满足 $0 \in \interior(\widetilde{K})$ 与 $B^3 \subseteq \widetilde{S} := \frac{1}{2}(\widetilde{K} - \widetilde{K}) = M_*^{-1}(S)$。由于 $K$ 不是平行六面体，\thmref{mean-width-rigidity} 给出 $\int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u) < \frac{3}{2}$。
+
+对 $\widetilde{K}$ 应用 \thmref{short-shadow}，知存在方向 $w_* \in \SegFree{\widetilde{K}}$，其径向影子边界曲线 $\gamma_{w_*} : [0, 2\pi] \to \Shad{\widetilde{K}}{w_*}$ 满足 $L := L_{\widetilde{S}}(\gamma_{w_*}|_{[0, 2\pi]}) \in (0, 12)$。由 \lemref{variation-continuity}，累积变差 $V(\theta) := L_{\widetilde{S}}(\gamma_{w_*}|_{[0, \theta]})$ 在 $[0, 2\pi]$ 上连续且单调不减，且 $V(0) = 0$、$V(2\pi) = L$。应用介值定理，得到参数 $0 = s_0 < s_1 < s_2 < s_3 < s_4 < s_5 < s_6 = 2\pi$，使得 $i = 0, 1, \dots, 6$ 时 $V(s_i) = \frac{i L}{6}$。对每个 $i \in [6]$，\lemref{variation-continuity} 给出
+\[
+   L_{\widetilde{S}}\pth{\gamma_{w_*}|_{[s_{i-1}, s_i]}} = V(s_i) - V(s_{i-1}) = \frac{L}{6} < 2.
+\]
+由于 $\alpha_i := \gamma_{w_*}([s_{i-1}, s_i]) \subseteq \Shad{\widetilde{K}}{w_*} \subseteq \partial \widetilde{K}$，\lemref{curve-covering} 提供一个非零向量 $u_i \in \R^3 \setminus \set{0}$，它在 $\widetilde{K}$ 中照亮 $\alpha_i$ 的每个点。因为由 \lemref{outside-shadow}(iii) 有 $\bigcup_{i=1}^6 \alpha_i = \gamma_{w_*}([0, 2\pi]) = \Shad{\widetilde{K}}{w_*}$，所以六个向量 $u_1, \dots, u_6$ 照亮 $\Shad{\widetilde{K}}{w_*}$。
+
+置 $u_7 := +w_*$ 与 $u_8 := -w_*$。由 \lemref{outside-shadow}(i)，$\set{u_7, u_8}$ 照亮 $\partial \widetilde{K} \setminus \Shad{\widetilde{K}}{w_*}$。于是 $u_1, \dots, u_8 \in \R^3 \setminus \set{0}$ 照亮整个 $\partial \widetilde{K}$。由 \propref{equiv-illumination} 与 \lemref{parallelepipeds}(i)，$c(K) = c(\widetilde{K}) \le 8$，且存在 $\lambda \in (0, 1)$ 与 $v_1, \dots, v_8 \in \R^3$ 使得 $K \subseteq \bigcup_{i=1}^8 (\lambda K + v_i)$。
+\end{proof}

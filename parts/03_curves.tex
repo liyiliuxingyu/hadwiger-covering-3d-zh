@@ -1,0 +1,75 @@
+\section{用单个位似体覆盖短曲线}
+\seclab{short-curves}
+
+我们接下来证明 Carath\'eodory 定理、紧凸集的 Helly 定理、曲线变差的连续性，以及关于 $S$-长度严格小于 $2$ 的弧段的曲线覆盖引理。
+
+\begin{lemma}[Carath\'eodory 定理]
+    \lemlab{caratheodory}
+    设 $X \subseteq \R^d$（$d \ge 1$）非空。每个 $z \in \conv(X)$ 都可以写成 $z = \sum_{j=0}^d \lambda_j x_j$，其中 $x_0, \dots, x_d \in X$，$\lambda_j \ge 0$，且 $\sum_{j=0}^d \lambda_j = 1$。特别地，若 $X$ 是紧的，则 $\conv(X)$ 也是紧的。
+\end{lemma}
+
+\begin{proof}
+    写出 $z = \sum_{j=1}^k \mu_j x_j$，其中 $x_j \in X$，$\mu_j > 0$，$\sum_{j=1}^k \mu_j = 1$，且 $k \ge 1$ 取最小。若 $k \ge d + 2$，则这 $k - 1 \ge d + 1$ 个向量 $x_2 - x_1, \dots, x_k - x_1 \in \R^d$ 线性相关，故存在不全为零的标量 $\alpha_2, \dots, \alpha_k \in \R$，使得 $\sum_{j=2}^k \alpha_j(x_j - x_1) = 0$。令 $\alpha_1 := -\sum_{j=2}^k \alpha_j$，则得到 $\sum_{j=1}^k \alpha_j = 0$ 与 $\sum_{j=1}^k \alpha_j x_j = 0$，并且至少有一个 $j$ 满足 $\alpha_j > 0$。令 $\tau := \min\set{\mu_j / \alpha_j : \alpha_j > 0} > 0$，并置 $\tilde{\mu}_j := \mu_j - \tau \alpha_j \ge 0$。于是 $\sum_{j=1}^k \tilde{\mu}_j = 1$，$\sum_{j=1}^k \tilde{\mu}_j x_j = z$，且至少有一个 $\tilde{\mu}_{j_0}$ 为零，这与 $k$ 的最小性矛盾。因此 $k \le d + 1$；若有必要，把 $x_1$ 以权重 $0$ 重复，即可得到 $d + 1$ 项。当 $X$ 是紧集时，$\conv(X)$ 是 $\set{(\lambda_0, \dots, \lambda_d) \in [0, 1]^{d+1} : \sum_{j=0}^d \lambda_j = 1} \times X^{d+1}$ 的连续像，因而是紧的。
+\end{proof}
+
+\begin{lemma}[Radon 引理与 Helly 定理]
+    \lemlab{helly}
+    \begin{compactenumi}
+        \item 任意 $d + 2$ 个点 $p_1, \dots, p_{d+2} \in \R^d$ 都存在分割 $[d + 2] = I_+ \sqcup I_-$，其中两个子集均非空，使得 $\conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-} \neq \emptyset$。
+        \item 设 $\set{C_\beta}_{\beta \in \mathcal{I}}$（$\mathcal{I} \neq \emptyset$）是 $\R^d$ 的一族紧凸子集。若其中任意至多 $d + 1$ 个集合组成的子族都有非空的交，则 $\bigcap_{\beta \in \mathcal{I}} C_\beta \neq \emptyset$。
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+    对于 (i)，由于 $p_2 - p_1, \dots, p_{d+2} - p_1 \in \R^d$ 线性相关，存在 $\alpha \in \R^{d+2} \setminus \set{0}$，使得 $\sum_{r=1}^{d+2} \alpha_r = 0$ 且 $\sum_{r=1}^{d+2} \alpha_r p_r = 0$。置 $I_+ := \set{i : \alpha_i > 0}$ 与 $I_- := \set{j : \alpha_j \le 0}$。两个集合都非空，$M := \sum_{i \in I_+} \alpha_i = \sum_{j \in I_-} (-\alpha_j) > 0$，且 $\sum_{i \in I_+} \frac{\alpha_i}{M}p_i = \sum_{j \in I_-} \frac{-\alpha_j}{M}p_j$ 落在 $\conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-}$ 中。
+
+    对于 (ii)，我们先对 $N \ge 1$ 归纳证明每个有限子族 $C_{\beta_1}, \dots, C_{\beta_N}$ 都有非空的交。当 $N \le d + 1$ 时这由假设成立。若 $N \ge d + 2$ 且每个 $(N - 1)$ 元子族都相交，则对每个 $r \in [d + 2]$ 取 $p_r \in \bigcap_{k \in [N] \setminus \set{r}} C_{\beta_k}$。由 (i)，$[d + 2] = I_+ \sqcup I_-$（$I_+, I_- \neq \emptyset$），且有公共点 $z \in \conv\set{p_i : i \in I_+} \cap \conv\set{p_j : j \in I_-}$。对每个 $k \in [N]$，或者 $k \notin I_+$（此时对所有 $i \in I_+$ 都有 $p_i \in C_{\beta_k}$，故 $z \in C_{\beta_k}$），或者 $k \in I_+$（此时 $k \notin I_-$，故对所有 $j \in I_-$ 都有 $p_j \in C_{\beta_k}$，从而 $z \in C_{\beta_k}$）。因此 $z \in \bigcap_{k=1}^N C_{\beta_k}$。
+
+    对任意指标集 $\mathcal{I} \neq \emptyset$，固定 $\beta_0 \in \mathcal{I}$。若 $\bigcap_{\beta \in \mathcal{I}} C_\beta = \emptyset$，则开集 $\set{\R^d \setminus C_\beta : \beta \in \mathcal{I}}$ 覆盖紧集 $C_{\beta_0}$，于是存在有限子覆盖，它给出 $C_{\beta_0} \cap \bigcap_{s=1}^r C_{\beta_s} = \emptyset$，这与有限情形矛盾。
+\end{proof}
+
+\begin{lemma}[曲线变差的可加性与连续性]
+    \lemlab{variation-continuity}
+    设 $C \subset \R^3$ 是中心对称的凸体且 $0 \in \interior(C)$，又设 $\gamma : [a, b] \to \R^3$（$a < b$）是连续曲线且 $L_C(\gamma|_{[a, b]}) < \infty$。定义 $V : [a, b] \to [0, L_C(\gamma|_{[a, b]})]$ 如下：$V(a) := 0$，且对 $t \in (a, b]$ 置 $V(t) := L_C(\gamma|_{[a, t]})$。则对所有 $a \le t_1 < t_2 \le b$ 都有 $V(t_2) - V(t_1) = L_C(\gamma|_{[t_1, t_2]})$，并且 $V$ 在 $[a, b]$ 上连续且非减。
+\end{lemma}
+
+\begin{proof}
+    对 $a \le t_1 < t_2 < t_3 \le b$，把 $[t_1, t_2]$ 与 $[t_2, t_3]$ 的分割拼接起来，可得 $L_C(\gamma|_{[t_1, t_2]}) + L_C(\gamma|_{[t_2, t_3]}) \le L_C(\gamma|_{[t_1, t_3]})$；反之，在 $[t_1, t_3]$ 的任意分割中插入 $t_2$，并对 $\norm{\cdot}_C$ 应用三角不等式（\lemref{gauge-props}(i)），即得反向的不等式。于是 $V(t_2) - V(t_1) = L_C(\gamma|_{[t_1, t_2]}) \ge 0$。
+
+    为检验在 $t_0 \in [a, b)$ 处的右连续性，设 $\varepsilon > 0$，并取分割 $t_0 = \tau_0 < \tau_1 < \dots < \tau_N = b$，使得 $\sum_{r=1}^N \norm{\gamma(\tau_r) - \gamma(\tau_{r-1})}_C > L_C(\gamma|_{[t_0, b]}) - \frac{\varepsilon}{2}$。由 $\gamma$ 在 $t_0$ 处的连续性以及\lemref{gauge-props}(i)，存在 $\delta \in (0, \tau_1 - t_0)$，使得对所有 $t \in (t_0, t_0 + \delta)$ 都有 $\norm{\gamma(t) - \gamma(t_0)}_C < \frac{\varepsilon}{2}$。对 $[t, b]$ 采用分割 $t < \tau_1 < \dots < \tau_N = b$ 并利用三角不等式，得到
+    \[
+       L_C(\gamma|_{[t, b]})
+       \ge \norm{\gamma(\tau_1) - \gamma(t)}_C + \sum_{r=2}^N \norm{\gamma(\tau_r) - \gamma(\tau_{r-1})}_C
+       > L_C(\gamma|_{[t_0, b]}) - \varepsilon,
+    \]
+    于是 $0 \le V(t) - V(t_0) = L_C(\gamma|_{[t_0, b]}) - L_C(\gamma|_{[t, b]}) < \varepsilon$。对 $t_0 \in (a, b]$ 处的左连续性可通过对 $[a, t_0]$ 作分割对称地得到。
+\end{proof}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/curve_covering}
+    \caption{覆盖短弧段（\lemref{curve-covering}）：（a）弦差 $x_{r+1} - x_r = a_r(w_r - u_r)$，其中 $u_r, w_r \in K$；（b）沿 $\gamma([a, b])$ 的四个有序点 $x_1, x_2, x_3, x_4$ 被单个较小的正位似副本 $\lambda_0 K + v$ 所包含。}
+    \figlab{curve-covering}
+\end{figure}
+
+\begin{lemma}[用单个位似体覆盖短曲线]
+    \lemlab{curve-covering}
+    设 $K \subset \R^3$ 是凸体且 $0 \in \interior(K)$，其半差分体为 $S = \frac{1}{2}(K - K)$。设 $\gamma : [a, b] \to \R^3$（$a < b$）是满足 $L_S(\gamma|_{[a, b]}) < 2$ 的连续曲线，并置 $\lambda_0 := \max\pth{\frac{1}{2}L_S(\gamma|_{[a, b]}), \frac{1}{2}} \in [\frac{1}{2}, 1)$。则存在 $v \in \R^3$，使得 $\gamma([a, b]) \subseteq \lambda_0 K + v$。若进一步有 $\gamma([a, b]) \subseteq \partial K$，则 $v \neq 0$，且向量 $u := -v \in \R^3 \setminus \set{0}$ 在 $K$ 中照亮 $\gamma([a, b])$ 的每一点。
+\end{lemma}
+
+\begin{proof}
+    对每个 $t \in [a, b]$，集合 $C_t := \gamma(t) - \lambda_0 K$ 都是紧凸的。设 $F \subseteq [a, b]$ 是任一满足 $1 \le \cardin{F} \le 4$ 的有限子集。把 $F$ 的元素按非减顺序列出（若 $\cardin{F} < 4$，则重复最大元素）为 $a \le t_1 \le t_2 \le t_3 \le t_4 \le b$，并置 $x_j := \gamma(t_j)$，其中 $j \in [4]$（\figref{curve-covering}）。若 $t_1 = t_4$，则 $\sum_{r=1}^3 \norm{x_{r+1} - x_r}_S = 0 \le 2\lambda_0$。否则，去掉 $t_1, \dots, t_4$ 中相邻的重复值，再补入 $a$（若 $a < t_1$）与 $b$（若 $t_4 < b$），就把这些互异的值嵌入 $[a, b]$ 的一个严格分割，从而得到
+    \[
+       \sum_{r=1}^3 \norm{x_{r+1} - x_r}_S \le L_S(\gamma|_{[a, b]}) \le 2\lambda_0.
+    \]
+    对每个 $r \in \set{1, 2, 3}$，置 $a_r := \frac{1}{2}\norm{x_{r+1} - x_r}_S \ge 0$，于是 $A := a_1 + a_2 + a_3 \le \lambda_0$。若 $a_r = 0$，则 $x_{r+1} = x_r$，此时置 $u_r = w_r := 0 \in K$。若 $a_r > 0$，则 $\norm{\frac{x_{r+1} - x_r}{2 a_r}}_S = 1$，故由\lemref{gauge-props}(iii) 得 $\frac{x_{r+1} - x_r}{2 a_r} \in S = \frac{1}{2}(K - K)$，即存在 $u_r, w_r \in K$ 使 $x_{r+1} - x_r = a_r(w_r - u_r)$。定义 $\tilde{v} := x_1 - (a_1 u_1 + a_2 u_2 + a_3 u_3)$。利用 $x_{r+1} = x_r + a_r w_r - a_r u_r$ 与 $0 \in K$，我们得到
+    \begin{align*}
+       x_1 - \tilde{v} &= a_1 u_1 + a_2 u_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+       x_2 - \tilde{v} &= a_1 w_1 + a_2 u_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+       x_3 - \tilde{v} &= a_1 w_1 + a_2 w_2 + a_3 u_3 + (\lambda_0 - A)\cdot 0, \\
+       x_4 - \tilde{v} &= a_1 w_1 + a_2 w_2 + a_3 w_3 + (\lambda_0 - A)\cdot 0.
+    \end{align*}
+    由于 $a_1, a_2, a_3, \lambda_0 - A \ge 0$ 且它们之和为 $\lambda_0 > 0$，而 $u_r, w_r, 0 \in K$，由 $K$ 的凸性可知 $x_j - \tilde{v} \in \lambda_0 K$ 对每个 $j \in [4]$ 都成立，故 $\tilde{v} \in \bigcap_{t \in F} C_t$。由 $\R^3$ 中的 Helly 定理（\lemref{helly}(ii)），存在 $v \in \bigcap_{t \in [a, b]} C_t$，这意味着 $\gamma([a, b]) \subseteq \lambda_0 K + v$。
+
+    最后，设 $\gamma([a, b]) \subseteq \partial K$。对每个 $x \in \gamma([a, b])$，写出 $x = \lambda_0 q + v$，其中 $q \in K$。由于 $0 \in \interior(K)$ 且 $\lambda_0 \in (0, 1)$，由\lemref{interior-closure}(i) 得 $\lambda_0 q = \lambda_0 q + (1 - \lambda_0)0 \in \interior(K)$。若 $v = 0$，则 $x = \lambda_0 q \in \interior(K)$，与 $x \in \partial K$ 矛盾。因此 $v \neq 0$，且 $x + 1 \cdot (-v) = \lambda_0 q \in \interior(K)$，所以 $u = -v$ 照亮 $\gamma([a, b])$。
+\end{proof}

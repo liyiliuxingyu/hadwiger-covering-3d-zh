@@ -1,0 +1,79 @@
+\section{John 位置下的平均宽度}
+\seclab{john-mean-width}
+
+现在我们通过最大体积的内接椭球把中心对称的半差分体 $S = \frac{1}{2}(K - K)$ 规范化，并建立最优的（sharp）平均宽度不等式及其立方体刚性情形。
+
+\begin{lemma}[平行六面体与半差分体]
+    \lemlab{diff-parallelepiped}
+    设 $K \subset \R^3$ 是凸体，并令 $S = \frac{1}{2}(K - K)$。则 $S$ 是平行六面体当且仅当 $K$ 是平行六面体。
+\end{lemma}
+
+\begin{proof}
+    若 $K = A([-1, 1]^3) + b$（$A \in \GL_3(\R)$），则 $S = \frac{1}{2}A([-1, 1]^3 - [-1, 1]^3) = A([-1, 1]^3)$ 是平行六面体。反之，设 $S = A([-1, 1]^3) + c_0$（$A \in \GL_3(\R)$）。由于 $S = -S$，$S$ 的唯一对称中心是 $c_0 = 0$，故 $S = A([-1, 1]^3)$。置 $\widehat{K} := A^{-1}(K)$，则 $\widehat{K} - \widehat{K} = 2 A^{-1}(S) = [-2, 2]^3$。对每个 $j \in \set{1, 2, 3}$，令 $a_j := \min_{x \in \widehat{K}} x_j$ 与 $b_j := \max_{x \in \widehat{K}} x_j$。则 $b_j - a_j = \max_{z \in \widehat{K} - \widehat{K}} z_j = 2$。置 $t_0 := (\frac{a_1 + b_1}{2}, \frac{a_2 + b_2}{2}, \frac{a_3 + b_3}{2})$ 与 $K_0 := \widehat{K} - t_0$，我们有 $K_0 \subseteq [-1, 1]^3$ 且 $K_0 - K_0 = [-2, 2]^3$。对每个符号向量 $\sigma \in \set{-1, +1}^3$，由于 $2\sigma \in K_0 - K_0$，存在 $x, y \in K_0 \subseteq [-1, 1]^3$ 使 $x - y = 2\sigma$，这就迫使对每个 $j \in \set{1, 2, 3}$ 有 $x_j = \sigma_j$ 且 $y_j = -\sigma_j$。于是 $\sigma \in K_0$ 对所有 $\sigma \in \set{-1, +1}^3$ 成立，故 $[-1, 1]^3 = \conv(\set{-1, +1}^3) \subseteq K_0 \subseteq [-1, 1]^3$，从而 $K = A([-1, 1]^3 + t_0)$ 是平行六面体。
+\end{proof}
+
+\begin{theorem}[中心对称体的 John 分解]
+    \thmlab{john}
+    设 $S \subset \R^3$ 是中心对称的凸体（$S = -S$，$0 \in \interior(S)$）。存在矩阵 $M_* \in \GL_3(\R)$，使 $\abs{\det M}$ 在 $\mathcal{M} := \set{M \in \R^{3 \times 3} : M(B^3) \subseteq S}$ 上取到最大值。置 $\widetilde{S} := M_*^{-1}(S)$，则 $B^3 \subseteq \widetilde{S}$；且存在整数 $r \ge 3$、两两不共线的接触向量 $\tilde{v}_1, \dots, \tilde{v}_r \in S^2 \cap \partial \widetilde{S}$（当 $s \neq t$ 时 $\tilde{v}_s \neq \pm \tilde{v}_t$）以及权重 $\tilde{c}_1, \dots, \tilde{c}_r > 0$，使得：
+    \begin{compactenumi}
+        \item $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$ 且 $\sum_{s=1}^r \tilde{c}_s = 3$；
+        \item 对所有 $x \in \widetilde{S}$ 与所有 $s \in [r]$，都有 $\abs{\iprod{\tilde{v}_s}{x}} \le 1$。
+    \end{compactenumi}
+\end{theorem}
+
+\begin{proof}
+    取 $0 < r_0 \le R_0$，使得 $\Bclosed(0, r_0) \subseteq S \subseteq \Bclosed(0, R_0)$。每个 $M \in \mathcal{M}$ 对 $j \in \set{1, 2, 3}$ 都满足 $M e_j \in S \subseteq \Bclosed(0, R_0)$，故 $\sum_{j=1}^3 \norm{M e_j}_2^2 \le 3 R_0^2$；又因 $S$ 是闭的，$\mathcal{M}$ 在 $\R^{3 \times 3}$ 中是闭的，从而是紧的。由于 $r_0 I_3 \in \mathcal{M}$，$\abs{\det M}$ 在 $\mathcal{M}$ 上于某个 $M_* \in \mathcal{M}$ 处取到最大值，且 $\abs{\det M_*} \ge r_0^3 > 0$，故 $M_* \in \GL_3(\R)$。
+
+    置 $\widetilde{S} := M_*^{-1}(S) = -\widetilde{S}$。显然 $B^3 \subseteq \widetilde{S}$，且任何满足 $T(B^3) \subseteq \widetilde{S}$ 的 $T \in \R^{3 \times 3}$ 都有 $M_* T \in \mathcal{M}$，从而 $\abs{\det T} \le 1$。令 $C := S^2 \cap \partial \widetilde{S}$。若 $C = \emptyset$，则 $S^2 \subseteq \interior(\widetilde{S})$，故由\lemref{gauge-props}(i)--(ii)得 $\alpha := \max_{u \in S^2} \norm{u}_{\widetilde{S}} < 1$，于是 $\alpha^{-1}I_3(B^3) \subseteq \widetilde{S}$ 且 $\det(\alpha^{-1}I_3) = \alpha^{-3} > 1$，矛盾。因此 $C$ 是紧的且非空。
+
+    为对称 $3 \times 3$ 矩阵构成的 $6$ 维空间 $\Sym_3(\R)$ 赋予 Frobenius 内积 $\iprod{X}{Y}_F := \tr(X Y)$。由于 $v \mapsto v v^\top$ 在 $C$ 上连续，\lemref{caratheodory}蕴含 $\mathcal{Q} := \conv\set{v v^\top : v \in C} \subset \Sym_3(\R)$ 是紧凸的。反设 $\frac{1}{3}I_3 \notin \mathcal{Q}$。由 $\Sym_3(\R)$ 中的\lemref{separation}(i)，存在 $W \in \Sym_3(\R)$ 与 $\delta > 0$，使得对所有 $Q \in \mathcal{Q}$ 都有 $\iprod{W}{Q}_F \le \iprod{W}{\frac{1}{3}I_3}_F - \delta$。置 $W_0 := W - (\frac{1}{3}\tr(W) - \frac{\delta}{2})I_3 \in \Sym_3(\R)$。则 $\tr(W_0) = \frac{3\delta}{2} > 0$，且对每个 $v \in C$（利用 $\tr(v v^\top) = \norm{v}_2^2 = 1$），有
+    \[
+       \iprod{v}{W_0 v} = \iprod{W_0}{v v^\top}_F = \iprod{W}{v v^\top}_F - \frac{1}{3}\tr(W) + \frac{\delta}{2} \le -\frac{\delta}{2} < 0.
+    \]
+    若沿某个序列 $\varepsilon_k \downarrow 0^+$，$(I_3 + \varepsilon W_0)(B^3) \subseteq \widetilde{S}$ 不成立，则 $\widetilde{S}$ 的凸性会给出 $u_k \in S^2$，使 $(I_3 + \varepsilon_k W_0)u_k \notin \widetilde{S}$。取收敛子列 $u_{k_j} \to u_* \in S^2$，则必须有 $u_* \in C$（否则 $u_* \in \interior(\widetilde{S})$，从而对充分大的 $j$ 有 $(I_3 + \varepsilon_{k_j} W_0)u_{k_j} \in \interior(\widetilde{S})$），于是 $\iprod{u_*}{W_0 u_*} \le -\frac{\delta}{2}$。对充分大的 $j$，由此得 $\norm{(I_3 + \varepsilon_{k_j} W_0)u_{k_j}}_2^2 = 1 + 2\varepsilon_{k_j}\iprod{u_{k_j}}{W_0 u_{k_j}} + \varepsilon_{k_j}^2\norm{W_0 u_{k_j}}_2^2 < 1$，从而 $(I_3 + \varepsilon_{k_j} W_0)u_{k_j} \in B^3 \subseteq \widetilde{S}$，矛盾。于是对充分小的 $\varepsilon > 0$ 有 $(I_3 + \varepsilon W_0)(B^3) \subseteq \widetilde{S}$，而 $\det(I_3 + \varepsilon W_0) = 1 + \varepsilon\tr(W_0) + O(\varepsilon^2) > 1$，与 $\abs{\det T} \le 1$ 矛盾。
+
+    因此 $\frac{1}{3}I_3 \in \mathcal{Q}$。乘以 $3$、去掉零权重、并合并对径对 $v = \pm v'$（因为 $(-v)(-v)^\top = v v^\top$），便得到两两不共线的 $\tilde{v}_1, \dots, \tilde{v}_r \in C$ 与 $\tilde{c}_s > 0$，使得 $\sum_{s=1}^r \tilde{c}_s \tilde{v}_s \tilde{v}_s^\top = I_3$。取迹得 $\sum_{s=1}^r \tilde{c}_s = 3$ 以及 $r \ge \operatorname{rank}(I_3) = 3$。最后，对每个 $\tilde{v}_s \in \partial \widetilde{S}$，\lemref{separation}(ii)给出 $n \in S^2$，使得对所有 $x \in \widetilde{S}$ 都有 $\iprod{n}{x} \le \iprod{n}{\tilde{v}_s}$。取 $x = n \in B^3 \subseteq \widetilde{S}$ 检验，得 $1 \le \iprod{n}{\tilde{v}_s} \le 1$，从而 $n = \tilde{v}_s$；又由 $\widetilde{S} = -\widetilde{S}$ 得 $\abs{\iprod{\tilde{v}_s}{x}} \le 1$ 在 $\widetilde{S}$ 上成立。
+\end{proof}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figs/john_cube_rigidity}
+    \caption{John 位置下的平均宽度（\thmref{mean-width-rigidity}）：（a）对 $[-1, 1]^3$，一般的影子边界 $\Shad{S}{w}$ 由六条 $S$-长度为 $2$ 的棱组成；（b）非正交的接触向量 $\tilde{v}_s$ 会在 $\widetilde{S}$ 与包围它的环带体（zonotope）$Z = \sum_{s=1}^r [-\tilde{c}_s, \tilde{c}_s]\tilde{v}_s$ 之间留下严格的间隙。}
+    \figlab{john-cube}
+\end{figure}
+
+\begin{theorem}[John 位置下的平均宽度]
+    \thmlab{mean-width-rigidity}
+    设 $K \subset \R^3$ 是凸体，$S = \frac{1}{2}(K - K)$，并按\thmref{john}的方式把 $\widetilde{S} = M_*^{-1}(S)$ 规范化。则
+    \[
+       \int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u) \le \frac{3}{2},
+    \]
+    等号成立当且仅当存在某个 $Q \in \Orth(3)$ 使 $\widetilde{S} = Q^\top([-1, 1]^3)$，而这又当且仅当 $K$ 是平行六面体。
+\end{theorem}
+
+\begin{proof}
+    对每个 $x \in \widetilde{S}$ 与 $u \in \R^3$，\thmref{john}(i)--(ii)给出
+    \[
+       \iprod{x}{u} = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{x}\iprod{\tilde{v}_s}{u}
+       \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{x}}\abs{\iprod{\tilde{v}_s}{u}}
+       \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}.
+    \]
+    对 $x \in \widetilde{S}$ 取最大值，即得对所有 $u \in \R^3$ 有 $h_{\widetilde{S}}(u) \le \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$（\figref{john-cube}）。由 $\sigmatilde$ 的 $\Orth(3)$-不变性与\Eqref{spherical-integral}，每个单位向量 $v \in S^2$ 都满足 $\int_{S^2} \abs{\iprod{v}{u}} \, d\sigmatilde(u) = \int_{S^2} \abs{u_3} \, d\sigmatilde(u) = \frac{1}{2}\int_0^\pi \abs{\cos\psi}\sin\psi \, d\psi = \frac{1}{2}$。因此，把 $h_{\widetilde{S}}$ 在 $S^2$ 上积分得到
+    \[
+       \int_{S^2} h_{\widetilde{S}}(u) \, d\sigmatilde(u)
+       \le \sum_{s=1}^r \tilde{c}_s \int_{S^2} \abs{\iprod{\tilde{v}_s}{u}} \, d\sigmatilde(u)
+       = \frac{1}{2}\sum_{s=1}^r \tilde{c}_s = \frac{3}{2}.
+    \]
+
+    假设等号成立。则 $g(u) := \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}} - h_{\widetilde{S}}(u)$ 在 $S^2$ 上连续且非负，并且 $\int_{S^2} g \, d\sigmatilde = 0$。若在某个 $u_0 \in S^2$ 处有 $g(u_0) > 0$，则由连续性存在 $\delta \in (0, 2)$ 与 $\eta_0 > 0$，使得在 $S^2 \cap \Bclosed(u_0, \delta)$ 上 $g \ge \eta_0$，再由\Eqref{cap-measure}迫使 $\int_{S^2} g \, d\sigmatilde \ge \eta_0 \frac{\delta^2}{4} > 0$。因此对所有 $u \in S^2$ 都有 $h_{\widetilde{S}}(u) = \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{u}}$。在 $u = \tilde{v}_t$（$t \in [r]$）处求值，并利用 $h_{\widetilde{S}}(\tilde{v}_t) = 1 = \norm{\tilde{v}_t}_2^2 = \sum_{s=1}^r \tilde{c}_s \iprod{\tilde{v}_s}{\tilde{v}_t}^2$，得到
+    \[
+       \sum_{s=1}^r \tilde{c}_s \abs{\iprod{\tilde{v}_s}{\tilde{v}_t}}\pth{1 - \abs{\iprod{\tilde{v}_s}{\tilde{v}_t}}} = 0.
+    \]
+    由于 $\tilde{c}_s > 0$ 且 $\abs{\iprod{\tilde{v}_s}{\tilde{v}_t}} \in [0, 1]$，我们有 $\abs{\iprod{\tilde{v}_s}{\tilde{v}_t}} \in \set{0, 1}$；又因为当 $s \neq t$ 时 $\tilde{v}_s \neq \pm \tilde{v}_t$，故对所有 $s \neq t$ 都有 $\iprod{\tilde{v}_s}{\tilde{v}_t} = 0$。因此 $\tilde{v}_1, \dots, \tilde{v}_r$ 在 $\R^3$ 中标准正交，这迫使 $r = 3$ 且 $\tilde{c}_t = \iprod{\tilde{v}_t}{I_3 \tilde{v}_t} = 1$。定义以 $\tilde{v}_1^\top, \tilde{v}_2^\top, \tilde{v}_3^\top$ 为行的 $Q \in \Orth(3)$，则立方体 $Z := Q^\top([-1, 1]^3) = \sum_{s=1}^3 [-1, 1]\tilde{v}_s$ 对所有 $u \in \R^3$ 都满足 $h_Z(u) = \sum_{s=1}^3 \abs{\iprod{\tilde{v}_s}{u}} = h_{\widetilde{S}}(u)$。由\lemref{separation}(i)，支撑函数相同的两个紧凸集重合，故 $\widetilde{S} = Q^\top([-1, 1]^3)$，$S = M_* Q^\top([-1, 1]^3)$ 是平行六面体，而\lemref{diff-parallelepiped}表明 $K$ 是平行六面体。
+
+    反之，设 $K$ 是平行六面体，则由\lemref{diff-parallelepiped}，对某个 $A \in \GL_3(\R)$ 有 $S = A([-1, 1]^3)$。由于 $B^3 \subseteq [-1, 1]^3$，我们有 $A \in \mathcal{M}$，从而 $\abs{\det M_*} \ge \abs{\det A}$。置 $T := A^{-1}M_*$，其行为 $r_1^\top, r_2^\top, r_3^\top$。因为 $T(B^3) \subseteq [-1, 1]^3$，取 $u = r_i / \norm{r_i}_2 \in B^3$（当 $r_i \neq 0$ 时）检验，得 $\norm{r_i}_2 \le 1$ 对 $i \in \set{1, 2, 3}$ 成立。由 Lagrange 叉积恒等式 $\norm{r_2 \times r_3}_2^2 = \norm{r_2}_2^2 \norm{r_3}_2^2 - \iprod{r_2}{r_3}^2$，我们有
+    \[
+       1 \le \abs{\det T}^2 = \iprod{r_1}{r_2 \times r_3}^2 \le \norm{r_1}_2^2 \pth{\norm{r_2}_2^2 \norm{r_3}_2^2 - \iprod{r_2}{r_3}^2} \le \norm{r_1}_2^2 \norm{r_2}_2^2 \norm{r_3}_2^2 \le 1,
+    \]
+    这迫使 $\norm{r_i}_2 = 1$，并且（对每种行排序施加同样的等式）得到当 $i \neq j$ 时 $\iprod{r_i}{r_j} = 0$。于是 $T \in \Orth(3)$，$\widetilde{S} = T^{-1}([-1, 1]^3) = T^\top([-1, 1]^3)$，再由 $\sigmatilde$ 的 $\Orth(3)$-不变性得 $\int_{S^2} h_{\widetilde{S}} \, d\sigmatilde = \int_{S^2} (\abs{u_1} + \abs{u_2} + \abs{u_3}) \, d\sigmatilde(u) = \frac{3}{2}$。
+\end{proof}

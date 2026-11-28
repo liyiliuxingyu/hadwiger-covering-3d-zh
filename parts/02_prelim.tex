@@ -1,0 +1,181 @@
+\section{预备知识与照明等价}
+\seclab{preliminaries}
+
+对整数 $m \ge 1$，记 $[m] := \set{1, \dots, m}$。为 $\R^d$（$d \ge 1$）配备标准欧氏内积 $\iprod{x}{y} = \sum_{j=1}^d x_j y_j$ 与范数 $\norm{x}_2 = \sqrt{\iprod{x}{x}}$，并记 $\R^3$ 的标准基为 $e_1, e_2, e_3$。对 $x \in \R^d$ 与 $r > 0$，记 $B(x, r) := \set{y \in \R^d : \norm{y - x}_2 < r}$ 为欧氏开球，$\Bclosed(x, r) := \set{y \in \R^d : \norm{y - x}_2 \le r}$ 为闭球。在 $\R^3$ 中，记 $B^3 := \Bclosed(0, 1)$ 为闭单位球，$S^2 := \set{u \in \R^3 : \norm{u}_2 = 1}$ 为单位球面；在 $\R^2$ 中，记 $S^1 := \set{u \in \R^2 : \norm{u}_2 = 1}$。对任意仿射或线性子空间 $W \subseteq \R^d$，记 $B_W(z, r) := \set{y \in W : \norm{y - z}_2 < r}$、$\Bclosed_W(z, r) := \set{y \in W : \norm{y - z}_2 \le r}$、$\interior_W(E)$ 与 $\partial_W(E) := \overline{E} \setminus \interior_W(E)$ 分别为相对于 $W$ 的开球、闭球、内部与边界。记 $\GL_3(\R)$ 为可逆 $3 \times 3$ 实矩阵构成的群，$\Orth(3) := \set{Q \in \R^{3 \times 3} : Q^\top Q = I_3}$ 为正交群。
+
+令 $\vol_3$ 表示 $\R^3$ 上的 $3$ 维 Lebesgue 测度。由于映射 $(0, 1] \times S^2 \to B^3 \setminus \set{0}$、$(r, u) \mapsto r u$ 是同胚，且其逆映射为 $x \mapsto (\norm{x}_2, x / \norm{x}_2)$，因此对每个 Borel 集 $A \subseteq S^2$，径向扇形 $\set{r u : r \in (0, 1],\, u \in A}$ 都是 $\R^3$ 的 Borel 子集。我们如下定义 $S^2$ 上的归一化球面概率测度 $\sigmatilde$：
+\[
+   \sigmatilde(A) := \frac{\vol_3\pth{\set{r u : r \in (0, 1],\, u \in A}}}{\vol_3(B^3)}.
+\]
+由于对每个 $Q \in \Orth(3)$ 都有 $\vol_3(Q E) = \abs{\det Q}\vol_3(E) = \vol_3(E)$，故对所有 $Q \in \Orth(3)$ 与所有 Borel 集 $A \subseteq S^2$ 都有 $\sigmatilde(Q A) = \sigmatilde(A)$。在 $B^3$ 上采用球坐标 $x = (r\sin\psi\cos\phi,\, r\sin\psi\sin\phi,\, r\cos\psi)$（$r \in (0, 1]$，$\psi \in [0, \pi]$，$\phi \in [0, 2\pi)$，Jacobi 行列式为 $r^2\sin\psi$，$\vol_3(B^3) = \frac{4\pi}{3}$），则每个有界或非负的 Borel 函数 $g : S^2 \to \R$ 都满足
+\begin{equation}
+   \int_{S^2} g(u) \, d\sigmatilde(u)
+   = \frac{1}{4\pi} \int_0^{2\pi} \int_0^\pi g(\sin\psi\cos\phi,\, \sin\psi\sin\phi,\, \cos\psi) \sin\psi \, d\psi \, d\phi.
+   \eqlab{spherical-integral}
+\end{equation}
+特别地，对任意 $u_0 \in S^2$ 与 $\delta \in [0, 2]$，取满足 $Q e_3 = u_0$ 的 $Q \in \Orth(3)$，并注意到在 $S^2$ 上 $\norm{u - u_0}_2 \le \delta$ 等价于 $\iprod{u}{u_0} \ge 1 - \frac{\delta^2}{2}$，便得到球冠恒等式
+\begin{equation}
+   \sigmatilde\pth{S^2 \cap \Bclosed(u_0, \delta)}
+   = \frac{1}{4\pi} \int_0^{2\pi} \int_0^{\arccos(1 - \delta^2/2)} \sin\psi \, d\psi \, d\phi
+   = \frac{\delta^2}{4},
+   \eqlab{cap-measure}
+\end{equation}
+并且每个大圆 $n^\perp \cap S^2$（$n \in S^2$）都满足 $\sigmatilde(n^\perp \cap S^2) = 0$。
+
+\begin{definition}[凸体]
+    \deflab{convex-body}
+    若子集 $K \subset \R^d$ 紧、凸，且具有非空内部 $\interior(K) \neq \emptyset$，则称 $K$ 为\emphi{凸体}（convex body）。
+\end{definition}
+
+\begin{definition}[覆盖数]
+    \deflab{covering-number}
+    对凸体 $K \subset \R^3$，$K$ 的\emphi{较小的正位似副本}（smaller positive homothet）是指形如 $\lambda K + v$ 的集合，其中 $\lambda \in (0, 1)$、$v \in \R^3$。\emphi{覆盖数}（covering number）$c(K)$ 是使存在 $\lambda_1, \dots, \lambda_m \in (0, 1)$ 与 $v_1, \dots, v_m \in \R^3$ 满足 $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$ 的最小整数 $m \ge 1$。
+\end{definition}
+
+\begin{definition}[平行六面体]
+    \deflab{parallelepiped}
+    若存在可逆矩阵 $A \in \GL_3(\R)$ 与向量 $b \in \R^3$ 使得 $K = A([-1, 1]^3) + b$，则称子集 $K \subset \R^3$ 为\emphi{平行六面体}（parallelepiped）。
+\end{definition}
+
+\begin{definition}[边界照明]
+    \deflab{illumination}
+    设 $K \subset \R^3$ 为凸体。若非零向量 $u \in \R^3 \setminus \set{0}$ 满足存在 $t > 0$ 使得 $x + t u \in \interior(K)$，则称该向量\emphi{照亮}（illuminates）边界点 $x \in \partial K$。若非零向量族 $u_1, \dots, u_m \in \R^3 \setminus \set{0}$ 使得每个 $x \in \partial K$ 都至少被其中一个 $u_i$ 照亮，则称该向量族\emphi{照亮 $\partial K$}。
+\end{definition}
+
+\begin{definition}[支撑函数]
+    \deflab{support-function}
+    对非空紧子集 $C \subset \R^d$，其\emphi{支撑函数}（support function）$h_C : \R^d \to \R$ 定义为 $h_C(u) := \max_{x \in C} \iprod{x}{u}$。
+\end{definition}
+
+\begin{definition}[Minkowski 规范]
+    \deflab{minkowski-gauge}
+    对满足 $0 \in \interior(C)$ 的凸体 $C \subset \R^d$，其\emphi{Minkowski 规范}（Minkowski gauge）$\mu_C : \R^d \to [0, \infty)$ 定义为 $\mu_C(x) := \inf\set{t > 0 : x \in t C}$。当 $C = -C$ 为中心对称时，我们也记 $\norm{x}_C := \mu_C(x)$，并称 $\norm{\cdot}_C$ 为 $C$ 的\emphi{Minkowski 范数}（Minkowski norm）。
+\end{definition}
+
+\begin{definition}[半差分体]
+    \deflab{difference-body}
+    对凸体 $K \subset \R^3$，其\emphi{半差分体}（halved difference body）为集合 $S := \frac{1}{2}(K - K) = \set{\frac{1}{2}(x - y) : x, y \in K}$。
+\end{definition}
+
+\begin{definition}[曲线的变差]
+    \deflab{curve-variation}
+    设 $C \subset \R^3$ 为中心对称凸体且 $0 \in \interior(C)$，又设 $\gamma : [a, b] \to \R^3$（$a < b$）为连续曲线。$\gamma$ 在 $[a, b]$ 上的\emphi{$C$-变差}（$C$-variation）或\emphi{$C$-长度}（$C$-length）为
+    \[
+       L_C(\gamma|_{[a, b]}) := \sup_{a = t_0 < t_1 < \dots < t_N = b} \sum_{r=1}^N \norm{\gamma(t_r) - \gamma(t_{r-1})}_C \in [0, \infty].
+    \]
+\end{definition}
+
+\begin{definition}[影子边界]
+    \deflab{shadow-boundary}
+    对凸体 $K \subset \R^3$ 与单位向量 $w \in S^2$，记 $\pi_w(x) := x - \iprod{x}{w} w$ 为到平面 $w^\perp := \set{z \in \R^3 : \iprod{z}{w} = 0}$ 的正交投影。$K$ 在方向 $w$ 上的\emphi{影子边界}（shadow boundary）为集合
+    \[
+       \Shad{K}{w} := \partial K \cap \pi_w^{-1}\pth{\partial_{w^\perp}(\pi_w(K))}.
+    \]
+\end{definition}
+
+\begin{definition}[无段方向]
+    \deflab{segment-free}
+    对凸体 $K \subset \R^3$，若 $\partial K$ 不含与 $w$ 平行的非退化线段，即不存在相异点 $a, b \in \partial K$ 使得 $[a, b] \subseteq \partial K$ 且 $b - a \in \R w$，则称单位向量 $w \in S^2$ 为 $K$ 的\emphi{无段方向}（segment-free direction）。记 $\SegFree{K} \subseteq S^2$ 为 $K$ 的所有无段方向构成的集合。
+\end{definition}
+
+下面我们记录凸体的若干基本拓扑性质与规范性质。
+
+\begin{lemma}[凸集的内部与闭包]
+    \lemlab{interior-closure}
+    设 $C \subseteq \R^d$（$d \ge 1$）为凸集且 $p \in \interior(C)$。
+    \begin{compactenumi}
+        \item 对每个 $x \in \overline{C}$ 与每个 $t \in (0, 1]$，点 $(1 - t)x + t p$ 都属于 $\interior(C)$。
+        \item 若 $C$ 为闭集，则 $\interior(C)$ 为凸集，$C = \overline{\interior(C)}$，且 $\partial C = C \setminus \interior(C)$。若 $C$ 为紧集，则 $\partial C$ 紧且非空。
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+对 (i)，$t = 1$ 的情形给出 $p \in \interior(C)$。下设 $t \in (0, 1)$，取 $r > 0$ 使得 $B(p, r) \subseteq C$。由于 $x \in \overline{C}$，存在 $y \in C$ 满足 $\norm{y - x}_2 < \frac{t r}{2(1 - t)}$。令 $z_0 := (1 - t)x + t p$。对每个 $z \in B(z_0, \frac{t r}{2})$，点 $q := \frac{z - (1 - t)y}{t} = p + \frac{(z - z_0) + (1 - t)(x - y)}{t}$ 满足
+\[
+   \norm{q - p}_2 \le \frac{\norm{z - z_0}_2}{t} + \frac{1 - t}{t}\norm{x - y}_2 < \frac{r}{2} + \frac{r}{2} = r,
+\]
+故 $q \in B(p, r) \subseteq C$，又由 $C$ 的凸性得 $z = (1 - t)y + t q \in C$。因此 $B(z_0, \frac{t r}{2}) \subseteq C$，即 $z_0 \in \interior(C)$。
+
+对 (ii)，将 (i) 应用于 $\interior(C)$ 中的点，可知 $\interior(C)$ 是凸的。对每个 $x \in C$，当 $k \to \infty$ 时 $(1 - \frac{1}{k})x + \frac{1}{k}p \in \interior(C)$ 收敛于 $x$，故 $C = \overline{\interior(C)}$ 且 $\partial C = C \setminus \interior(C)$。若 $C$ 为紧集，则 $\partial C$ 是 $C$ 中的闭集，因而紧；并且对任意单位向量 $u \in \R^d$，有限上确界 $s_* := \sup\set{s \ge 0 : p + s u \in C} > 0$ 满足 $p + s_* u \in C \setminus \interior(C) = \partial C$。
+\end{proof}
+
+\begin{lemma}[分离与支撑超平面]
+    \lemlab{separation}
+    设 $V$ 为配备范数 $\norm{v} = \sqrt{\iprod{v}{v}}$ 的有限维实内积空间。
+    \begin{compactenumi}
+        \item 设 $Q \subseteq V$ 非空、闭且凸，又设 $y_0 \in V \setminus Q$。则存在点 $q_* \in Q$，使 $\norm{y_0 - q}$ 在 $q \in Q$ 上取到最小值，且非零向量 $w := y_0 - q_*$ 对所有 $q \in Q$ 满足 $\iprod{w}{q} \le \iprod{w}{y_0} - \norm{w}^2$。
+        \item 设 $C \subset \R^d$ 为凸体，$x_0 \in \partial C$。则存在 $n \in \R^d$ 满足 $\norm{n}_2 = 1$，使得对所有 $x \in C$ 都有 $\iprod{n}{x} \le \iprod{n}{x_0} = h_C(n)$。
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+对 (i)，固定 $q_1 \in Q$ 并令 $R := \norm{y_0 - q_1}$。集合 $Q_0 := Q \cap \set{q \in V : \norm{y_0 - q} \le R}$ 非空且紧，故 $q \mapsto \norm{y_0 - q}^2$ 在 $Q_0$ 上（从而在全体 $Q$ 上）于某点 $q_* \in Q_0$ 取到最小值。由于 $y_0 \notin Q$，故 $w := y_0 - q_* \neq 0$。对任意 $q \in Q$ 与 $t \in (0, 1)$，由凸性得 $(1 - t)q_* + t q \in Q$，因此
+\[
+   \norm{w}^2 \le \norm{y_0 - q_* - t(q - q_*)}^2 = \norm{w}^2 - 2t\iprod{w}{q - q_*} + t^2\norm{q - q_*}^2.
+\]
+除以 $t > 0$ 并令 $t \downarrow 0^+$，得 $\iprod{w}{q - q_*} \le 0$，故 $\iprod{w}{q} \le \iprod{w}{q_*} = \iprod{w}{y_0} - \norm{w}^2$。
+
+对 (ii)，选取 $y_k \in \R^d \setminus C$ 使 $y_k \to x_0$。由 (i)，对每个 $k \ge 1$ 存在单位向量 $n_k \in \R^d$，使得对所有 $x \in C$ 都有 $\iprod{n_k}{x} \le \iprod{n_k}{y_k}$。在紧单位球面上取收敛子列 $n_{k_j} \to n$ 并取极限，即得对所有 $x \in C$ 都有 $\iprod{n}{x} \le \iprod{n}{x_0}$。
+\end{proof}
+
+\begin{lemma}[Minkowski 规范的性质]
+    \lemlab{gauge-props}
+    设 $C \subset \R^d$ 为满足 $0 \in \interior(C)$ 的凸体，并选取 $0 < r \le R$ 使得 $\Bclosed(0, r) \subseteq C \subseteq \Bclosed(0, R)$。
+    \begin{compactenumi}
+        \item 对所有 $x, y \in \R^d$ 与 $\alpha \ge 0$，有 $\frac{1}{R}\norm{x}_2 \le \mu_C(x) \le \frac{1}{r}\norm{x}_2$，$\mu_C(\alpha x) = \alpha \mu_C(x)$，$\mu_C(x + y) \le \mu_C(x) + \mu_C(y)$，以及 $\abs{\mu_C(x) - \mu_C(y)} \le \frac{1}{r}\norm{x - y}_2$。若 $C = -C$，则 $\norm{\cdot}_C = \mu_C$ 是 $\R^d$ 上的范数。
+        \item 规范刻画了 $C$ 及其内部与边界：
+        \[
+           C = \set{x \in \R^d : \mu_C(x) \le 1},
+           \;
+           \interior(C) = \set{x \in \R^d : \mu_C(x) < 1},
+           \;
+           \partial C = \set{x \in \R^d : \mu_C(x) = 1}.
+        \]
+        \item 若 $K \subset \R^3$ 为凸体，则 $S = \frac{1}{2}(K - K)$ 是满足 $0 \in \interior(S)$ 的中心对称凸体，因此 $\norm{\cdot}_S$ 是 $\R^3$ 上的范数，且 $S = \set{v \in \R^3 : \norm{v}_S \le 1}$。
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+对 (i)，对所有 $t > 0$ 都有 $0 \in t C$，故 $\mu_C(0) = 0$。对 $x \neq 0$，由 $\frac{r}{\norm{x}_2}x \in \Bclosed(0, r) \subseteq C$ 得 $\mu_C(x) \le \frac{1}{r}\norm{x}_2$；而 $x \in t C \subseteq \Bclosed(0, t R)$ 迫使 $t \ge \frac{1}{R}\norm{x}_2$，从而 $\mu_C(x) \ge \frac{1}{R}\norm{x}_2$。正齐次性显然成立，且 $C = -C$ 蕴含 $\mu_C(-x) = \mu_C(x)$。对 $x, y \in \R^d$ 与 $\varepsilon > 0$，选取 $s \in (\mu_C(x), \mu_C(x) + \varepsilon)$ 与 $t \in (\mu_C(y), \mu_C(y) + \varepsilon)$ 使得 $x \in s C$、$y \in t C$。由 $C$ 的凸性，$\frac{x + y}{s + t} = \frac{s}{s + t}\frac{x}{s} + \frac{t}{s + t}\frac{y}{t} \in C$，故 $\mu_C(x + y) \le s + t < \mu_C(x) + \mu_C(y) + 2\varepsilon$。令 $\varepsilon \downarrow 0^+$，即证得次可加性与 $\abs{\mu_C(x) - \mu_C(y)} \le \frac{1}{r}\norm{x - y}_2$。
+
+对 (ii)，由 $x \in C$ 得 $\mu_C(x) \le 1$。反之，若 $\mu_C(x) \le 1$，则或者 $x = 0 \in C$，或者 $0 < \mu_C(x) \le 1$；在后一情形下，取 $t_k \downarrow \mu_C(x)$ 且 $\frac{1}{t_k}x \in C$，利用 $C$ 的闭性与凸性以及 $0 \in C$ 可得 $\frac{1}{\mu_C(x)}x \in C$，进而 $x = \mu_C(x)(\frac{1}{\mu_C(x)}x) + (1 - \mu_C(x))0 \in C$。$\mu_C$ 的连续性使 $\set{\mu_C < 1}$ 成为 $C$ 的开子集；而每个 $x \in \interior(C)$ 都对充分小的 $\delta > 0$ 满足 $(1 + \delta)x \in C$，从而 $\mu_C(x) \le (1 + \delta)^{-1} < 1$。因此 $\interior(C) = \set{\mu_C < 1}$，再由 \lemref{interior-closure}(ii) 得 $\partial C = \set{\mu_C = 1}$。
+
+对 (iii)，$S$ 是紧凸集 $K \times K$ 在映射 $(x, y) \mapsto \frac{1}{2}(x - y)$ 下的像，故紧且凸，并满足 $S = -S$。取 $p_0 \in \interior(K)$ 与 $r > 0$ 使得 $\Bclosed(p_0, r) \subseteq K$，则每个 $z \in \Bclosed(0, r)$ 都满足 $p_0 \pm z \in K$ 且 $z = \frac{1}{2}((p_0 + z) - (p_0 - z)) \in S$，故 $0 \in \interior(S)$，从而 (i)--(ii) 适用于 $S$。
+\end{proof}
+
+\begin{proposition}[覆盖与照明等价]
+    \proplab{equiv-illumination}
+    设 $K \subset \R^3$ 为凸体，$m \ge 1$ 为整数。以下四条陈述等价：
+    \begin{compactenumi}
+        \item 存在 $\lambda_1, \dots, \lambda_m \in (0, 1)$ 与 $v_1, \dots, v_m \in \R^3$，使得 $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$。
+        \item 存在 $\lambda \in (0, 1)$ 与 $v_1, \dots, v_m \in \R^3$，使得 $K \subseteq \bigcup_{i=1}^m (\lambda K + v_i)$。
+        \item 存在 $w_1, \dots, w_m \in \R^3$，使得 $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$。
+        \item 存在非零向量 $u_1, \dots, u_m \in \R^3 \setminus \set{0}$，它们照亮 $\partial K$。
+    \end{compactenumi}
+\end{proposition}
+
+\begin{proof}
+(ii) $\implies$ (i) 这一蕴含在取 $\lambda_i := \lambda$ 时直接成立。
+
+对 (i) $\implies$ (iii)，固定 $p_0 \in \interior(K)$。对每个 $i \in [m]$ 与 $z \in K$，由于 $\lambda_i \in (0, 1)$，由 \lemref{interior-closure}(i) 得 $\lambda_i z + (1 - \lambda_i)p_0 \in \interior(K)$。令 $w_i := v_i - (1 - \lambda_i)p_0$，即得 $\lambda_i K + v_i \subseteq \interior(K) + w_i$，故 $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$。
+
+对 (iii) $\implies$ (ii)，固定 $p_0 \in \interior(K)$ 并令 $K_0 := K - p_0$，则 $0 \in \interior(K_0)$ 且 $K_0 \subseteq \bigcup_{i=1}^m (\interior(K_0) + w_i)$。由 \lemref{gauge-props}(i)--(ii)，函数 $f(y) := \min_{1 \le i \le m} \mu_{K_0}(y - w_i)$ 在紧集 $K_0$ 上连续，且对每个 $y \in K_0$ 都满足 $f(y) < 1$。因此 $\lambda := \max\pth{\frac{1}{2}, \max_{y \in K_0} f(y)} \in (0, 1)$，且每个 $y \in K_0$ 都对某个 $i \in [m]$ 满足 $\mu_{K_0}(y - w_i) \le \lambda$，亦即 $K_0 \subseteq \bigcup_{i=1}^m (\lambda K_0 + w_i)$。再加回 $p_0$ 便得 $K \subseteq \bigcup_{i=1}^m (\lambda K + v_i)$，其中 $v_i := w_i + (1 - \lambda)p_0$。
+
+对 (iii) $\implies$ (iv)，若 $w_i \neq 0$ 则令 $u_i := -w_i$，若 $w_i = 0$ 则令 $u_i := e_1$。给定 $x \in \partial K$，取 $i \in [m]$ 使 $x \in \interior(K) + w_i$。由于 $x \in \partial K = K \setminus \interior(K)$，必有 $w_i \neq 0$，故 $u_i = -w_i \neq 0$ 且 $x + 1 \cdot u_i = x - w_i \in \interior(K)$。
+
+对 (iv) $\implies$ (iii)，对每个 $i \in [m]$ 与 $s > 0$，令 $U_i(s) := \interior(K) - s u_i$。若 $0 < s_1 < s_2$ 且 $x \in K \cap U_i(s_2)$，则 $x \in K$ 且 $x + s_2 u_i \in \interior(K)$，故由 \lemref{interior-closure}(i) 得 $x + s_1 u_i = (1 - \frac{s_1}{s_2})x + \frac{s_1}{s_2}(x + s_2 u_i) \in \interior(K)$，从而 $x \in K \cap U_i(s_1)$。于是相对开集 $W_n := \bigcup_{i=1}^m (K \cap U_i(1/n))$（$n \ge 1$）满足 $W_1 \subseteq W_2 \subseteq \cdots$。每个 $x \in \partial K$ 都对某个 $i \in [m]$ 与 $t_x > 0$ 满足 $x + t_x u_i \in \interior(K)$，从而对所有 $n \ge 1/t_x$ 都有 $x \in W_n$；而每个 $x \in \interior(K)$ 都对某个 $\rho > 0$ 满足 $B(x, \rho) \subseteq \interior(K)$，且对所有 $n > \norm{u_1}_2 / \rho$ 都落在 $W_n$ 中。由 $K$ 的紧性，存在 $N \ge 1$ 使 $K = W_N$，于是取 $w_i := -\frac{1}{N}u_i$ 即得 $K \subseteq \bigcup_{i=1}^m (\interior(K) + w_i)$。
+\end{proof}
+
+\begin{lemma}[仿射不变性与平行六面体]
+    \lemlab{parallelepipeds}
+    \begin{compactenumi}
+        \item 对每个可逆仿射映射 $\Phi(x) = A x + b$（$A \in \GL_3(\R)$，$b \in \R^3$）与每个凸体 $K \subset \R^3$，都有 $c(\Phi(K)) = c(K)$。
+        \item 每个平行六面体 $K \subset \R^3$ 都满足 $c(K) = 8$。
+    \end{compactenumi}
+\end{lemma}
+
+\begin{proof}
+对 (i)，若 $K \subseteq \bigcup_{i=1}^m (\lambda_i K + v_i)$，则 $\Phi(K) \subseteq \bigcup_{i=1}^m (\lambda_i \Phi(K) + A v_i + (1 - \lambda_i)b)$，故 $c(\Phi(K)) \le c(K)$；再对 $\Phi^{-1}$ 重复同一论证即得等号。
+
+对 (ii)，由 (i) 只需证明 $c([0, 1]^3) = 8$。对每个 $x = (x_1, x_2, x_3) \in [0, 1]^3$，如下定义 $\sigma = (\sigma_1, \sigma_2, \sigma_3) \in \set{0, 1}^3$：若 $x_j \le \frac{1}{2}$ 则令 $\sigma_j := 0$，若 $x_j > \frac{1}{2}$ 则令 $\sigma_j := 1$。两种情形下都有 $x_j \in [\frac{1}{3}\sigma_j, \frac{2}{3} + \frac{1}{3}\sigma_j]$，故 $[0, 1]^3 \subseteq \bigcup_{\sigma \in \set{0, 1}^3} (\frac{2}{3}[0, 1]^3 + \frac{1}{3}\sigma)$，从而 $c([0, 1]^3) \le 8$。反之，若 $[0, 1]^3 \subseteq \bigcup_{i=1}^m (\lambda_i[0, 1]^3 + v_i)$ 且 $\lambda_i \in (0, 1)$，则每个盒子 $\prod_{j=1}^3 [v_{i,j}, v_{i,j} + \lambda_i]$ 的坐标宽度为 $\lambda_i < 1$，至多包含 $\set{0, 1}^3$ 的一个顶点，从而迫使 $m \ge 8$。
+\end{proof}
