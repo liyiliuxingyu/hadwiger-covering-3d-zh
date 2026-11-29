@@ -9,6 +9,7 @@
 ## 成品
 
 - [中文译本 PDF](paper/hadwiger-covering-3d-zh.pdf)
+- [Lean 4 形式化代码](lean/)（原论文附属文件，零 `sorry` 完整证明）
 - LaTeX 源码在仓库根目录，可自行编译、修改
 
 ## 原文信息
@@ -43,6 +44,7 @@ figs/                    原论文插图（PDF）
 hadwiger_3d.bbl          参考文献（保留英文原文，未翻译）
 lean_listing_unicode.tex Lean 4 代码列表的 Unicode 映射
 source/                  英文原文 LaTeX 源码（CC BY 4.0，对照用）
+lean/                    原论文 Lean 4 形式化代码（CC BY 4.0，原样收录）
 tools/check.sh           单文件编译自检
 tools/qc.py              与原文逐节比对公式/标签/引用的校验脚本
 paper/                   编译好的中文 PDF
@@ -57,6 +59,25 @@ GUIDE.md                 术语表与翻译规范
 - 公式中三处 `\text{ and }` / `\text{ with }` 按中文语序改为 `\text{ 且 }` / `\text{ 满足 }`，其余公式一字未改。
 - 由 DeepSeek Harness 的智能体团队并行翻译并组装；自动化脚本确认每节数学片段多重集、标签与引用键均与原文一致；最终 PDF 经 xelatex 三遍编译，0 错误、0 overfull、0 未定义引用。
 - **非官方译本**：如与英文原文有出入，以原文为准。
+
+## Lean 4 形式化代码
+
+原论文附带的 Lean 4 形式化文件（arXiv:2611.32334v2 的 ancillary files，CC BY 4.0）原样收录于 `lean/` 目录：
+
+- `Challenge.lean`：18 行独立定理陈述 `hadwiger_covering_3d`（不含自定义定义）
+- `ChallengeAudit.lean`：机器验证的等价表述与锐度（`[0,1]³` 不能被 7 个更小位似体覆盖）
+- `Solution/`：基于 Lean 4 v4.33.1 与标准 Mathlib v4.33.1 的完整零 `sorry` 证明（34 个文件）
+- `config.json`、`lakefile.lean`、`scripts/check_clean.py`：构建与洁净性检查配置
+- 构建方法（在 `lean/` 目录）：
+
+```bash
+lake exe cache get
+lake build Challenge ChallengeAudit Solution
+python3 scripts/check_clean.py .
+lake env comparator config.json
+```
+
+说明：以上文件为原论文附属代码的原样收录，本次未在本机（无 Lean 工具链）重新编译验证；详细说明见 `lean/README.md`。
 
 ## 引用原文
 
@@ -78,6 +99,7 @@ GUIDE.md                 术语表与翻译规范
 
 - 原文作者：Dror Aiger、Sariel Har-Peled、Goran Žužić
 - 中文翻译：DeepSeek Harness 智能体团队
+- Lean 4 形式化代码：原文作者，CC BY 4.0，原样收录于 `lean/`
 
 再分发或引用时请保留以上署名、注明「译自 arXiv:2611.32334v2」，并说明本译本为翻译（内容有改动）。
 
